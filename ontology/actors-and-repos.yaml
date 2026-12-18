@@ -1,0 +1,77 @@
+# Modeled Actors & Repositories — žmi_radionica Unity Spec Ontology
+
+actors:
+  - id: Actor:buyer
+    slug: buyer
+    name: Buyer (Customer)
+    kind: human
+    description: Shopper in Serbia or abroad browsing products, configuring 3D framed maps, placing orders, and tracking delivery.
+
+  - id: Actor:admin
+    slug: admin
+    name: Workshop Administrator
+    kind: human
+    description: Full-access workshop owner managing product catalog, pricing, staff accounts, and order approvals.
+
+  - id: Actor:operator
+    slug: operator
+    name: 3D Print / CNC / Woodworking Operator
+    kind: human
+    description: Workshop maker who downloads ready fabrication artifacts, runs 3D prints/CNC carves, assembles wooden frames, and updates fulfillment status.
+
+  - id: Actor:remote-worker
+    slug: remote-worker
+    name: Remote Job-Prep Worker Daemon
+    kind: machine
+    description: Headless service running on a dedicated workshop machine that pulls queued jobs outbound-only and generates/slices fabrication files.
+
+repositories:
+  - id: Repo:specs
+    slug: specs
+    github: zhmy-workshop/specs
+    status: live
+    stack: Markdown, YAML, Mermaid, Node.js (Ontology Manager CLI)
+    role: Canonical Living Source of Truth, Spec Ontology Control Plane, and Change Governance.
+    implements_domains: []
+
+  - id: Repo:fe
+    slug: fe
+    github: zhmy-workshop/fe
+    status: live
+    stack: React 19, TypeScript 5.7, Vite 6, Three.js 0.172, Leaflet 1.9
+    role: Public bilingual Web Shop, live 3D/CNC Framed Map Studio, and planned Admin Portal UI.
+    implements_domains:
+      - Domain:map-studio
+      - Domain:web-shop
+      - Domain:admin-auth
+      - Domain:order-management
+
+  - id: Repo:be
+    slug: be
+    github: zhmy-workshop/be
+    status: planned
+    stack: TBD (Backend API + PostgreSQL + Queue + S3/MinIO)
+    role: Core REST API for catalog, admin auth, order lifecycle state machine, and fabrication queue dispatch.
+    implements_domains:
+      - Domain:web-shop
+      - Domain:admin-auth
+      - Domain:order-management
+      - Domain:job-prep-and-fabrication
+
+  - id: Repo:job-prep-service
+    slug: job-prep-service
+    github: zhmy-workshop/job-prep-service
+    status: planned
+    stack: TBD (Worker runtime + Slicer/CAM CLI tools)
+    role: Outbound-only remote workshop daemon consuming queued jobs and uploading production-ready artifacts.
+    implements_domains:
+      - Domain:job-prep-and-fabrication
+      - Domain:map-studio
+
+  - id: Repo:deploy
+    slug: deploy
+    github: zhmy-workshop/deploy
+    status: planned
+    stack: Docker Compose, Reverse Proxy, CI/CD
+    role: Packs fe, be, database, queue, and object storage into 1 unified local/production system.
+    implements_domains: []

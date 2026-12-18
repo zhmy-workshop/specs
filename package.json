@@ -1,0 +1,15 @@
+{
+  "name": "@zhmy-workshop/specs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "žmi_radionica — Living Specifications & Spec Ontology Manager Control Plane",
+  "type": "module",
+  "scripts": {
+    "ontology:build": "node tools/ontology/cli.mjs build",
+    "ontology:validate": "node tools/ontology/cli.mjs validate",
+    "ontology:health": "node tools/ontology/cli.mjs health",
+    "ontology:impact": "node tools/ontology/cli.mjs impact",
+    "ontology:ui": "node tools/ontology/cli.mjs ui",
+    "ontology:mcp": "node tools/ontology/mcp-server.mjs"
+  }
+}

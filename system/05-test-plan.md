@@ -27,6 +27,7 @@
 ---
 
 ## 3. Core End-to-End Release Scenarios
+All E2E scenarios map directly to the canonical journeys in [`08-user-journeys.md`](./08-user-journeys.md).
 
 | Scenario ID | Flow | Expected Outcome | Status |
 |---|---|---|---|

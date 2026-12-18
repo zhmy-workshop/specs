@@ -1,0 +1,124 @@
+# Modeled Business Actions — žmi_radionica Unity Spec Ontology
+
+actions:
+  - id: Action:ConfigureFramedMap
+    name: Configure & Preview 3D Wooden-Framed Map
+    domain: Domain:map-studio
+    status: live
+    actor: Actor:buyer
+    journey: UJ-001
+    implemented_in:
+      - Repo:fe
+    reads:
+      - Entity:FrameSize
+      - Entity:WoodFinish
+      - Entity:ReliefMaterial
+    mutates:
+      - Entity:TerrainGrid
+      - Entity:CityData
+
+  - id: Action:ExportFabricationPackage
+    name: Export Millimeter-Accurate Fabrication Files
+    domain: Domain:map-studio
+    status: live
+    actor: Actor:operator
+    journey: UJ-002
+    implemented_in:
+      - Repo:fe
+    reads:
+      - Entity:TerrainGrid
+      - Entity:CityData
+    mutates:
+      - Entity:JobSpec
+    produces_contracts:
+      - Contract:BinarySTLSpec
+      - Contract:Heightmap16BitPNG
+      - Contract:LayeredSVGSpec
+      - Contract:JobSheetJSON
+
+  - id: Action:PlaceCustomerOrder
+    name: Validate Cart & Place Serbian Storefront Order
+    domain: Domain:web-shop
+    status: planned
+    actor: Actor:buyer
+    journey: UJ-003
+    implemented_in:
+      - Repo:fe
+      - Repo:be
+    reads:
+      - Entity:Product
+      - Entity:JobSpec
+    mutates:
+      - Entity:Order
+      - Entity:OrderItem
+    produces_contracts:
+      - Contract:OrderManagementAPI
+      - Contract:JobSheetJSON
+
+  - id: Action:AuthenticateStaff
+    name: Sign In Workshop Admin or Operator
+    domain: Domain:admin-auth
+    status: planned
+    actor: Actor:admin
+    journey: UJ-004
+    implemented_in:
+      - Repo:fe
+      - Repo:be
+    reads:
+      - Entity:AdminUser
+    produces_contracts:
+      - Contract:AdminAuthAPI
+
+  - id: Action:ManageAndDispatchOrder
+    name: Transition Order Lifecycle & Dispatch to Fabrication Prep
+    domain: Domain:order-management
+    status: planned
+    actor: Actor:admin
+    journey: UJ-005
+    implemented_in:
+      - Repo:fe
+      - Repo:be
+    reads:
+      - Entity:Order
+      - Entity:OrderItem
+    mutates:
+      - Entity:Order
+      - Entity:OrderStatusEvent
+      - Entity:FabricationJob
+    produces_contracts:
+      - Contract:FabricationJobQueueMsg
+
+  - id: Action:ExecuteRemoteJobPrep
+    name: Pull Queued Job & Generate Ready Printer/CNC Artifacts
+    domain: Domain:job-prep-and-fabrication
+    status: planned
+    actor: Actor:remote-worker
+    journey: UJ-006
+    implemented_in:
+      - Repo:job-prep-service
+      - Repo:be
+    reads:
+      - Entity:JobSpec
+      - Entity:ServiceToken
+    mutates:
+      - Entity:FabricationJob
+      - Entity:Order
+    produces_contracts:
+      - Contract:WorkerCallbackAPI
+      - Contract:BinarySTLSpec
+      - Contract:Heightmap16BitPNG
+      - Contract:LayeredSVGSpec
+
+  - id: Action:TrackGuestOrder
+    name: Check Read-Only Order Status via Tracking Token
+    domain: Domain:order-management
+    status: planned
+    actor: Actor:buyer
+    journey: UJ-007
+    implemented_in:
+      - Repo:fe
+      - Repo:be
+    reads:
+      - Entity:Order
+    produces_contracts:
+      - Contract:OrderManagementAPI

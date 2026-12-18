@@ -1,0 +1,68 @@
+# Modeled Domains — žmi_radionica Unity Spec Ontology
+# Knowledge Tier: modeled (governed domain boundaries)
+
+domains:
+  - id: Domain:map-studio
+    slug: map-studio
+    name: Framed 3D & CNC Map Studio
+    status: live
+    certification: certified
+    owner: "@zhy1co"
+    description: Interactive geographic area selection, DEM/OSM ingestion, 3D solid wood frame preview, and millimeter-accurate fabrication exports.
+    docs:
+      requirements: domains/map-studio/requirements.md
+      design: domains/map-studio/design.md
+      contracts: domains/map-studio/contracts.md
+      tests: domains/map-studio/test-cases.md
+
+  - id: Domain:web-shop
+    slug: web-shop
+    name: Web Shop (Catalog, Cart & Serbian Checkout)
+    status: planned
+    certification: draft
+    owner: "@zhy1co"
+    description: Public bilingual catalog (Maps, Toys, 3D Prints, Kids Furniture), unified shopping cart, and Serbian checkout flows.
+    docs:
+      requirements: domains/web-shop/requirements.md
+      design: domains/web-shop/design.md
+      contracts: domains/web-shop/contracts.md
+      tests: domains/web-shop/test-cases.md
+
+  - id: Domain:admin-auth
+    slug: admin-auth
+    name: Admin Login & RBAC
+    status: planned
+    certification: draft
+    owner: "@zhy1co"
+    description: Human staff authentication (ADMIN / OPERATOR RBAC) and scoped machine ServiceTokens for remote workshop workers.
+    docs:
+      requirements: domains/admin-auth/requirements.md
+      design: domains/admin-auth/design.md
+      contracts: domains/admin-auth/contracts.md
+      tests: domains/admin-auth/test-cases.md
+
+  - id: Domain:order-management
+    slug: order-management
+    name: Order Management & Fulfillment
+    status: planned
+    certification: draft
+    owner: "@zhy1co"
+    description: Authoritative order ledger, audited order lifecycle state machine, buyer tracking, and dispatch to fabrication prep.
+    docs:
+      requirements: domains/order-management/requirements.md
+      design: domains/order-management/design.md
+      contracts: domains/order-management/contracts.md
+      tests: domains/order-management/test-cases.md
+
+  - id: Domain:job-prep-and-fabrication
+    slug: job-prep-and-fabrication
+    name: Remote Job Prep & Printer/CNC Fabrication
+    status: planned
+    certification: draft
+    owner: "@zhy1co"
+    description: Asynchronous remote worker pipeline turning queued order specs into verified STL, G-code, 16-bit PNG, and SVG/DXF production artifacts.
+    docs:
+      requirements: domains/job-prep-and-fabrication/requirements.md
+      design: domains/job-prep-and-fabrication/design.md
+      contracts: domains/job-prep-and-fabrication/contracts.md
+      tests: domains/job-prep-and-fabrication/test-cases.md

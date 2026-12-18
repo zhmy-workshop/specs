@@ -1,8 +1,10 @@
 ---
 id: EVO-NNN
-title: Outcome Tracker Title
-status: observing | validated | iterating
-epic: EPIC-NNN
+title: Production & Feedback Tracking Title
+status: in-production            # in-production | collecting-feedback | validated | iterating
+epic: null                       # EPIC-NNN (optional)
+stories:
+  - STORY-NNN
 govern_refs:
   - GOV-NNN
 owner: "@username"
@@ -10,20 +12,16 @@ started: YYYY-MM-DD
 last_reviewed: YYYY-MM-DD
 ---
 
-# EVO-NNN: Outcome Tracker Title
+# EVO-NNN: Production & Feedback Tracking Title
 
-## Target Outcomes & Success Metrics
-| Metric | Target | Current | Notes |
+## Target Outcomes & Metrics
+| Metric | Target | Observed | Notes |
 |---|---|---|---|
-| Example metric | Target value | TBD | Observations |
+| Example metric | Target value | Observing | ... |
 
-## Real-World Workshop & Buyer Observations
-- **What worked well:**
-- **What caused friction or defects:**
-
-## Physical Test Log (3D Print / CNC / Wood Frame)
-- **Test #1:** Date, machine/slicer, material, settings, result, photos/notes.
+## Production & Workshop Feedback Log
+- **Observation #1:** Record real 3D prints, CNC carves, wood frame fitment, or buyer feedback.
 
 ## Follow-Up Signals Spawned
-Link any newly discovered improvements or bugs back to Stage 1 (`01-signal/`):
-- [ ] `SIG-NNN`: Short description
+Any new problem or opportunity discovered here becomes a new Signal (`status: captured`) in `01-signal/`:
+- [ ] `SIG-NNN`: ...

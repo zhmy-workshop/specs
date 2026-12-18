@@ -1,0 +1,3629 @@
+{
+  "schema_version": "1.0.0",
+  "ontology_name": "zhmy-workshop-unity-spec-ontology",
+  "generated_at": "2026-12-18T12:23:42.422Z",
+  "health": {
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "total_nodes": 138,
+    "total_edges": 286,
+    "counts_by_tier": {
+      "modeled": 128,
+      "learned": 6,
+      "delta": 4
+    },
+    "counts_by_type": {
+      "Domain": 5,
+      "Actor": 4,
+      "Repository": 5,
+      "Entity": 13,
+      "Contract": 9,
+      "Action": 7,
+      "Requirement": 46,
+      "TestCase": 30,
+      "ADR": 2,
+      "UserJourney": 7,
+      "Signal": 4,
+      "Evolve": 2,
+      "Epic": 4
+    },
+    "metrics": {
+      "functional_req_coverage_pct": 66,
+      "live_req_coverage_pct": 55,
+      "journey_e2e_coverage_pct": 100,
+      "contract_lineage_pct": 100,
+      "open_learned_signals": 2
+    },
+    "unverified_requirements": [
+      {
+        "id": "Req:REQ-AUTH-002",
+        "code": "REQ-AUTH-002",
+        "status": "planned",
+        "domain": "Domain:admin-auth"
+      },
+      {
+        "id": "Req:REQ-FAB-007",
+        "code": "REQ-FAB-007",
+        "status": "planned",
+        "domain": "Domain:job-prep-and-fabrication"
+      },
+      {
+        "id": "Req:REQ-MAP-001",
+        "code": "REQ-MAP-001",
+        "status": "live",
+        "domain": "Domain:map-studio"
+      },
+      {
+        "id": "Req:REQ-MAP-002",
+        "code": "REQ-MAP-002",
+        "status": "live",
+        "domain": "Domain:map-studio"
+      },
+      {
+        "id": "Req:REQ-MAP-005",
+        "code": "REQ-MAP-005",
+        "status": "live",
+        "domain": "Domain:map-studio"
+      },
+      {
+        "id": "Req:REQ-MAP-010",
+        "code": "REQ-MAP-010",
+        "status": "planned",
+        "domain": "Domain:map-studio"
+      },
+      {
+        "id": "Req:REQ-MAP-011",
+        "code": "REQ-MAP-011",
+        "status": "planned",
+        "domain": "Domain:map-studio"
+      },
+      {
+        "id": "Req:REQ-MAP-012",
+        "code": "REQ-MAP-012",
+        "status": "planned",
+        "domain": "Domain:map-studio"
+      },
+      {
+        "id": "Req:REQ-ORD-004",
+        "code": "REQ-ORD-004",
+        "status": "planned",
+        "domain": "Domain:order-management"
+      },
+      {
+        "id": "Req:REQ-ORD-006",
+        "code": "REQ-ORD-006",
+        "status": "planned",
+        "domain": "Domain:order-management"
+      },
+      {
+        "id": "Req:REQ-SHOP-001",
+        "code": "REQ-SHOP-001",
+        "status": "live",
+        "domain": "Domain:web-shop"
+      },
+      {
+        "id": "Req:REQ-SHOP-002",
+        "code": "REQ-SHOP-002",
+        "status": "live",
+        "domain": "Domain:web-shop"
+      },
+      {
+        "id": "Req:REQ-SHOP-006",
+        "code": "REQ-SHOP-006",
+        "status": "planned",
+        "domain": "Domain:web-shop"
+      }
+    ],
+    "uncovered_journeys": [],
+    "signal_hotspots": {
+      "Domain:map-studio": [
+        "SIG-003: City relief renders as a small patch when selected area exceeds ~4 km",
+        "SIG-004: Paint 3D relief with natural/thematic colors (water, city, greenery, mountains)"
+      ]
+    },
+    "insights": [
+      {
+        "severity": "info",
+        "category": "requirement-coverage",
+        "message": "13 of 38 functional requirements do not yet have a dedicated TC-* test case: REQ-AUTH-002, REQ-FAB-007, REQ-MAP-001, REQ-MAP-002, REQ-MAP-005, REQ-MAP-010, REQ-MAP-011, REQ-MAP-012, REQ-ORD-004, REQ-ORD-006, REQ-SHOP-001, REQ-SHOP-002, REQ-SHOP-006"
+      },
+      {
+        "severity": "actionable",
+        "category": "learned-knowledge-hotspot",
+        "message": "Domain:map-studio has 2 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-003: City relief renders as a small patch when selected area exceeds ~4 km | SIG-004: Paint 3D relief with natural/thematic colors (water, city, greenery, mountains))"
+      }
+    ]
+  },
+  "validation_errors": [],
+  "nodes": [
+    {
+      "id": "Domain:map-studio",
+      "type": "Domain",
+      "knowledge_tier": "modeled",
+      "name": "Framed 3D & CNC Map Studio",
+      "slug": "map-studio",
+      "status": "live",
+      "certification": "certified",
+      "owner": "@zhy1co",
+      "description": "Interactive geographic area selection, DEM/OSM ingestion, 3D solid wood frame preview, and millimeter-accurate fabrication exports.",
+      "docs": {
+        "requirements": "domains/map-studio/requirements.md",
+        "design": "domains/map-studio/design.md",
+        "contracts": "domains/map-studio/contracts.md",
+        "tests": "domains/map-studio/test-cases.md"
+      },
+      "source": "ontology/domains.yaml"
+    },
+    {
+      "id": "Domain:web-shop",
+      "type": "Domain",
+      "knowledge_tier": "modeled",
+      "name": "Web Shop (Catalog, Cart & Serbian Checkout)",
+      "slug": "web-shop",
+      "status": "planned",
+      "certification": "draft",
+      "owner": "@zhy1co",
+      "description": "Public bilingual catalog (Maps, Toys, 3D Prints, Kids Furniture), unified shopping cart, and Serbian checkout flows.",
+      "docs": {
+        "requirements": "domains/web-shop/requirements.md",
+        "design": "domains/web-shop/design.md",
+        "contracts": "domains/web-shop/contracts.md",
+        "tests": "domains/web-shop/test-cases.md"
+      },
+      "source": "ontology/domains.yaml"
+    },
+    {
+      "id": "Domain:admin-auth",
+      "type": "Domain",
+      "knowledge_tier": "modeled",
+      "name": "Admin Login & RBAC",
+      "slug": "admin-auth",
+      "status": "planned",
+      "certification": "draft",
+      "owner": "@zhy1co",
+      "description": "Human staff authentication (ADMIN / OPERATOR RBAC) and scoped machine ServiceTokens for remote workshop workers.",
+      "docs": {
+        "requirements": "domains/admin-auth/requirements.md",
+        "design": "domains/admin-auth/design.md",
+        "contracts": "domains/admin-auth/contracts.md",
+        "tests": "domains/admin-auth/test-cases.md"
+      },
+      "source": "ontology/domains.yaml"
+    },
+    {
+      "id": "Domain:order-management",
+      "type": "Domain",
+      "knowledge_tier": "modeled",
+      "name": "Order Management & Fulfillment",
+      "slug": "order-management",
+      "status": "planned",
+      "certification": "draft",
+      "owner": "@zhy1co",
+      "description": "Authoritative order ledger, audited order lifecycle state machine, buyer tracking, and dispatch to fabrication prep.",
+      "docs": {
+        "requirements": "domains/order-management/requirements.md",
+        "design": "domains/order-management/design.md",
+        "contracts": "domains/order-management/contracts.md",
+        "tests": "domains/order-management/test-cases.md"
+      },
+      "source": "ontology/domains.yaml"
+    },
+    {
+      "id": "Domain:job-prep-and-fabrication",
+      "type": "Domain",
+      "knowledge_tier": "modeled",
+      "name": "Remote Job Prep & Printer/CNC Fabrication",
+      "slug": "job-prep-and-fabrication",
+      "status": "planned",
+      "certification": "draft",
+      "owner": "@zhy1co",
+      "description": "Asynchronous remote worker pipeline turning queued order specs into verified STL, G-code, 16-bit PNG, and SVG/DXF production artifacts.",
+      "docs": {
+        "requirements": "domains/job-prep-and-fabrication/requirements.md",
+        "design": "domains/job-prep-and-fabrication/design.md",
+        "contracts": "domains/job-prep-and-fabrication/contracts.md",
+        "tests": "domains/job-prep-and-fabrication/test-cases.md"
+      },
+      "source": "ontology/domains.yaml"
+    },
+    {
+      "id": "Actor:buyer",
+      "type": "Actor",
+      "knowledge_tier": "modeled",
+      "name": "Buyer (Customer)",
+      "slug": "buyer",
+      "kind": "human",
+      "status": "live",
+      "certification": "certified",
+      "description": "Shopper in Serbia or abroad browsing products, configuring 3D framed maps, placing orders, and tracking delivery.",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "id": "Actor:admin",
+      "type": "Actor",
+      "knowledge_tier": "modeled",
+      "name": "Workshop Administrator",
+      "slug": "admin",
+      "kind": "human",
+      "status": "live",
+      "certification": "certified",
+      "description": "Full-access workshop owner managing product catalog, pricing, staff accounts, and order approvals.",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "id": "Actor:operator",
+      "type": "Actor",
+      "knowledge_tier": "modeled",
+      "name": "3D Print / CNC / Woodworking Operator",
+      "slug": "operator",
+      "kind": "human",
+      "status": "live",
+      "certification": "certified",
+      "description": "Workshop maker who downloads ready fabrication artifacts, runs 3D prints/CNC carves, assembles wooden frames, and updates fulfillment status.",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "id": "Actor:remote-worker",
+      "type": "Actor",
+      "knowledge_tier": "modeled",
+      "name": "Remote Job-Prep Worker Daemon",
+      "slug": "remote-worker",
+      "kind": "machine",
+      "status": "live",
+      "certification": "certified",
+      "description": "Headless service running on a dedicated workshop machine that pulls queued jobs outbound-only and generates/slices fabrication files.",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "id": "Repo:specs",
+      "type": "Repository",
+      "knowledge_tier": "modeled",
+      "name": "specs",
+      "github": "zhmy-workshop/specs",
+      "status": "live",
+      "stack": "Markdown, YAML, Mermaid, Node.js (Ontology Manager CLI)",
+      "description": "Canonical Living Source of Truth, Spec Ontology Control Plane, and Change Governance.",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "id": "Repo:fe",
+      "type": "Repository",
+      "knowledge_tier": "modeled",
+      "name": "fe",
+      "github": "zhmy-workshop/fe",
+      "status": "live",
+      "stack": "React 19, TypeScript 5.7, Vite 6, Three.js 0.172, Leaflet 1.9",
+      "description": "Public bilingual Web Shop, live 3D/CNC Framed Map Studio, and planned Admin Portal UI.",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "id": "Repo:be",
+      "type": "Repository",
+      "knowledge_tier": "modeled",
+      "name": "be",
+      "github": "zhmy-workshop/be",
+      "status": "planned",
+      "stack": "TBD (Backend API + PostgreSQL + Queue + S3/MinIO)",
+      "description": "Core REST API for catalog, admin auth, order lifecycle state machine, and fabrication queue dispatch.",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "id": "Repo:job-prep-service",
+      "type": "Repository",
+      "knowledge_tier": "modeled",
+      "name": "job-prep-service",
+      "github": "zhmy-workshop/job-prep-service",
+      "status": "planned",
+      "stack": "TBD (Worker runtime + Slicer/CAM CLI tools)",
+      "description": "Outbound-only remote workshop daemon consuming queued jobs and uploading production-ready artifacts.",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "id": "Repo:deploy",
+      "type": "Repository",
+      "knowledge_tier": "modeled",
+      "name": "deploy",
+      "github": "zhmy-workshop/deploy",
+      "status": "planned",
+      "stack": "Docker Compose, Reverse Proxy, CI/CD",
+      "description": "Packs fe, be, database, queue, and object storage into 1 unified local/production system.",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "id": "Entity:FrameSize",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "Wooden Frame Size",
+      "domain": "Domain:map-studio",
+      "status": "live",
+      "certification": "certified",
+      "code_ref": "fe/src/types/map.ts#FrameSize",
+      "invariants": [
+        "Inner insert fits inside outer frame with +0.5 mm rabbet clearance."
+      ],
+      "description": "Physical outer and inner insert millimeter dimensions, border/depth, and base RSD price for solid wood frames (20x20, 30x30, 30x40, 40x50 cm).",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Entity:WoodFinish",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "Solid Wood Frame Finish",
+      "domain": "Domain:map-studio",
+      "status": "live",
+      "certification": "certified",
+      "code_ref": "fe/src/types/map.ts#WoodFinish",
+      "invariants": [],
+      "description": "Solid wood species and stain finish (Natural Oak, Dark Walnut, Nordic Ash, Charcoal Stained Ash) with RSD price delta.",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Entity:ReliefMaterial",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "Relief Fabrication Material",
+      "domain": "Domain:map-studio",
+      "status": "live",
+      "certification": "certified",
+      "code_ref": "fe/src/types/map.ts#ReliefMaterial",
+      "invariants": [],
+      "description": "Material and target fabrication process (3d-print PLA variants or cnc Carved Beech Wood) with RSD price delta.",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Entity:TerrainGrid",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "DEM Terrain Elevation Grid",
+      "domain": "Domain:map-studio",
+      "status": "live",
+      "certification": "certified",
+      "code_ref": "fe/src/types/map.ts#TerrainGrid",
+      "invariants": [],
+      "description": "Row-major Float32 elevation grid in meters sourced from AWS Terrarium DEM tiles or deterministic procedural fallback.",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Entity:CityData",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "Normalized Urban Vector Data",
+      "domain": "Domain:map-studio",
+      "status": "live",
+      "certification": "certified",
+      "code_ref": "fe/src/types/map.ts#CityData",
+      "invariants": [],
+      "description": "Normalized [0..1] buildings, tiered roads, water, and parks sourced from Overpass mirrors, OSM API 0.6 /map fallback, or procedural fallback.",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Entity:JobSpec",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "Workshop Fabrication Job Specification",
+      "domain": "Domain:map-studio",
+      "status": "live",
+      "certification": "certified",
+      "code_ref": "fe/src/engine/specExporter.ts#buildWorkshopJobSpec",
+      "invariants": [],
+      "description": "Canonical JSON blueprint containing geographic bounds, map scale, solid wood frame cut list, +0.5 mm rabbet clearance, insert parameters, and pricing.",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Entity:Product",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "Storefront Product & Variant",
+      "domain": "Domain:web-shop",
+      "status": "planned",
+      "certification": "draft",
+      "code_ref": null,
+      "invariants": [],
+      "description": "Bilingual (SR/EN) catalog product across Maps, Toys, Custom 3D Prints, and Kids Furniture with authoritative server-side RSD pricing.",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Entity:AdminUser",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "Workshop Staff Account",
+      "domain": "Domain:admin-auth",
+      "status": "planned",
+      "certification": "draft",
+      "code_ref": null,
+      "invariants": [],
+      "description": "Authenticated human workshop user with Argon2id/bcrypt password hash and RBAC role (ADMIN or OPERATOR).",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Entity:ServiceToken",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "Scoped Machine Service Token",
+      "domain": "Domain:admin-auth",
+      "status": "planned",
+      "certification": "draft",
+      "code_ref": null,
+      "invariants": [],
+      "description": "Scoped bearer credential used by remote workshop daemons (job-prep-service) for outbound-only queue/callback access and heartbeats.",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Entity:Order",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "Customer Order",
+      "domain": "Domain:order-management",
+      "status": "planned",
+      "certification": "draft",
+      "code_ref": null,
+      "invariants": [],
+      "description": "Authoritative customer order ledger entry progressing through the audited state machine (NEW -> CONFIRMED -> QUEUED_FOR_PREP -> IN_PREP -> READY_FOR_FABRICATION -> IN_FABRICATION -> PACKED -> SHIPPED -> DELIVERED).",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Entity:OrderItem",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "Order Line Item",
+      "domain": "Domain:order-management",
+      "status": "planned",
+      "certification": "draft",
+      "code_ref": null,
+      "invariants": [],
+      "description": "Single purchased catalog variant or custom-configured map item linking to an immutable JobSpec in Object Storage.",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Entity:OrderStatusEvent",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "Order Status Audit Event",
+      "domain": "Domain:order-management",
+      "status": "planned",
+      "certification": "draft",
+      "code_ref": null,
+      "invariants": [],
+      "description": "Immutable audit log entry recording fromStatus, toStatus, actorType (ADMIN/SYSTEM/WORKER), timestamp, and note.",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Entity:FabricationJob",
+      "type": "Entity",
+      "knowledge_tier": "modeled",
+      "name": "Asynchronous Fabrication Prep Job",
+      "domain": "Domain:job-prep-and-fabrication",
+      "status": "planned",
+      "certification": "draft",
+      "code_ref": null,
+      "invariants": [],
+      "description": "Unit of heavy geometry/slicing/CAM processing executed on the remote workshop machine producing checksum-verified STL, PNG, SVG/DXF, or G-code artifacts.",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "id": "Contract:JobSheetJSON",
+      "type": "Contract",
+      "knowledge_tier": "modeled",
+      "name": "Workshop Job Sheet JSON Schema v1",
+      "kind": "file-json",
+      "domain": "Domain:map-studio",
+      "status": "live",
+      "certification": "certified",
+      "doc": "domains/map-studio/contracts.md",
+      "producers": [
+        "Repo:fe"
+      ],
+      "consumers": [
+        "Repo:be",
+        "Repo:job-prep-service"
+      ],
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "id": "Contract:BinarySTLSpec",
+      "type": "Contract",
+      "knowledge_tier": "modeled",
+      "name": "Watertight Z-Up Binary STL (mm)",
+      "kind": "binary-cad",
+      "domain": "Domain:map-studio",
+      "status": "live",
+      "certification": "certified",
+      "doc": "domains/map-studio/contracts.md",
+      "producers": [
+        "Repo:fe",
+        "Repo:job-prep-service"
+      ],
+      "consumers": [
+        "Repo:fe"
+      ],
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "id": "Contract:Heightmap16BitPNG",
+      "type": "Contract",
+      "knowledge_tier": "modeled",
+      "name": "16-Bit Grayscale CNC Heightmap PNG",
+      "kind": "binary-image",
+      "domain": "Domain:map-studio",
+      "status": "live",
+      "certification": "certified",
+      "doc": "domains/map-studio/contracts.md",
+      "producers": [
+        "Repo:fe",
+        "Repo:job-prep-service"
+      ],
+      "consumers": [
+        "Repo:fe"
+      ],
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "id": "Contract:LayeredSVGSpec",
+      "type": "Contract",
+      "knowledge_tier": "modeled",
+      "name": "Physical-Millimeter Layered Contour/City SVG",
+      "kind": "vector-cad",
+      "domain": "Domain:map-studio",
+      "status": "live",
+      "certification": "certified",
+      "doc": "domains/map-studio/contracts.md",
+      "producers": [
+        "Repo:fe",
+        "Repo:job-prep-service"
+      ],
+      "consumers": [
+        "Repo:fe"
+      ],
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "id": "Contract:StorefrontCatalogAPI",
+      "type": "Contract",
+      "knowledge_tier": "modeled",
+      "name": "Public Catalog & Cart Quote REST API",
+      "kind": "rest-openapi",
+      "domain": "Domain:web-shop",
+      "status": "planned",
+      "certification": "draft",
+      "doc": "domains/web-shop/contracts.md",
+      "producers": [
+        "Repo:be"
+      ],
+      "consumers": [
+        "Repo:fe"
+      ],
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "id": "Contract:AdminAuthAPI",
+      "type": "Contract",
+      "knowledge_tier": "modeled",
+      "name": "Admin Session & RBAC Auth REST API",
+      "kind": "rest-openapi",
+      "domain": "Domain:admin-auth",
+      "status": "planned",
+      "certification": "draft",
+      "doc": "domains/admin-auth/contracts.md",
+      "producers": [
+        "Repo:be"
+      ],
+      "consumers": [
+        "Repo:fe"
+      ],
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "id": "Contract:OrderManagementAPI",
+      "type": "Contract",
+      "knowledge_tier": "modeled",
+      "name": "Public Order Submission, Tracking & Admin Fulfillment REST API",
+      "kind": "rest-openapi",
+      "domain": "Domain:order-management",
+      "status": "planned",
+      "certification": "draft",
+      "doc": "domains/order-management/contracts.md",
+      "producers": [
+        "Repo:be"
+      ],
+      "consumers": [
+        "Repo:fe"
+      ],
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "id": "Contract:FabricationJobQueueMsg",
+      "type": "Contract",
+      "knowledge_tier": "modeled",
+      "name": "FabricationJobRequested Queue Message v1",
+      "kind": "async-queue-json",
+      "domain": "Domain:job-prep-and-fabrication",
+      "status": "planned",
+      "certification": "draft",
+      "doc": "domains/job-prep-and-fabrication/contracts.md",
+      "producers": [
+        "Repo:be"
+      ],
+      "consumers": [
+        "Repo:job-prep-service"
+      ],
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "id": "Contract:WorkerCallbackAPI",
+      "type": "Contract",
+      "knowledge_tier": "modeled",
+      "name": "Remote Worker Heartbeat & Job Completion REST API",
+      "kind": "rest-openapi",
+      "domain": "Domain:job-prep-and-fabrication",
+      "status": "planned",
+      "certification": "draft",
+      "doc": "domains/job-prep-and-fabrication/contracts.md",
+      "producers": [
+        "Repo:be"
+      ],
+      "consumers": [
+        "Repo:job-prep-service"
+      ],
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "id": "Action:ConfigureFramedMap",
+      "type": "Action",
+      "knowledge_tier": "modeled",
+      "name": "Configure & Preview 3D Wooden-Framed Map",
+      "domain": "Domain:map-studio",
+      "status": "live",
+      "actor": "Actor:buyer",
+      "journey": "UJ-001",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "id": "Action:ExportFabricationPackage",
+      "type": "Action",
+      "knowledge_tier": "modeled",
+      "name": "Export Millimeter-Accurate Fabrication Files",
+      "domain": "Domain:map-studio",
+      "status": "live",
+      "actor": "Actor:operator",
+      "journey": "UJ-002",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "id": "Action:PlaceCustomerOrder",
+      "type": "Action",
+      "knowledge_tier": "modeled",
+      "name": "Validate Cart & Place Serbian Storefront Order",
+      "domain": "Domain:web-shop",
+      "status": "planned",
+      "actor": "Actor:buyer",
+      "journey": "UJ-003",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "id": "Action:AuthenticateStaff",
+      "type": "Action",
+      "knowledge_tier": "modeled",
+      "name": "Sign In Workshop Admin or Operator",
+      "domain": "Domain:admin-auth",
+      "status": "planned",
+      "actor": "Actor:admin",
+      "journey": "UJ-004",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "id": "Action:ManageAndDispatchOrder",
+      "type": "Action",
+      "knowledge_tier": "modeled",
+      "name": "Transition Order Lifecycle & Dispatch to Fabrication Prep",
+      "domain": "Domain:order-management",
+      "status": "planned",
+      "actor": "Actor:admin",
+      "journey": "UJ-005",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "id": "Action:ExecuteRemoteJobPrep",
+      "type": "Action",
+      "knowledge_tier": "modeled",
+      "name": "Pull Queued Job & Generate Ready Printer/CNC Artifacts",
+      "domain": "Domain:job-prep-and-fabrication",
+      "status": "planned",
+      "actor": "Actor:remote-worker",
+      "journey": "UJ-006",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "id": "Action:TrackGuestOrder",
+      "type": "Action",
+      "knowledge_tier": "modeled",
+      "name": "Check Read-Only Order Status via Tracking Token",
+      "domain": "Domain:order-management",
+      "status": "planned",
+      "actor": "Actor:buyer",
+      "journey": "UJ-007",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "id": "Req:NFR-001",
+      "code": "NFR-001",
+      "type": "Requirement",
+      "subtype": "NFR",
+      "knowledge_tier": "modeled",
+      "category": "Localization",
+      "name": "Customer-facing UI must support bilingual Serbian Latin (`SR`) and English (`EN`) with dual currency display (`RSD` and `EUR`).",
+      "status": "live",
+      "source": "system/04-requirements.md"
+    },
+    {
+      "id": "Req:NFR-002",
+      "code": "NFR-002",
+      "type": "Requirement",
+      "subtype": "NFR",
+      "knowledge_tier": "modeled",
+      "category": "Physical Accuracy",
+      "name": "All exported fabrication files (`.STL`, `.PNG` heightmap, `.SVG`, `.JSON` cut list) must preserve exact physical millimeter dimensions and `+0.5 mm` wood frame rabbet clearance.",
+      "status": "live",
+      "source": "system/04-requirements.md"
+    },
+    {
+      "id": "Req:NFR-003",
+      "code": "NFR-003",
+      "type": "Requirement",
+      "subtype": "NFR",
+      "knowledge_tier": "modeled",
+      "category": "Offline / API Resilience",
+      "name": "External map data pipelines (DEM elevation, OSM Overpass) must gracefully degrade to deterministic procedural fallback with visible UI status when offline or rate-limited.",
+      "status": "live",
+      "source": "system/04-requirements.md"
+    },
+    {
+      "id": "Req:NFR-004",
+      "code": "NFR-004",
+      "type": "Requirement",
+      "subtype": "NFR",
+      "knowledge_tier": "modeled",
+      "category": "Security (Admin)",
+      "name": "Admin endpoints and UI routes must require strong authentication, hashed passwords (Argon2/bcrypt), HTTPS-only transport, and role-based authorization.",
+      "status": "planned",
+      "source": "system/04-requirements.md"
+    },
+    {
+      "id": "Req:NFR-005",
+      "code": "NFR-005",
+      "type": "Requirement",
+      "subtype": "NFR",
+      "knowledge_tier": "modeled",
+      "category": "Workload Isolation",
+      "name": "Heavy 3D slicing, CAM, and file processing must run asynchronously off the main `be` request path (on a separate machine via `job-prep-service`) so storefront latency is unaffected.",
+      "status": "planned",
+      "source": "system/04-requirements.md"
+    },
+    {
+      "id": "Req:NFR-006",
+      "code": "NFR-006",
+      "type": "Requirement",
+      "subtype": "NFR",
+      "knowledge_tier": "modeled",
+      "category": "Remote Worker Reliability",
+      "name": "`job-prep-service` must connect outbound-only to the queue/API (no public inbound port required on the workshop machine), support idempotent retries, and tolerate workshop PC reboots/disconnects without losing orders.",
+      "status": "planned",
+      "source": "system/04-requirements.md"
+    },
+    {
+      "id": "Req:NFR-007",
+      "code": "NFR-007",
+      "type": "Requirement",
+      "subtype": "NFR",
+      "knowledge_tier": "modeled",
+      "category": "Independent Deployability",
+      "name": "A change in a single repository (`fe`, `be`, `job-prep-service`) must build, test, and deploy independently without forcing redeployment of unchanged services.",
+      "status": "planned",
+      "source": "system/04-requirements.md"
+    },
+    {
+      "id": "Req:NFR-008",
+      "code": "NFR-008",
+      "type": "Requirement",
+      "subtype": "NFR",
+      "knowledge_tier": "modeled",
+      "category": "Reproducibility from Spec",
+      "name": "`specs/system/` + `specs/domains/` must be updated on every delivered change so any service can be rebuilt solely from specifications.",
+      "status": "planned",
+      "source": "system/04-requirements.md"
+    },
+    {
+      "id": "Test:E2E-001",
+      "code": "E2E-001",
+      "type": "TestCase",
+      "subtype": "E2E",
+      "knowledge_tier": "modeled",
+      "name": "Buyer selects Tara Mountain (`20×20`, Oak, PLA Ivory) → inspects 3D preview → exports `.STL`, `.PNG`, `.SVG`, `.JSON`",
+      "expected": "Valid binary STL (`84 + N*50` bytes), 16-bit grayscale PNG, `180×180 mm` SVG, accurate job sheet JSON",
+      "status": "live",
+      "source": "system/05-test-plan.md"
+    },
+    {
+      "id": "Test:E2E-002",
+      "code": "E2E-002",
+      "type": "TestCase",
+      "subtype": "E2E",
+      "knowledge_tier": "modeled",
+      "name": "Offline / rate-limited DEM & Overpass fallback",
+      "expected": "Studio still renders deterministic procedural terrain/city with visible fallback badge and valid exports",
+      "status": "live",
+      "source": "system/05-test-plan.md"
+    },
+    {
+      "id": "Test:E2E-003",
+      "code": "E2E-003",
+      "type": "TestCase",
+      "subtype": "E2E",
+      "knowledge_tier": "modeled",
+      "name": "Buyer places Web Shop order (custom map + toy) → Admin logs in → views order",
+      "expected": "Order persists in `be`, visible in Admin UI, unauthorized requests to Admin API return `401/403`",
+      "status": "planned",
+      "source": "system/05-test-plan.md"
+    },
+    {
+      "id": "Test:E2E-004",
+      "code": "E2E-004",
+      "type": "TestCase",
+      "subtype": "E2E",
+      "knowledge_tier": "modeled",
+      "name": "Admin approves order for fabrication → Remote `job-prep-service` processes job",
+      "expected": "Job transitions `QUEUED → PROCESSING → READY_FOR_FABRICATION`, artifacts appear in storage & Admin UI",
+      "status": "planned",
+      "source": "system/05-test-plan.md"
+    },
+    {
+      "id": "Test:E2E-005",
+      "code": "E2E-005",
+      "type": "TestCase",
+      "subtype": "E2E",
+      "knowledge_tier": "modeled",
+      "name": "Workshop machine disconnects mid-job and reconnects",
+      "expected": "Job is retried idempotently without duplicate charges or corrupted output files",
+      "status": "planned",
+      "source": "system/05-test-plan.md"
+    },
+    {
+      "id": "ADR:ADR-001",
+      "code": "ADR-001",
+      "type": "ADR",
+      "knowledge_tier": "modeled",
+      "name": "Separate Repositories with Living `specs` Repo as Source of Truth",
+      "status": "accepted",
+      "source": "system/07-adr/ADR-001-separate-repos-and-living-specs.md"
+    },
+    {
+      "id": "ADR:ADR-002",
+      "code": "ADR-002",
+      "type": "ADR",
+      "knowledge_tier": "modeled",
+      "name": "Dedicated Remote Job Preparation Service for Printer & CNC Processing",
+      "status": "accepted",
+      "source": "system/07-adr/ADR-002-dedicated-remote-job-prep-service.md"
+    },
+    {
+      "id": "Req:REQ-AUTH-001",
+      "code": "REQ-AUTH-001",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:admin-auth",
+      "priority": "Must",
+      "name": "Workshop administrators can sign in via email/username + password on a dedicated Admin Login view (`/admin/login`).",
+      "status": "planned",
+      "source": "domains/admin-auth/requirements.md"
+    },
+    {
+      "id": "Req:REQ-AUTH-002",
+      "code": "REQ-AUTH-002",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:admin-auth",
+      "priority": "Must",
+      "name": "Passwords must be stored using strong one-way hashing (`Argon2id` or `bcrypt`) — never plaintext or reversible encryption.",
+      "status": "planned",
+      "source": "domains/admin-auth/requirements.md"
+    },
+    {
+      "id": "Req:REQ-AUTH-003",
+      "code": "REQ-AUTH-003",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:admin-auth",
+      "priority": "Must",
+      "name": "Authenticated sessions use short-lived access tokens (`HttpOnly`, `Secure`, `SameSite=Lax/Strict` cookie or bearer JWT) with refresh/logout revocation support.",
+      "status": "planned",
+      "source": "domains/admin-auth/requirements.md"
+    },
+    {
+      "id": "Req:REQ-AUTH-004",
+      "code": "REQ-AUTH-004",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:admin-auth",
+      "priority": "Must",
+      "name": "Support role-based access control (RBAC) with at least `ADMIN` (full control: catalog, orders, users, settings) and `OPERATOR` (view orders, download fabrication files, update fabrication/shipping status).",
+      "status": "planned",
+      "source": "domains/admin-auth/requirements.md"
+    },
+    {
+      "id": "Req:REQ-AUTH-005",
+      "code": "REQ-AUTH-005",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:admin-auth",
+      "priority": "Must",
+      "name": "Protect login endpoint against brute-force attacks with rate limiting and failed-attempt logging.",
+      "status": "planned",
+      "source": "domains/admin-auth/requirements.md"
+    },
+    {
+      "id": "Req:REQ-AUTH-006",
+      "code": "REQ-AUTH-006",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:admin-auth",
+      "priority": "Must",
+      "name": "Machine-to-machine authentication (scoped API token) for `job-prep-service` (and future `printer-service` / `cnc-service`) separate from human admin credentials.",
+      "status": "planned",
+      "source": "domains/admin-auth/requirements.md"
+    },
+    {
+      "id": "Test:TC-AUTH-001",
+      "code": "TC-AUTH-001",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:admin-auth",
+      "name": "`POST /api/v1/admin/auth/login` with valid credentials -> Returns `200`, sets `HttpOnly` cookie, and `GET /api/v1/admin/auth/me` returns user profile & role",
+      "verifies_reqs": [
+        "REQ-AUTH-001",
+        "REQ-AUTH-003"
+      ],
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "id": "Test:TC-AUTH-002",
+      "code": "TC-AUTH-002",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:admin-auth",
+      "name": "Submit wrong password repeatedly -> Returns generic `401` (no user enumeration) and `429` after rate-limit threshold",
+      "verifies_reqs": [
+        "REQ-AUTH-001",
+        "REQ-AUTH-005"
+      ],
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "id": "Test:TC-AUTH-003",
+      "code": "TC-AUTH-003",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:admin-auth",
+      "name": "Attempt `ADMIN`-only action (e.g., delete product or manage users) -> Returns `403 FORBIDDEN`",
+      "verifies_reqs": [
+        "REQ-AUTH-004"
+      ],
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "id": "Test:TC-AUTH-004",
+      "code": "TC-AUTH-004",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:admin-auth",
+      "name": "`POST /api/v1/admin/auth/logout` then reuse old token -> Subsequent calls to `/api/v1/admin/*` return `401`",
+      "verifies_reqs": [
+        "REQ-AUTH-003"
+      ],
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "id": "Test:TC-AUTH-005",
+      "code": "TC-AUTH-005",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:admin-auth",
+      "name": "Worker calls job update endpoint -> Accepted (`200`); same token rejected (`403`) on human admin endpoints",
+      "verifies_reqs": [
+        "REQ-AUTH-006"
+      ],
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "id": "Req:REQ-FAB-001",
+      "code": "REQ-FAB-001",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:job-prep-and-fabrication",
+      "priority": "Must",
+      "name": "`job-prep-service` runs independently (including on a separate workshop PC/server) and pulls pending fabrication jobs asynchronously from the shared Job Queue / API.",
+      "status": "planned",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "id": "Req:REQ-FAB-002",
+      "code": "REQ-FAB-002",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:job-prep-and-fabrication",
+      "priority": "Must",
+      "name": "For each job, download the order's input specification (`job-spec.json` and/or customer files) from Shared Object Storage.",
+      "status": "planned",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "id": "Req:REQ-FAB-003",
+      "code": "REQ-FAB-003",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:job-prep-and-fabrication",
+      "priority": "Must",
+      "name": "Process the job according to `targetProcess` (`3d-print` or `cnc` / `laser`) to produce machine-ready outputs (`.STL`, sliced `.gcode`/`.3mf`, 16-bit `.PNG` heightmap, layered `.SVG`/`.DXF`, wood cut sheet).",
+      "status": "planned",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "id": "Req:REQ-FAB-004",
+      "code": "REQ-FAB-004",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:job-prep-and-fabrication",
+      "priority": "Must",
+      "name": "Upload processed artifacts to Shared Object Storage under deterministic versioned paths (`orders/{orderId}/jobs/{jobId}/...`) and report `READY_FOR_FABRICATION` (with artifact URLs + metadata like estimated print/carve time) back to `be`.",
+      "status": "planned",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "id": "Req:REQ-FAB-005",
+      "code": "REQ-FAB-005",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:job-prep-and-fabrication",
+      "priority": "Must",
+      "name": "On processing error, capture diagnostic logs/error reason, report `PREP_FAILED` to `be`, and support safe idempotent retry without corrupting prior attempts.",
+      "status": "planned",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "id": "Req:REQ-FAB-006",
+      "code": "REQ-FAB-006",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:job-prep-and-fabrication",
+      "priority": "Should",
+      "name": "Send periodic worker heartbeat (`workerId`, `capabilities: [\"3d-print-slicer\", \"cnc-cam\"]`, `status: idle",
+      "status": "planned",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "id": "Req:REQ-FAB-007",
+      "code": "REQ-FAB-007",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:job-prep-and-fabrication",
+      "priority": "Could",
+      "name": "Future `printer-service` / `cnc-service` adapters send ready files directly to local workshop 3D printers or CNC controllers and stream completion status back to `be`.",
+      "status": "planned",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "id": "Test:TC-FAB-001",
+      "code": "TC-FAB-001",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:job-prep-and-fabrication",
+      "name": "Remote `job-prep-service` consumes job -> Artifacts uploaded with valid SHA-256 checksums; `be` receives `complete` callback and marks order `READY_FOR_FABRICATION`",
+      "verifies_reqs": [
+        "REQ-FAB-001",
+        "REQ-FAB-002",
+        "REQ-FAB-003",
+        "REQ-FAB-004"
+      ],
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "id": "Test:TC-FAB-002",
+      "code": "TC-FAB-002",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:job-prep-and-fabrication",
+      "name": "Worker processes job -> Worker reports `fail` (`retryable: false`), order moves to `PREP_FAILED`, error reason visible in Admin UI",
+      "verifies_reqs": [
+        "REQ-FAB-005"
+      ],
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "id": "Test:TC-FAB-003",
+      "code": "TC-FAB-003",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:job-prep-and-fabrication",
+      "name": "Lease timeout expires and worker restarts -> Job is re-delivered, processed cleanly under `attempt + 1`, no corrupted artifacts left in storage",
+      "verifies_reqs": [
+        "REQ-FAB-001",
+        "REQ-FAB-005"
+      ],
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "id": "Test:TC-FAB-004",
+      "code": "TC-FAB-004",
+      "type": "TestCase",
+      "subtype": "E2E",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:job-prep-and-fabrication",
+      "name": "Admin opens Orders Dashboard -> UI shows remote workshop machine status as `OFFLINE`",
+      "verifies_reqs": [
+        "REQ-FAB-006"
+      ],
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "id": "Req:REQ-MAP-001",
+      "code": "REQ-MAP-001",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Must",
+      "name": "Buyers can search any global location via Nominatim or pick curated regional presets (`Tara`, `Beograd — Kalemegdan`, `Kopaonik`, `Novi Sad — Centar`, `Kanjon Uvca`, `Durmitor`).",
+      "status": "live",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-002",
+      "code": "REQ-MAP-002",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Must",
+      "name": "An aspect-ratio-locked viewfinder on the Leaflet map synchronizes with the selected wooden frame's inner insert dimensions (`180×180`, `270×270`, `370×270`, `460×360 mm`).",
+      "status": "live",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-003",
+      "code": "REQ-MAP-003",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Must",
+      "name": "Support **Terrain / Topographic Relief** mode using AWS Terrarium DEM elevation tiles with bilinear resampling, configurable smoothing (`0–4`), exaggeration, and deterministic procedural fallback when offline/rate-limited.",
+      "status": "live",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-004",
+      "code": "REQ-MAP-004",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Must",
+      "name": "Support **City Map** mode using OpenStreetMap Overpass data (3 mirrors) with automatic secondary fallback to OSM API 0.6 `/map` when Overpass mirrors fail, configurable building height scale, and deterministic procedural fallback when all live endpoints are unavailable.",
+      "status": "live",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-005",
+      "code": "REQ-MAP-005",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Must",
+      "name": "Render an interactive Three.js 3D orbit preview showing the mitered solid wood frame (`Natural Oak`, `Dark Walnut`, `Nordic Ash`, `Charcoal Stained Ash`), selected relief material (`3D PLA` variants or `CNC Carved Beech`), wireframe inspection toggle, frame visibility toggle, and live engraved plaque text (title + subtitle).",
+      "status": "live",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-006",
+      "code": "REQ-MAP-006",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Must",
+      "name": "Export watertight Z-up Binary `.STL` in physical millimeters (`Z = 0` build plate bottom) compatible with Bambu Studio, PrusaSlicer, Cura, Aspire, and Fusion 360.",
+      "status": "live",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-007",
+      "code": "REQ-MAP-007",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Must",
+      "name": "Export true 16-bit Grayscale `.PNG` heightmap (65,535 elevation levels) for stair-step-free 3D CNC relief carving.",
+      "status": "live",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-008",
+      "code": "REQ-MAP-008",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Must",
+      "name": "Export true-millimeter layered `.SVG` (marching-squares elevation contours in Terrain mode; separated vector layers in City mode) for 2.5D CNC routing and laser cutting.",
+      "status": "live",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-009",
+      "code": "REQ-MAP-009",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Must",
+      "name": "Export Workshop Job Sheet `.JSON` containing geographic bounds, real-world km size, approximate map scale, solid wood frame cut list, `+0.5 mm` rabbet clearance, fabrication parameters, and estimated RSD/EUR pricing.",
+      "status": "live",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-010",
+      "code": "REQ-MAP-010",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Should",
+      "name": "Support optional `.DXF` export for direct CAD/CAM router workflows.",
+      "status": "planned",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-011",
+      "code": "REQ-MAP-011",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Should",
+      "name": "Support multi-color AMS / filament-swap height band preview.",
+      "status": "planned",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-012",
+      "code": "REQ-MAP-012",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Should",
+      "name": "Support optional STL chamfered edge / alignment lip for tighter wood frame rabbet seating.",
+      "status": "planned",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Test:TC-MAP-001",
+      "code": "TC-MAP-001",
+      "type": "TestCase",
+      "subtype": "Unit / Automated",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "name": "Export Binary `.STL` -> File length equals `84 + triangleCount * 50` bytes; mesh is manifold Z-up in exact mm (`innerWidthMm × innerHeightMm`)",
+      "verifies_reqs": [
+        "REQ-MAP-006"
+      ],
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "id": "Test:TC-MAP-002",
+      "code": "TC-MAP-002",
+      "type": "TestCase",
+      "subtype": "Unit / Automated",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "name": "Export 16-bit `.PNG` heightmap -> Valid PNG signature; `IHDR` reports `bitDepth = 16` and `colorType = 0`",
+      "verifies_reqs": [
+        "REQ-MAP-007"
+      ],
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "id": "Test:TC-MAP-003",
+      "code": "TC-MAP-003",
+      "type": "TestCase",
+      "subtype": "Unit / Automated",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "name": "Export Layered `.SVG` -> Root `<svg>` has `width=\"270mm\"` and `height=\"270mm\"` with valid grouped layers",
+      "verifies_reqs": [
+        "REQ-MAP-008"
+      ],
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "id": "Test:TC-MAP-004",
+      "code": "TC-MAP-004",
+      "type": "TestCase",
+      "subtype": "Unit / Automated",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "name": "Export Job Sheet `.JSON` -> Valid JSON containing `woodFrameCutListMm`, `rabbetClearanceMm: 0.5`, `fabricationInsertMm`, and matching `pricing`",
+      "verifies_reqs": [
+        "REQ-MAP-009"
+      ],
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "id": "Test:TC-MAP-005",
+      "code": "TC-MAP-005",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "name": "Load Terrain or City map -> Falls back deterministically to procedural geometry with visible fallback indicator; all 4 exports still succeed",
+      "verifies_reqs": [
+        "REQ-MAP-003",
+        "REQ-MAP-004"
+      ],
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "id": "Test:TC-MAP-006",
+      "code": "TC-MAP-006",
+      "type": "TestCase",
+      "subtype": "Physical QA",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "name": "Physical PLA test print & frame assembly -> Zero slicer repair warnings; insert fits inside oak frame with `+0.5 mm` clearance",
+      "verifies_reqs": [
+        "REQ-MAP-006"
+      ],
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "id": "Test:TC-MAP-007",
+      "code": "TC-MAP-007",
+      "type": "TestCase",
+      "subtype": "Physical QA",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "name": "Physical CNC relief carve -> Smooth terrain slopes without 8-bit stair-stepping",
+      "verifies_reqs": [
+        "REQ-MAP-007"
+      ],
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "id": "Test:TC-MAP-008",
+      "code": "TC-MAP-008",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "name": "Load City map (e.g. Beograd — Kalemegdan) -> `fetchCityData` automatically falls back to `api.openstreetmap.org/api/0.6/map` and renders real OSM buildings/roads (`source: 'osm-overpass'`) without procedural fallback",
+      "verifies_reqs": [
+        "REQ-MAP-004"
+      ],
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "id": "Req:REQ-ORD-001",
+      "code": "REQ-ORD-001",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:order-management",
+      "priority": "Must",
+      "name": "Persist submitted customer orders with unique human-readable order number (e.g., `ZMI-2026-0001`), customer shipping/contact details, line items, and attached custom fabrication specs (`job-spec.json`).",
+      "status": "planned",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "id": "Req:REQ-ORD-002",
+      "code": "REQ-ORD-002",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:order-management",
+      "priority": "Must",
+      "name": "Enforce an explicit order lifecycle state machine (`NEW → CONFIRMED → QUEUED_FOR_PREP → IN_PREP → READY_FOR_FABRICATION → IN_FABRICATION → PACKED → SHIPPED → DELIVERED`, plus `CANCELLED` / `PREP_FAILED`).",
+      "status": "planned",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "id": "Req:REQ-ORD-003",
+      "code": "REQ-ORD-003",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:order-management",
+      "priority": "Must",
+      "name": "Record an immutable audit log of every status transition (who changed it, timestamp, optional workshop note).",
+      "status": "planned",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "id": "Req:REQ-ORD-004",
+      "code": "REQ-ORD-004",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:order-management",
+      "priority": "Must",
+      "name": "Provide an Admin Orders Dashboard in `fe` to filter/search orders by status, date, product type, or order number, view attached map/product specs, download fabrication artifacts, and update order status.",
+      "status": "planned",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "id": "Req:REQ-ORD-005",
+      "code": "REQ-ORD-005",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:order-management",
+      "priority": "Must",
+      "name": "Allow an admin (or automated rule upon payment confirmation) to dispatch an order item to `job-prep-service` via the fabrication job queue.",
+      "status": "planned",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "id": "Req:REQ-ORD-006",
+      "code": "REQ-ORD-006",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:order-management",
+      "priority": "Should",
+      "name": "Send instant notification to the workshop on new orders (`TBD`: email / Telegram / Viber webhook) and confirmation to the buyer.",
+      "status": "planned",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "id": "Req:REQ-ORD-007",
+      "code": "REQ-ORD-007",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:order-management",
+      "priority": "Should",
+      "name": "Allow buyers to check read-only order status using `orderNumber` + secure tracking token without logging in.",
+      "status": "planned",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "id": "Test:TC-ORD-001",
+      "code": "TC-ORD-001",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:order-management",
+      "name": "`POST /api/v1/orders` -> Order saved in DB (`NEW`), job spec stored in Object Storage, unique `orderNumber` returned",
+      "verifies_reqs": [
+        "REQ-ORD-001"
+      ],
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "id": "Test:TC-ORD-002",
+      "code": "TC-ORD-002",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:order-management",
+      "name": "Admin transitions `NEW → CONFIRMED` -> Status updates and `OrderStatusEvent` audit entry is created with admin ID & timestamp",
+      "verifies_reqs": [
+        "REQ-ORD-002",
+        "REQ-ORD-003"
+      ],
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "id": "Test:TC-ORD-003",
+      "code": "TC-ORD-003",
+      "type": "TestCase",
+      "subtype": "Unit / Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:order-management",
+      "name": "Attempt illegal transition `NEW → SHIPPED` -> Rejected with `400 INVALID_TRANSITION`; order remains `NEW`",
+      "verifies_reqs": [
+        "REQ-ORD-002"
+      ],
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "id": "Test:TC-ORD-004",
+      "code": "TC-ORD-004",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:order-management",
+      "name": "Admin calls `POST /api/v1/admin/orders/{id}/dispatch-prep` -> Fabrication job message published to queue and order transitions to `QUEUED_FOR_PREP`",
+      "verifies_reqs": [
+        "REQ-ORD-005"
+      ],
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "id": "Test:TC-ORD-005",
+      "code": "TC-ORD-005",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:order-management",
+      "name": "Buyer calls status endpoint with wrong/missing token -> Returns `401/403`; valid token returns sanitized status (no internal admin notes)",
+      "verifies_reqs": [
+        "REQ-ORD-007"
+      ],
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "id": "Req:REQ-SHOP-001",
+      "code": "REQ-SHOP-001",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:web-shop",
+      "priority": "Must",
+      "name": "Display 4 workshop product categories: Framed 3D/CNC Maps, Wooden & 3D Printed Toys, Custom 3D Prints & Decor, and Custom Kids Furniture.",
+      "status": "live",
+      "source": "domains/web-shop/requirements.md"
+    },
+    {
+      "id": "Req:REQ-SHOP-002",
+      "code": "REQ-SHOP-002",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:web-shop",
+      "priority": "Must",
+      "name": "Support bilingual `SR` (Latinica) / `EN` copy and `RSD` / `EUR` currency switching across all catalog and checkout screens.",
+      "status": "live",
+      "source": "domains/web-shop/requirements.md"
+    },
+    {
+      "id": "Req:REQ-SHOP-003",
+      "code": "REQ-SHOP-003",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:web-shop",
+      "priority": "Must",
+      "name": "Manage structured product catalog in `be` (variants, wood/PLA finishes, dimensions, lead times, prices in RSD, gallery photos, active/draft status).",
+      "status": "planned",
+      "source": "domains/web-shop/requirements.md"
+    },
+    {
+      "id": "Req:REQ-SHOP-004",
+      "code": "REQ-SHOP-004",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:web-shop",
+      "priority": "Must",
+      "name": "Support unified shopping cart holding both standard catalog items and custom-configured 3D Maps (with attached job spec metadata).",
+      "status": "planned",
+      "source": "domains/web-shop/requirements.md"
+    },
+    {
+      "id": "Req:REQ-SHOP-005",
+      "code": "REQ-SHOP-005",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:web-shop",
+      "priority": "Must",
+      "name": "Support Serbian checkout flow: customer contact & shipping address, delivery method (`Post Express` / `DExpress` / `Local Pickup`), and payment option (`Cash on Delivery / Pouzećem`, `Bank Transfer / Uplatnica / IPS QR`, future card payment).",
+      "status": "planned",
+      "source": "domains/web-shop/requirements.md"
+    },
+    {
+      "id": "Req:REQ-SHOP-006",
+      "code": "REQ-SHOP-006",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:web-shop",
+      "priority": "Should",
+      "name": "Support custom 3D print quote/inquiry submission with optional customer STL/OBJ file upload (stored in Object Storage).",
+      "status": "planned",
+      "source": "domains/web-shop/requirements.md"
+    },
+    {
+      "id": "Test:TC-SHOP-001",
+      "code": "TC-SHOP-001",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:web-shop",
+      "name": "Buyer requests `GET /api/v1/catalog/products` -> Only `active` products are returned with `SR` and `EN` fields",
+      "verifies_reqs": [
+        "REQ-SHOP-003"
+      ],
+      "source": "domains/web-shop/test-cases.md"
+    },
+    {
+      "id": "Test:TC-SHOP-002",
+      "code": "TC-SHOP-002",
+      "type": "TestCase",
+      "subtype": "Integration",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:web-shop",
+      "name": "Request `POST /api/v1/cart/quote` -> Server recalculates authoritative `RSD` total ignoring any tampered client price",
+      "verifies_reqs": [
+        "REQ-SHOP-004"
+      ],
+      "source": "domains/web-shop/test-cases.md"
+    },
+    {
+      "id": "Test:TC-SHOP-003",
+      "code": "TC-SHOP-003",
+      "type": "TestCase",
+      "subtype": "E2E",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:web-shop",
+      "name": "Buyer completes checkout (`pouzećem` or `uplatnica`) -> Order is created with unique `orderNumber` and buyer sees confirmation in active language (`SR`/`EN`)",
+      "verifies_reqs": [
+        "REQ-SHOP-005"
+      ],
+      "source": "domains/web-shop/test-cases.md"
+    },
+    {
+      "id": "Journey:UJ-001",
+      "code": "UJ-001",
+      "slug": "configure-map",
+      "type": "UserJourney",
+      "knowledge_tier": "modeled",
+      "name": "UJ-001 (configure-map)",
+      "actor": "Actor:buyer",
+      "status": "live",
+      "verified_by": [
+        "E2E-001",
+        "E2E-002"
+      ],
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "id": "Journey:UJ-002",
+      "code": "UJ-002",
+      "slug": "export-fabrication-files",
+      "type": "UserJourney",
+      "knowledge_tier": "modeled",
+      "name": "UJ-002 (export-fabrication-files)",
+      "actor": "Actor:operator",
+      "status": "live",
+      "verified_by": [
+        "TC-MAP-001",
+        "TC-MAP-002",
+        "TC-MAP-003",
+        "TC-MAP-004",
+        "E2E-001"
+      ],
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "id": "Journey:UJ-003",
+      "code": "UJ-003",
+      "slug": "browse-and-checkout",
+      "type": "UserJourney",
+      "knowledge_tier": "modeled",
+      "name": "UJ-003 (browse-and-checkout)",
+      "actor": "Actor:buyer",
+      "status": "planned",
+      "verified_by": [
+        "E2E-003"
+      ],
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "id": "Journey:UJ-004",
+      "code": "UJ-004",
+      "slug": "admin-login",
+      "type": "UserJourney",
+      "knowledge_tier": "modeled",
+      "name": "UJ-004 (admin-login)",
+      "actor": "Actor:admin",
+      "status": "planned",
+      "verified_by": [
+        "TC-AUTH-001",
+        "TC-AUTH-002",
+        "TC-AUTH-003",
+        "TC-AUTH-004",
+        "E2E-003"
+      ],
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "id": "Journey:UJ-005",
+      "code": "UJ-005",
+      "slug": "manage-and-fulfill-order",
+      "type": "UserJourney",
+      "knowledge_tier": "modeled",
+      "name": "UJ-005 (manage-and-fulfill-order)",
+      "actor": "Actor:admin",
+      "status": "planned",
+      "verified_by": [
+        "E2E-003",
+        "E2E-004"
+      ],
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "id": "Journey:UJ-006",
+      "code": "UJ-006",
+      "slug": "remote-job-prep",
+      "type": "UserJourney",
+      "knowledge_tier": "modeled",
+      "name": "UJ-006 (remote-job-prep)",
+      "actor": "Actor:remote-worker",
+      "status": "planned",
+      "verified_by": [
+        "E2E-004",
+        "E2E-005"
+      ],
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "id": "Journey:UJ-007",
+      "code": "UJ-007",
+      "slug": "track-order",
+      "type": "UserJourney",
+      "knowledge_tier": "modeled",
+      "name": "UJ-007 (track-order)",
+      "actor": "Actor:buyer",
+      "status": "planned",
+      "verified_by": [
+        "TC-ORD-005"
+      ],
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "id": "Signal:SIG-003",
+      "code": "SIG-003",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "City relief renders as a small patch when selected area exceeds ~4 km",
+      "signal_type": "problem",
+      "status": "new",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-003-city-area-wider-than-data.md"
+    },
+    {
+      "id": "Signal:SIG-004",
+      "code": "SIG-004",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Paint 3D relief with natural/thematic colors (water, city, greenery, mountains)",
+      "signal_type": "idea",
+      "status": "new",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-004-paint-relief-natural-colors.md"
+    },
+    {
+      "id": "Signal:SIG-001",
+      "code": "SIG-001",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Online 3D Printed & CNC Map Configurator with Wooden Frames for žmi_radionica",
+      "signal_type": "idea",
+      "status": "promoted",
+      "domain": "Domain:map-studio",
+      "reported_by": "@zhy1co",
+      "source": "work/signals/done/SIG-001-framed-3d-maps.md"
+    },
+    {
+      "id": "Signal:SIG-002",
+      "code": "SIG-002",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "City mode falls back to procedural preview when Overpass mirrors fail",
+      "signal_type": "problem",
+      "status": "done",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/done/SIG-002-city-mode-overpass-outage.md"
+    },
+    {
+      "id": "Evolve:EVO-001",
+      "code": "EVO-001",
+      "type": "Evolve",
+      "knowledge_tier": "learned",
+      "name": "Framed 3D Map Studio v1 — Workshop & Buyer Outcomes",
+      "status": "observing",
+      "epic": "EPIC-001",
+      "source": "work/evolve/active/EVO-001-map-studio-v1.md"
+    },
+    {
+      "id": "Evolve:EVO-002",
+      "code": "EVO-002",
+      "type": "Evolve",
+      "knowledge_tier": "learned",
+      "name": "City data reliability & Overpass fallback outcomes",
+      "status": "observing",
+      "epic": "EPIC-001",
+      "source": "work/evolve/active/EVO-002-city-data-reliability.md"
+    },
+    {
+      "id": "Epic:EPIC-001",
+      "code": "EPIC-001",
+      "type": "Epic",
+      "knowledge_tier": "delta",
+      "name": "Framed 3D Printed & CNC Map Studio (MVP)",
+      "status": "in-progress",
+      "source": "work/explore/active/EPIC-001-framed-3d-map-studio/epic.md"
+    },
+    {
+      "id": "Epic:EPIC-002",
+      "code": "EPIC-002",
+      "type": "Epic",
+      "knowledge_tier": "delta",
+      "name": "žmi_radionica Full Storefront — Toys, 3D Prints & Custom Kids Furniture",
+      "status": "draft",
+      "source": "work/explore/active/EPIC-002-storefront-toys-furniture/epic.md"
+    },
+    {
+      "id": "Epic:EPIC-003",
+      "code": "EPIC-003",
+      "type": "Epic",
+      "knowledge_tier": "delta",
+      "name": "Core Backend, Admin Login & Order Management",
+      "status": "draft",
+      "source": "work/explore/active/EPIC-003-admin-auth-and-order-management/epic.md"
+    },
+    {
+      "id": "Epic:EPIC-004",
+      "code": "EPIC-004",
+      "type": "Epic",
+      "knowledge_tier": "delta",
+      "name": "Remote Job Preparation Service & Printer/CNC Pipeline",
+      "status": "draft",
+      "source": "work/explore/active/EPIC-004-remote-job-prep-and-cnc-printer-pipeline/epic.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "Repo:fe",
+      "type": "IMPLEMENTS_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "IMPLEMENTS_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "IMPLEMENTS_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "IMPLEMENTS_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "IMPLEMENTS_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "IMPLEMENTS_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "IMPLEMENTS_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "IMPLEMENTS_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "from": "Repo:job-prep-service",
+      "type": "IMPLEMENTS_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "from": "Repo:job-prep-service",
+      "type": "IMPLEMENTS_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "from": "Entity:FrameSize",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:WoodFinish",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:ReliefMaterial",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:TerrainGrid",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:CityData",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:JobSpec",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:JobSpec",
+      "type": "REFERENCES",
+      "to": "Entity:FrameSize",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:JobSpec",
+      "type": "REFERENCES",
+      "to": "Entity:WoodFinish",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:JobSpec",
+      "type": "REFERENCES",
+      "to": "Entity:ReliefMaterial",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:Product",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:AdminUser",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:ServiceToken",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:Order",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:Order",
+      "type": "CONTAINS",
+      "to": "Entity:OrderItem",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:Order",
+      "type": "AUDITED_BY",
+      "to": "Entity:OrderStatusEvent",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:OrderItem",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:OrderItem",
+      "type": "REFERENCES",
+      "to": "Entity:Product",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:OrderItem",
+      "type": "ATTACHES",
+      "to": "Entity:JobSpec",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:OrderStatusEvent",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:FabricationJob",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:FabricationJob",
+      "type": "PREPARES_ARTIFACTS_FOR",
+      "to": "Entity:OrderItem",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Entity:FabricationJob",
+      "type": "CONSUMES_SPEC",
+      "to": "Entity:JobSpec",
+      "source": "ontology/entities.yaml"
+    },
+    {
+      "from": "Contract:JobSheetJSON",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:JobSheetJSON",
+      "type": "GOVERNS_ENTITY",
+      "to": "Entity:JobSpec",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "PRODUCES_CONTRACT",
+      "to": "Contract:JobSheetJSON",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "CONSUMES_CONTRACT",
+      "to": "Contract:JobSheetJSON",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:job-prep-service",
+      "type": "CONSUMES_CONTRACT",
+      "to": "Contract:JobSheetJSON",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:BinarySTLSpec",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "PRODUCES_CONTRACT",
+      "to": "Contract:BinarySTLSpec",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:job-prep-service",
+      "type": "PRODUCES_CONTRACT",
+      "to": "Contract:BinarySTLSpec",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "CONSUMES_CONTRACT",
+      "to": "Contract:BinarySTLSpec",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:Heightmap16BitPNG",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "PRODUCES_CONTRACT",
+      "to": "Contract:Heightmap16BitPNG",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:job-prep-service",
+      "type": "PRODUCES_CONTRACT",
+      "to": "Contract:Heightmap16BitPNG",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "CONSUMES_CONTRACT",
+      "to": "Contract:Heightmap16BitPNG",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:LayeredSVGSpec",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "PRODUCES_CONTRACT",
+      "to": "Contract:LayeredSVGSpec",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:job-prep-service",
+      "type": "PRODUCES_CONTRACT",
+      "to": "Contract:LayeredSVGSpec",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "CONSUMES_CONTRACT",
+      "to": "Contract:LayeredSVGSpec",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:StorefrontCatalogAPI",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:StorefrontCatalogAPI",
+      "type": "GOVERNS_ENTITY",
+      "to": "Entity:Product",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "PRODUCES_CONTRACT",
+      "to": "Contract:StorefrontCatalogAPI",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "CONSUMES_CONTRACT",
+      "to": "Contract:StorefrontCatalogAPI",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:AdminAuthAPI",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:AdminAuthAPI",
+      "type": "GOVERNS_ENTITY",
+      "to": "Entity:AdminUser",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "PRODUCES_CONTRACT",
+      "to": "Contract:AdminAuthAPI",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "CONSUMES_CONTRACT",
+      "to": "Contract:AdminAuthAPI",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:OrderManagementAPI",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:OrderManagementAPI",
+      "type": "GOVERNS_ENTITY",
+      "to": "Entity:Order",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "PRODUCES_CONTRACT",
+      "to": "Contract:OrderManagementAPI",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "CONSUMES_CONTRACT",
+      "to": "Contract:OrderManagementAPI",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:FabricationJobQueueMsg",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:FabricationJobQueueMsg",
+      "type": "GOVERNS_ENTITY",
+      "to": "Entity:FabricationJob",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "PRODUCES_CONTRACT",
+      "to": "Contract:FabricationJobQueueMsg",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:job-prep-service",
+      "type": "CONSUMES_CONTRACT",
+      "to": "Contract:FabricationJobQueueMsg",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:WorkerCallbackAPI",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Contract:WorkerCallbackAPI",
+      "type": "GOVERNS_ENTITY",
+      "to": "Entity:FabricationJob",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "PRODUCES_CONTRACT",
+      "to": "Contract:WorkerCallbackAPI",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Repo:job-prep-service",
+      "type": "CONSUMES_CONTRACT",
+      "to": "Contract:WorkerCallbackAPI",
+      "source": "ontology/contracts.yaml"
+    },
+    {
+      "from": "Action:ConfigureFramedMap",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Actor:buyer",
+      "type": "EXECUTES_ACTION",
+      "to": "Action:ConfigureFramedMap",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Journey:UJ-001",
+      "type": "INCLUDES_ACTION",
+      "to": "Action:ConfigureFramedMap",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "IMPLEMENTS_ACTION",
+      "to": "Action:ConfigureFramedMap",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ConfigureFramedMap",
+      "type": "READS_ENTITY",
+      "to": "Entity:FrameSize",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ConfigureFramedMap",
+      "type": "READS_ENTITY",
+      "to": "Entity:WoodFinish",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ConfigureFramedMap",
+      "type": "READS_ENTITY",
+      "to": "Entity:ReliefMaterial",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ConfigureFramedMap",
+      "type": "MUTATES_ENTITY",
+      "to": "Entity:TerrainGrid",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ConfigureFramedMap",
+      "type": "MUTATES_ENTITY",
+      "to": "Entity:CityData",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExportFabricationPackage",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Actor:operator",
+      "type": "EXECUTES_ACTION",
+      "to": "Action:ExportFabricationPackage",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Journey:UJ-002",
+      "type": "INCLUDES_ACTION",
+      "to": "Action:ExportFabricationPackage",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "IMPLEMENTS_ACTION",
+      "to": "Action:ExportFabricationPackage",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExportFabricationPackage",
+      "type": "READS_ENTITY",
+      "to": "Entity:TerrainGrid",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExportFabricationPackage",
+      "type": "READS_ENTITY",
+      "to": "Entity:CityData",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExportFabricationPackage",
+      "type": "MUTATES_ENTITY",
+      "to": "Entity:JobSpec",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExportFabricationPackage",
+      "type": "USES_CONTRACT",
+      "to": "Contract:BinarySTLSpec",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExportFabricationPackage",
+      "type": "USES_CONTRACT",
+      "to": "Contract:Heightmap16BitPNG",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExportFabricationPackage",
+      "type": "USES_CONTRACT",
+      "to": "Contract:LayeredSVGSpec",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExportFabricationPackage",
+      "type": "USES_CONTRACT",
+      "to": "Contract:JobSheetJSON",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:PlaceCustomerOrder",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Actor:buyer",
+      "type": "EXECUTES_ACTION",
+      "to": "Action:PlaceCustomerOrder",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Journey:UJ-003",
+      "type": "INCLUDES_ACTION",
+      "to": "Action:PlaceCustomerOrder",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "IMPLEMENTS_ACTION",
+      "to": "Action:PlaceCustomerOrder",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "IMPLEMENTS_ACTION",
+      "to": "Action:PlaceCustomerOrder",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:PlaceCustomerOrder",
+      "type": "READS_ENTITY",
+      "to": "Entity:Product",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:PlaceCustomerOrder",
+      "type": "READS_ENTITY",
+      "to": "Entity:JobSpec",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:PlaceCustomerOrder",
+      "type": "MUTATES_ENTITY",
+      "to": "Entity:Order",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:PlaceCustomerOrder",
+      "type": "MUTATES_ENTITY",
+      "to": "Entity:OrderItem",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:PlaceCustomerOrder",
+      "type": "USES_CONTRACT",
+      "to": "Contract:OrderManagementAPI",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:PlaceCustomerOrder",
+      "type": "USES_CONTRACT",
+      "to": "Contract:JobSheetJSON",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:AuthenticateStaff",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Actor:admin",
+      "type": "EXECUTES_ACTION",
+      "to": "Action:AuthenticateStaff",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Journey:UJ-004",
+      "type": "INCLUDES_ACTION",
+      "to": "Action:AuthenticateStaff",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "IMPLEMENTS_ACTION",
+      "to": "Action:AuthenticateStaff",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "IMPLEMENTS_ACTION",
+      "to": "Action:AuthenticateStaff",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:AuthenticateStaff",
+      "type": "READS_ENTITY",
+      "to": "Entity:AdminUser",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:AuthenticateStaff",
+      "type": "USES_CONTRACT",
+      "to": "Contract:AdminAuthAPI",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ManageAndDispatchOrder",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Actor:admin",
+      "type": "EXECUTES_ACTION",
+      "to": "Action:ManageAndDispatchOrder",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Journey:UJ-005",
+      "type": "INCLUDES_ACTION",
+      "to": "Action:ManageAndDispatchOrder",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "IMPLEMENTS_ACTION",
+      "to": "Action:ManageAndDispatchOrder",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "IMPLEMENTS_ACTION",
+      "to": "Action:ManageAndDispatchOrder",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ManageAndDispatchOrder",
+      "type": "READS_ENTITY",
+      "to": "Entity:Order",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ManageAndDispatchOrder",
+      "type": "READS_ENTITY",
+      "to": "Entity:OrderItem",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ManageAndDispatchOrder",
+      "type": "MUTATES_ENTITY",
+      "to": "Entity:Order",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ManageAndDispatchOrder",
+      "type": "MUTATES_ENTITY",
+      "to": "Entity:OrderStatusEvent",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ManageAndDispatchOrder",
+      "type": "MUTATES_ENTITY",
+      "to": "Entity:FabricationJob",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ManageAndDispatchOrder",
+      "type": "USES_CONTRACT",
+      "to": "Contract:FabricationJobQueueMsg",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExecuteRemoteJobPrep",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Actor:remote-worker",
+      "type": "EXECUTES_ACTION",
+      "to": "Action:ExecuteRemoteJobPrep",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Journey:UJ-006",
+      "type": "INCLUDES_ACTION",
+      "to": "Action:ExecuteRemoteJobPrep",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Repo:job-prep-service",
+      "type": "IMPLEMENTS_ACTION",
+      "to": "Action:ExecuteRemoteJobPrep",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "IMPLEMENTS_ACTION",
+      "to": "Action:ExecuteRemoteJobPrep",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExecuteRemoteJobPrep",
+      "type": "READS_ENTITY",
+      "to": "Entity:JobSpec",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExecuteRemoteJobPrep",
+      "type": "READS_ENTITY",
+      "to": "Entity:ServiceToken",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExecuteRemoteJobPrep",
+      "type": "MUTATES_ENTITY",
+      "to": "Entity:FabricationJob",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExecuteRemoteJobPrep",
+      "type": "MUTATES_ENTITY",
+      "to": "Entity:Order",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExecuteRemoteJobPrep",
+      "type": "USES_CONTRACT",
+      "to": "Contract:WorkerCallbackAPI",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExecuteRemoteJobPrep",
+      "type": "USES_CONTRACT",
+      "to": "Contract:BinarySTLSpec",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExecuteRemoteJobPrep",
+      "type": "USES_CONTRACT",
+      "to": "Contract:Heightmap16BitPNG",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:ExecuteRemoteJobPrep",
+      "type": "USES_CONTRACT",
+      "to": "Contract:LayeredSVGSpec",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:TrackGuestOrder",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Actor:buyer",
+      "type": "EXECUTES_ACTION",
+      "to": "Action:TrackGuestOrder",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Journey:UJ-007",
+      "type": "INCLUDES_ACTION",
+      "to": "Action:TrackGuestOrder",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Repo:fe",
+      "type": "IMPLEMENTS_ACTION",
+      "to": "Action:TrackGuestOrder",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "IMPLEMENTS_ACTION",
+      "to": "Action:TrackGuestOrder",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:TrackGuestOrder",
+      "type": "READS_ENTITY",
+      "to": "Entity:Order",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Action:TrackGuestOrder",
+      "type": "USES_CONTRACT",
+      "to": "Contract:OrderManagementAPI",
+      "source": "ontology/actions.yaml"
+    },
+    {
+      "from": "Req:REQ-AUTH-001",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "domains/admin-auth/requirements.md"
+    },
+    {
+      "from": "Req:REQ-AUTH-002",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "domains/admin-auth/requirements.md"
+    },
+    {
+      "from": "Req:REQ-AUTH-003",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "domains/admin-auth/requirements.md"
+    },
+    {
+      "from": "Req:REQ-AUTH-004",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "domains/admin-auth/requirements.md"
+    },
+    {
+      "from": "Req:REQ-AUTH-005",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "domains/admin-auth/requirements.md"
+    },
+    {
+      "from": "Req:REQ-AUTH-006",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "domains/admin-auth/requirements.md"
+    },
+    {
+      "from": "Test:TC-AUTH-001",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "from": "Test:TC-AUTH-001",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-AUTH-001",
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "from": "Test:TC-AUTH-001",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-AUTH-003",
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "from": "Test:TC-AUTH-002",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "from": "Test:TC-AUTH-002",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-AUTH-001",
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "from": "Test:TC-AUTH-002",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-AUTH-005",
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "from": "Test:TC-AUTH-003",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "from": "Test:TC-AUTH-003",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-AUTH-004",
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "from": "Test:TC-AUTH-004",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "from": "Test:TC-AUTH-004",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-AUTH-003",
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "from": "Test:TC-AUTH-005",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "from": "Test:TC-AUTH-005",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-AUTH-006",
+      "source": "domains/admin-auth/test-cases.md"
+    },
+    {
+      "from": "Req:REQ-FAB-001",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "from": "Req:REQ-FAB-002",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "from": "Req:REQ-FAB-003",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "from": "Req:REQ-FAB-004",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "from": "Req:REQ-FAB-005",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "from": "Req:REQ-FAB-006",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "from": "Req:REQ-FAB-007",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "domains/job-prep-and-fabrication/requirements.md"
+    },
+    {
+      "from": "Test:TC-FAB-001",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "from": "Test:TC-FAB-001",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-FAB-001",
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "from": "Test:TC-FAB-001",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-FAB-002",
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "from": "Test:TC-FAB-001",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-FAB-003",
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "from": "Test:TC-FAB-001",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-FAB-004",
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "from": "Test:TC-FAB-002",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "from": "Test:TC-FAB-002",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-FAB-005",
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "from": "Test:TC-FAB-003",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "from": "Test:TC-FAB-003",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-FAB-001",
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "from": "Test:TC-FAB-003",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-FAB-005",
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "from": "Test:TC-FAB-004",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "from": "Test:TC-FAB-004",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-FAB-006",
+      "source": "domains/job-prep-and-fabrication/test-cases.md"
+    },
+    {
+      "from": "Req:REQ-MAP-001",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-002",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-003",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-004",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-005",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-006",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-007",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-008",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-009",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-010",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-011",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-012",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Test:TC-MAP-001",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-001",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-006",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-002",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-002",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-007",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-003",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-003",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-008",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-004",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-004",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-009",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-005",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-005",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-003",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-005",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-004",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-006",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-006",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-006",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-007",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-007",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-007",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-008",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-008",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-004",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Req:REQ-ORD-001",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "from": "Req:REQ-ORD-002",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "from": "Req:REQ-ORD-003",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "from": "Req:REQ-ORD-004",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "from": "Req:REQ-ORD-005",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "from": "Req:REQ-ORD-006",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "from": "Req:REQ-ORD-007",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "domains/order-management/requirements.md"
+    },
+    {
+      "from": "Test:TC-ORD-001",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "from": "Test:TC-ORD-001",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-ORD-001",
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "from": "Test:TC-ORD-002",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "from": "Test:TC-ORD-002",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-ORD-002",
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "from": "Test:TC-ORD-002",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-ORD-003",
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "from": "Test:TC-ORD-003",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "from": "Test:TC-ORD-003",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-ORD-002",
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "from": "Test:TC-ORD-004",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "from": "Test:TC-ORD-004",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-ORD-005",
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "from": "Test:TC-ORD-005",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "from": "Test:TC-ORD-005",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-ORD-007",
+      "source": "domains/order-management/test-cases.md"
+    },
+    {
+      "from": "Req:REQ-SHOP-001",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "domains/web-shop/requirements.md"
+    },
+    {
+      "from": "Req:REQ-SHOP-002",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "domains/web-shop/requirements.md"
+    },
+    {
+      "from": "Req:REQ-SHOP-003",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "domains/web-shop/requirements.md"
+    },
+    {
+      "from": "Req:REQ-SHOP-004",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "domains/web-shop/requirements.md"
+    },
+    {
+      "from": "Req:REQ-SHOP-005",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "domains/web-shop/requirements.md"
+    },
+    {
+      "from": "Req:REQ-SHOP-006",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "domains/web-shop/requirements.md"
+    },
+    {
+      "from": "Test:TC-SHOP-001",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "domains/web-shop/test-cases.md"
+    },
+    {
+      "from": "Test:TC-SHOP-001",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-SHOP-003",
+      "source": "domains/web-shop/test-cases.md"
+    },
+    {
+      "from": "Test:TC-SHOP-002",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "domains/web-shop/test-cases.md"
+    },
+    {
+      "from": "Test:TC-SHOP-002",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-SHOP-004",
+      "source": "domains/web-shop/test-cases.md"
+    },
+    {
+      "from": "Test:TC-SHOP-003",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "domains/web-shop/test-cases.md"
+    },
+    {
+      "from": "Test:TC-SHOP-003",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-SHOP-005",
+      "source": "domains/web-shop/test-cases.md"
+    },
+    {
+      "from": "Actor:buyer",
+      "type": "PERFORMS_JOURNEY",
+      "to": "Journey:UJ-001",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Journey:UJ-001",
+      "type": "TOUCHES_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:E2E-001",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-001",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:E2E-002",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-001",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Actor:operator",
+      "type": "PERFORMS_JOURNEY",
+      "to": "Journey:UJ-002",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Journey:UJ-002",
+      "type": "TOUCHES_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:TC-MAP-001",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-002",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:TC-MAP-002",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-002",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:TC-MAP-003",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-002",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:TC-MAP-004",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-002",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:E2E-001",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-002",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Actor:buyer",
+      "type": "PERFORMS_JOURNEY",
+      "to": "Journey:UJ-003",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Journey:UJ-003",
+      "type": "TOUCHES_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Journey:UJ-003",
+      "type": "TOUCHES_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Journey:UJ-003",
+      "type": "TOUCHES_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:E2E-003",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-003",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Actor:admin",
+      "type": "PERFORMS_JOURNEY",
+      "to": "Journey:UJ-004",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Journey:UJ-004",
+      "type": "TOUCHES_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:TC-AUTH-001",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-004",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:TC-AUTH-002",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-004",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:TC-AUTH-003",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-004",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:TC-AUTH-004",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-004",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:E2E-003",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-004",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Actor:admin",
+      "type": "PERFORMS_JOURNEY",
+      "to": "Journey:UJ-005",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Journey:UJ-005",
+      "type": "TOUCHES_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Journey:UJ-005",
+      "type": "TOUCHES_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:E2E-003",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-005",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:E2E-004",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-005",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Actor:remote-worker",
+      "type": "PERFORMS_JOURNEY",
+      "to": "Journey:UJ-006",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Journey:UJ-006",
+      "type": "TOUCHES_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Journey:UJ-006",
+      "type": "TOUCHES_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:E2E-004",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-006",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:E2E-005",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-006",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Actor:buyer",
+      "type": "PERFORMS_JOURNEY",
+      "to": "Journey:UJ-007",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Journey:UJ-007",
+      "type": "TOUCHES_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Test:TC-ORD-005",
+      "type": "VERIFIES_JOURNEY",
+      "to": "Journey:UJ-007",
+      "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Signal:SIG-003",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-003-city-area-wider-than-data.md"
+    },
+    {
+      "from": "Signal:SIG-004",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-004-paint-relief-natural-colors.md"
+    },
+    {
+      "from": "Signal:SIG-001",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/done/SIG-001-framed-3d-maps.md"
+    },
+    {
+      "from": "Signal:SIG-002",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/done/SIG-002-city-mode-overpass-outage.md"
+    },
+    {
+      "from": "Epic:EPIC-001",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-001",
+      "source": "work/explore/active/EPIC-001-framed-3d-map-studio/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-001",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-002",
+      "source": "work/explore/active/EPIC-001-framed-3d-map-studio/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-002",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-001",
+      "source": "work/explore/active/EPIC-002-storefront-toys-furniture/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-003",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-001",
+      "source": "work/explore/active/EPIC-003-admin-auth-and-order-management/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-003",
+      "type": "TARGETS_REPO",
+      "to": "Repo:be",
+      "source": "work/explore/active/EPIC-003-admin-auth-and-order-management/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-003",
+      "type": "TARGETS_REPO",
+      "to": "Repo:fe",
+      "source": "work/explore/active/EPIC-003-admin-auth-and-order-management/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-003",
+      "type": "TARGETS_REPO",
+      "to": "Repo:deploy",
+      "source": "work/explore/active/EPIC-003-admin-auth-and-order-management/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-004",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-001",
+      "source": "work/explore/active/EPIC-004-remote-job-prep-and-cnc-printer-pipeline/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-004",
+      "type": "TARGETS_REPO",
+      "to": "Repo:job-prep-service",
+      "source": "work/explore/active/EPIC-004-remote-job-prep-and-cnc-printer-pipeline/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-004",
+      "type": "TARGETS_REPO",
+      "to": "Repo:be",
+      "source": "work/explore/active/EPIC-004-remote-job-prep-and-cnc-printer-pipeline/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-004",
+      "type": "TARGETS_REPO",
+      "to": "Repo:fe",
+      "source": "work/explore/active/EPIC-004-remote-job-prep-and-cnc-printer-pipeline/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-004",
+      "type": "TARGETS_REPO",
+      "to": "Repo:deploy",
+      "source": "work/explore/active/EPIC-004-remote-job-prep-and-cnc-printer-pipeline/epic.md"
+    }
+  ]
+}

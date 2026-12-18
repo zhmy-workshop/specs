@@ -1,0 +1,123 @@
+# Modeled Business Entities — žmi_radionica Unity Spec Ontology
+
+entities:
+  - id: Entity:FrameSize
+    name: Wooden Frame Size
+    domain: Domain:map-studio
+    status: live
+    certification: certified
+    code_ref: fe/src/types/map.ts#FrameSize
+    description: Physical outer and inner insert millimeter dimensions, border/depth, and base RSD price for solid wood frames (20x20, 30x30, 30x40, 40x50 cm).
+    invariants:
+      - "Inner insert fits inside outer frame with +0.5 mm rabbet clearance."
+
+  - id: Entity:WoodFinish
+    name: Solid Wood Frame Finish
+    domain: Domain:map-studio
+    status: live
+    certification: certified
+    code_ref: fe/src/types/map.ts#WoodFinish
+    description: Solid wood species and stain finish (Natural Oak, Dark Walnut, Nordic Ash, Charcoal Stained Ash) with RSD price delta.
+
+  - id: Entity:ReliefMaterial
+    name: Relief Fabrication Material
+    domain: Domain:map-studio
+    status: live
+    certification: certified
+    code_ref: fe/src/types/map.ts#ReliefMaterial
+    description: Material and target fabrication process (3d-print PLA variants or cnc Carved Beech Wood) with RSD price delta.
+
+  - id: Entity:TerrainGrid
+    name: DEM Terrain Elevation Grid
+    domain: Domain:map-studio
+    status: live
+    certification: certified
+    code_ref: fe/src/types/map.ts#TerrainGrid
+    description: Row-major Float32 elevation grid in meters sourced from AWS Terrarium DEM tiles or deterministic procedural fallback.
+
+  - id: Entity:CityData
+    name: Normalized Urban Vector Data
+    domain: Domain:map-studio
+    status: live
+    certification: certified
+    code_ref: fe/src/types/map.ts#CityData
+    description: Normalized [0..1] buildings, tiered roads, water, and parks sourced from Overpass mirrors, OSM API 0.6 /map fallback, or procedural fallback.
+
+  - id: Entity:JobSpec
+    name: Workshop Fabrication Job Specification
+    domain: Domain:map-studio
+    status: live
+    certification: certified
+    code_ref: fe/src/engine/specExporter.ts#buildWorkshopJobSpec
+    description: Canonical JSON blueprint containing geographic bounds, map scale, solid wood frame cut list, +0.5 mm rabbet clearance, insert parameters, and pricing.
+    relates_to:
+      - target: Entity:FrameSize
+        type: REFERENCES
+      - target: Entity:WoodFinish
+        type: REFERENCES
+      - target: Entity:ReliefMaterial
+        type: REFERENCES
+
+  - id: Entity:Product
+    name: Storefront Product & Variant
+    domain: Domain:web-shop
+    status: planned
+    certification: draft
+    description: Bilingual (SR/EN) catalog product across Maps, Toys, Custom 3D Prints, and Kids Furniture with authoritative server-side RSD pricing.
+
+  - id: Entity:AdminUser
+    name: Workshop Staff Account
+    domain: Domain:admin-auth
+    status: planned
+    certification: draft
+    description: Authenticated human workshop user with Argon2id/bcrypt password hash and RBAC role (ADMIN or OPERATOR).
+
+  - id: Entity:ServiceToken
+    name: Scoped Machine Service Token
+    domain: Domain:admin-auth
+    status: planned
+    certification: draft
+    description: Scoped bearer credential used by remote workshop daemons (job-prep-service) for outbound-only queue/callback access and heartbeats.
+
+  - id: Entity:Order
+    name: Customer Order
+    domain: Domain:order-management
+    status: planned
+    certification: draft
+    description: Authoritative customer order ledger entry progressing through the audited state machine (NEW -> CONFIRMED -> QUEUED_FOR_PREP -> IN_PREP -> READY_FOR_FABRICATION -> IN_FABRICATION -> PACKED -> SHIPPED -> DELIVERED).
+    relates_to:
+      - target: Entity:OrderItem
+        type: CONTAINS
+      - target: Entity:OrderStatusEvent
+        type: AUDITED_BY
+
+  - id: Entity:OrderItem
+    name: Order Line Item
+    domain: Domain:order-management
+    status: planned
+    certification: draft
+    description: Single purchased catalog variant or custom-configured map item linking to an immutable JobSpec in Object Storage.
+    relates_to:
+      - target: Entity:Product
+        type: REFERENCES
+      - target: Entity:JobSpec
+        type: ATTACHES
+
+  - id: Entity:OrderStatusEvent
+    name: Order Status Audit Event
+    domain: Domain:order-management
+    status: planned
+    certification: draft
+    description: Immutable audit log entry recording fromStatus, toStatus, actorType (ADMIN/SYSTEM/WORKER), timestamp, and note.
+
+  - id: Entity:FabricationJob
+    name: Asynchronous Fabrication Prep Job
+    domain: Domain:job-prep-and-fabrication
+    status: planned
+    certification: draft
+    description: Unit of heavy geometry/slicing/CAM processing executed on the remote workshop machine producing checksum-verified STL, PNG, SVG/DXF, or G-code artifacts.
+    relates_to:
+      - target: Entity:OrderItem
+        type: PREPARES_ARTIFACTS_FOR
+      - target: Entity:JobSpec
+        type: CONSUMES_SPEC

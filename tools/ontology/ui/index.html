@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>žmi_radionica — Spec Ontology Manager</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d97706'/><text x='16' y='22' text-anchor='middle' font-size='18' font-weight='bold' fill='white'>Ω</text></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">Ω</div>
+      <div>
+        <div class="brand-title">žmi_radionica · Ontology Manager</div>
+        <div class="brand-sub">Unity Spec Control Plane · Modeled vs. Learned Knowledge</div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input
+        id="global-search"
+        type="search"
+        placeholder="Jump to node (e.g. JobSheetJSON, UJ-006, Order, SIG-003)..."
+        autocomplete="off"
+      />
+      <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="graph" type="button">Graph Explorer</button>
+      <button class="tab" data-tab="health" type="button">Health &amp; Governance</button>
+      <button class="tab" data-tab="inventory" type="button">Node Inventory</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <span id="validation-pill" class="pill pill-neutral">Loading…</span>
+      <button id="rebuild-btn" class="btn-primary" type="button" title="Recompile YAML & Markdown specs">
+        Recompile
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- TAB 1: GRAPH EXPLORER -->
+    <section id="tab-graph" class="tab-panel active graph-layout">
+      <aside class="sidebar-left">
+        <div class="panel-section">
+          <div class="section-title">View Presets</div>
+          <div class="preset-list">
+            <button class="preset-btn active" data-preset="core" type="button">Architecture Core</button>
+            <button class="preset-btn" data-preset="learned" type="button">Learned &amp; Active Changes</button>
+            <button class="preset-btn" data-preset="qa" type="button">Requirements &amp; QA</button>
+            <button class="preset-btn" data-preset="all" type="button">Full System Graph</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title">Domain Focus</div>
+          <select id="domain-filter" class="select-input">
+            <option value="all">All Domains</option>
+          </select>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title">Knowledge Tiers</div>
+          <label class="check-row"><input type="checkbox" class="tier-filter" value="modeled" checked /> Modeled (Governed)</label>
+          <label class="check-row"><input type="checkbox" class="tier-filter" value="learned" checked /> Learned (Signals / Evolve)</label>
+          <label class="check-row"><input type="checkbox" class="tier-filter" value="delta" checked /> Active Deltas (Changes / Tasks)</label>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title">Blast Radius Isolation</div>
+          <label class="check-row">
+            <input type="checkbox" id="isolate-blast" />
+            Isolate selected subgraph
+          </label>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-title">Node Types</div>
+          <div id="type-filters" class="type-chip-list"></div>
+        </div>
+      </aside>
+
+      <div class="canvas-stage">
+        <svg id="graph-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow-default" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4b5563" />
+            </marker>
+            <marker id="arrow-highlight" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f59e0b" />
+            </marker>
+          </defs>
+          <g id="viewport">
+            <g id="edges-layer"></g>
+            <g id="edge-labels-layer"></g>
+            <g id="nodes-layer"></g>
+          </g>
+        </svg>
+
+        <div class="canvas-hud-top">
+          <span id="visible-stats">0 nodes · 0 edges</span>
+          <span id="selection-banner" class="hidden"></span>
+        </div>
+
+        <div class="canvas-controls">
+          <button id="zoom-in" type="button" title="Zoom In">+</button>
+          <button id="zoom-out" type="button" title="Zoom Out">−</button>
+          <button id="zoom-fit" type="button" title="Fit Graph">Fit</button>
+          <button id="relayout-btn" type="button" title="Re-run Layout">Layout</button>
+        </div>
+
+        <div class="legend-bar">
+          <span><i class="dot tier-modeled"></i> Modeled</span>
+          <span><i class="dot tier-learned"></i> Learned (Dashed)</span>
+          <span><i class="dot tier-delta"></i> Active Delta</span>
+          <span><i class="dot blast-ring"></i> Blast Radius</span>
+        </div>
+      </div>
+
+      <aside class="sidebar-right" id="inspector">
+        <div class="inspector-empty">
+          <h3>Node &amp; Blast Radius Inspector</h3>
+          <p>Click any node in the graph to inspect its governed metadata, direct 1-hop relationships, and 2-hop operational blast radius across repositories.</p>
+          <div class="quick-picks">
+            <div class="section-title">Quick Inspect</div>
+            <button class="quick-btn" data-node="Contract:JobSheetJSON" type="button">Contract:JobSheetJSON</button>
+            <button class="quick-btn" data-node="Entity:Order" type="button">Entity:Order</button>
+            <button class="quick-btn" data-node="Journey:UJ-006" type="button">Journey:UJ-006 (Remote Prep)</button>
+            <button class="quick-btn" data-node="Signal:SIG-003" type="button">Signal:SIG-003 (Learned)</button>
+            <button class="quick-btn" data-node="Change:CHG-005" type="button">Change:CHG-005 (Active)</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TAB 2: HEALTH & GOVERNANCE -->
+    <section id="tab-health" class="tab-panel scroll-panel">
+      <div class="container">
+        <div id="health-kpis" class="kpi-grid"></div>
+        <div class="two-col">
+          <div class="card">
+            <h3>Automated Ontology Insights</h3>
+            <div id="insights-list" class="insights-list"></div>
+          </div>
+          <div class="card">
+            <h3>Open Learned Signals (Hotspots)</h3>
+            <div id="hotspots-list" class="insights-list"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Requirements Without Dedicated Test Cases (<code>TC-*</code>)</h3>
+          <div class="table-wrap">
+            <table id="unverified-table">
+              <thead>
+                <tr><th>Requirement</th><th>Domain</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NODE INVENTORY -->
+    <section id="tab-inventory" class="tab-panel scroll-panel">
+      <div class="container">
+        <div class="inventory-toolbar">
+          <input id="inv-search" type="search" placeholder="Filter inventory by ID, name, domain, or source file…" />
+          <select id="inv-tier" class="select-input">
+            <option value="all">All Tiers</option>
+            <option value="modeled">Modeled</option>
+            <option value="learned">Learned</option>
+            <option value="delta">Active Deltas</option>
+          </select>
+          <select id="inv-type" class="select-input">
+            <option value="all">All Types</option>
+          </select>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table id="inventory-table">
+              <thead>
+                <tr><th>ID</th><th>Type</th><th>Tier</th><th>Name</th><th>Status / State</th><th>Source</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

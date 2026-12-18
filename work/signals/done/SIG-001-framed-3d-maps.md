@@ -26,5 +26,5 @@ Before building the full multi-category catalog, we need to solve the hardest te
 Manual GIS-to-STL/CAM conversion takes 30–90 minutes per custom map order. Automating it inside the storefront turns custom framed 3D maps into a scalable, high-margin flagship product for **žmi_radionica**.
 
 ## Next Step
-- [x] Promoted to [`EPIC-001`](../02-explore/EPIC-001-framed-3d-map-studio.md) (3D Map Studio & Fabrication Exports)
-- [x] Promoted to [`EPIC-002`](../02-explore/EPIC-002-storefront-toys-furniture.md) (Toys, 3D Prints & Custom Kids Furniture Catalog)
+- [x] Promoted to [`EPIC-001`](../../explore/active/EPIC-001-framed-3d-map-studio/epic.md) (3D Map Studio & Fabrication Exports)
+- [x] Promoted to [`EPIC-002`](../../explore/active/EPIC-002-storefront-toys-furniture/epic.md) (Toys, 3D Prints & Custom Kids Furniture Catalog)
