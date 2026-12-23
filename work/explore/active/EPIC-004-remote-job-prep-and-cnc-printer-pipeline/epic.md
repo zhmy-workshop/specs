@@ -12,8 +12,8 @@ target_repos:
 living_docs_to_update:
   - system/01-hld.md
   - system/02-architecture.md
-  - system/03-diagrams/order-to-fabrication-flow.mmd
-  - system/03-diagrams/deployment-topology.mmd
+  - system/03-diagrams/order-to-fabrication-flow.md
+  - system/03-diagrams/deployment-topology.md
   - system/05-test-plan.md
   - system/06-devops-plan.md
   - domains/job-prep-and-fabrication/requirements.md

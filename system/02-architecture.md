@@ -58,9 +58,9 @@ Currently deployed as a self-contained static SPA built with Vite (`npm run buil
 
 ## 4. Diagrams
 See [`03-diagrams/`](./03-diagrams/):
-- [`system-context.mmd`](./03-diagrams/system-context.mmd)
-- [`order-to-fabrication-flow.mmd`](./03-diagrams/order-to-fabrication-flow.mmd)
-- [`deployment-topology.mmd`](./03-diagrams/deployment-topology.mmd)
+- [`system-context.md`](./03-diagrams/system-context.md)
+- [`order-to-fabrication-flow.md`](./03-diagrams/order-to-fabrication-flow.md)
+- [`deployment-topology.md`](./03-diagrams/deployment-topology.md)
 
 ---
 

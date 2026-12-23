@@ -1,3 +1,8 @@
+# System Context
+
+> Living diagram — update whenever a service, repo, or external dependency is added or removed.
+
+```mermaid
 flowchart TB
     Buyer["Buyer (Browser)"]
     Admin["Workshop Admin / Operator (Browser)"]
@@ -46,3 +51,5 @@ flowchart TB
     JobPrep -. "Future" .-> CncSvc
     PrinterSvc -.-> Machines
     CncSvc -.-> Machines
+```
+
