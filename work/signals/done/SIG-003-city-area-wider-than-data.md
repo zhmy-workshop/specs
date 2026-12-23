@@ -2,7 +2,8 @@
 id: SIG-003
 title: City relief renders as a small patch when selected area exceeds ~4 km
 type: problem
-status: new
+status: explored
+promoted_to: STORY-008
 reported_by: "@milicaglumicic-speedstep"
 date: 2026-12-16
 area: 3d-maps
@@ -27,4 +28,4 @@ Buyers expect the area inside the map viewfinder to fill the wooden frame edge-t
 - Observed on Bela Crkva (`460 × 360 mm` frame): buildings and streets clustered in the center with empty margins around them.
 
 ## Next Step
-- [ ] Review and promote to `02-explore/` (link resulting `EPIC-NNN` / `STORY-NNN` here)
+- [x] Review and promote to `02-explore/` — promoted to `EPIC-001` / `STORY-008` / `TASK-022` (`GOV-003`)
