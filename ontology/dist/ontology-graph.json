@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0.0",
   "ontology_name": "zhmy-workshop-unity-spec-ontology",
-  "generated_at": "2026-12-18T12:23:42.422Z",
+  "generated_at": "2026-12-23T14:59:49.206Z",
   "health": {
     "valid": true,
     "error_count": 0,
     "warning_count": 0,
-    "total_nodes": 138,
-    "total_edges": 286,
+    "total_nodes": 141,
+    "total_edges": 291,
     "counts_by_tier": {
-      "modeled": 128,
+      "modeled": 129,
       "learned": 6,
-      "delta": 4
+      "delta": 6
     },
     "counts_by_type": {
       "Domain": 5,
@@ -21,19 +21,20 @@
       "Contract": 9,
       "Action": 7,
       "Requirement": 46,
-      "TestCase": 30,
+      "TestCase": 31,
       "ADR": 2,
       "UserJourney": 7,
       "Signal": 4,
       "Evolve": 2,
-      "Epic": 4
+      "Epic": 4,
+      "Task": 2
     },
     "metrics": {
-      "functional_req_coverage_pct": 66,
-      "live_req_coverage_pct": 55,
+      "functional_req_coverage_pct": 68,
+      "live_req_coverage_pct": 64,
       "journey_e2e_coverage_pct": 100,
       "contract_lineage_pct": 100,
-      "open_learned_signals": 2
+      "open_learned_signals": 1
     },
     "unverified_requirements": [
       {
@@ -51,12 +52,6 @@
       {
         "id": "Req:REQ-MAP-001",
         "code": "REQ-MAP-001",
-        "status": "live",
-        "domain": "Domain:map-studio"
-      },
-      {
-        "id": "Req:REQ-MAP-002",
-        "code": "REQ-MAP-002",
         "status": "live",
         "domain": "Domain:map-studio"
       },
@@ -118,7 +113,6 @@
     "uncovered_journeys": [],
     "signal_hotspots": {
       "Domain:map-studio": [
-        "SIG-003: City relief renders as a small patch when selected area exceeds ~4 km",
         "SIG-004: Paint 3D relief with natural/thematic colors (water, city, greenery, mountains)"
       ]
     },
@@ -126,12 +120,12 @@
       {
         "severity": "info",
         "category": "requirement-coverage",
-        "message": "13 of 38 functional requirements do not yet have a dedicated TC-* test case: REQ-AUTH-002, REQ-FAB-007, REQ-MAP-001, REQ-MAP-002, REQ-MAP-005, REQ-MAP-010, REQ-MAP-011, REQ-MAP-012, REQ-ORD-004, REQ-ORD-006, REQ-SHOP-001, REQ-SHOP-002, REQ-SHOP-006"
+        "message": "12 of 38 functional requirements do not yet have a dedicated TC-* test case: REQ-AUTH-002, REQ-FAB-007, REQ-MAP-001, REQ-MAP-005, REQ-MAP-010, REQ-MAP-011, REQ-MAP-012, REQ-ORD-004, REQ-ORD-006, REQ-SHOP-001, REQ-SHOP-002, REQ-SHOP-006"
       },
       {
         "severity": "actionable",
         "category": "learned-knowledge-hotspot",
-        "message": "Domain:map-studio has 2 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-003: City relief renders as a small patch when selected area exceeds ~4 km | SIG-004: Paint 3D relief with natural/thematic colors (water, city, greenery, mountains))"
+        "message": "Domain:map-studio has 1 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-004: Paint 3D relief with natural/thematic colors (water, city, greenery, mountains))"
       }
     ]
   },
@@ -1204,7 +1198,7 @@
       "knowledge_tier": "modeled",
       "domain": "Domain:map-studio",
       "priority": "Must",
-      "name": "An aspect-ratio-locked viewfinder on the Leaflet map synchronizes with the selected wooden frame's inner insert dimensions (`180×180`, `270×270`, `370×270`, `460×360 mm`).",
+      "name": "An aspect-ratio-locked viewfinder on the Leaflet map synchronizes with the selected wooden frame's inner insert dimensions (`180×180`, `270×270`, `370×270`, `460×360 mm`). In City mode, dynamic Leaflet `minZoom` caps both width and height to ~4 km (auto-zooming when switching from Terrain mode).",
       "status": "live",
       "source": "domains/map-studio/requirements.md"
     },
@@ -1228,7 +1222,7 @@
       "knowledge_tier": "modeled",
       "domain": "Domain:map-studio",
       "priority": "Must",
-      "name": "Support **City Map** mode using OpenStreetMap Overpass data (3 mirrors) with automatic secondary fallback to OSM API 0.6 `/map` when Overpass mirrors fail, configurable building height scale, and deterministic procedural fallback when all live endpoints are unavailable.",
+      "name": "Support **City Map** mode using OpenStreetMap Overpass data (3 mirrors, latitude-aware `<= 4.5 km` window) with automatic secondary fallback to OSM API 0.6 `/map` (`0.012 × 0.016°` clamp) when Overpass mirrors fail, projecting and returning effective `qBounds` so models fill the frame edge-to-edge, configurable building height scale, and deterministic procedural fallback when all live endpoints are unavailable.",
       "status": "live",
       "source": "domains/map-studio/requirements.md"
     },
@@ -1429,6 +1423,20 @@
       "domain": "Domain:map-studio",
       "name": "Load City map (e.g. Beograd — Kalemegdan) -> `fetchCityData` automatically falls back to `api.openstreetmap.org/api/0.6/map` and renders real OSM buildings/roads (`source: 'osm-overpass'`) without procedural fallback",
       "verifies_reqs": [
+        "REQ-MAP-004"
+      ],
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "id": "Test:TC-MAP-009",
+      "code": "TC-MAP-009",
+      "type": "TestCase",
+      "subtype": "Integration / Browser",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "name": "Try zooming out past ~4 km and generate city model (Overpass or OSM API 0.6 fallback) -> Leaflet enforces dynamic `minZoom` keeping both width and height `<= ~4 km` (auto-zooming from Terrain); generated 3D city model projects against `qBounds` and fills the wooden frame edge-to-edge with no empty center-patch margins",
+      "verifies_reqs": [
+        "REQ-MAP-002",
         "REQ-MAP-004"
       ],
       "source": "domains/map-studio/test-cases.md"
@@ -1804,18 +1812,6 @@
       "source": "system/08-user-journeys.md"
     },
     {
-      "id": "Signal:SIG-003",
-      "code": "SIG-003",
-      "type": "Signal",
-      "knowledge_tier": "learned",
-      "name": "City relief renders as a small patch when selected area exceeds ~4 km",
-      "signal_type": "problem",
-      "status": "new",
-      "domain": "Domain:map-studio",
-      "reported_by": "@milicaglumicic-speedstep",
-      "source": "work/signals/active/SIG-003-city-area-wider-than-data.md"
-    },
-    {
       "id": "Signal:SIG-004",
       "code": "SIG-004",
       "type": "Signal",
@@ -1850,6 +1846,18 @@
       "domain": "Domain:map-studio",
       "reported_by": "@milicaglumicic-speedstep",
       "source": "work/signals/done/SIG-002-city-mode-overpass-outage.md"
+    },
+    {
+      "id": "Signal:SIG-003",
+      "code": "SIG-003",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "City relief renders as a small patch when selected area exceeds ~4 km",
+      "signal_type": "problem",
+      "status": "explored",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/done/SIG-003-city-area-wider-than-data.md"
     },
     {
       "id": "Evolve:EVO-001",
@@ -1906,6 +1914,23 @@
       "name": "Remote Job Preparation Service & Printer/CNC Pipeline",
       "status": "draft",
       "source": "work/explore/active/EPIC-004-remote-job-prep-and-cnc-printer-pipeline/epic.md"
+    },
+    {
+      "id": "Task:undefined",
+      "type": "Task",
+      "knowledge_tier": "delta",
+      "repo": null,
+      "source": "work/govern/active/STORY-008-city-viewfinder-limit/GOV-003-gate.md"
+    },
+    {
+      "id": "Task:TASK-022",
+      "code": "TASK-022",
+      "type": "Task",
+      "knowledge_tier": "delta",
+      "name": "Enforce ~4 km city viewfinder limit and align OSM projection bounds",
+      "state": "in-review",
+      "repo": "Repo:fe",
+      "source": "work/govern/active/STORY-008-city-viewfinder-limit/TASK-022-fe-city-viewfinder-limit.md"
     }
   ],
   "edges": [
@@ -3134,6 +3159,24 @@
       "source": "domains/map-studio/test-cases.md"
     },
     {
+      "from": "Test:TC-MAP-009",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-009",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-002",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-009",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-004",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
       "from": "Req:REQ-ORD-001",
       "type": "OWNED_BY_DOMAIN",
       "to": "Domain:order-management",
@@ -3530,12 +3573,6 @@
       "source": "system/08-user-journeys.md"
     },
     {
-      "from": "Signal:SIG-003",
-      "type": "OBSERVED_IN_DOMAIN",
-      "to": "Domain:map-studio",
-      "source": "work/signals/active/SIG-003-city-area-wider-than-data.md"
-    },
-    {
       "from": "Signal:SIG-004",
       "type": "OBSERVED_IN_DOMAIN",
       "to": "Domain:map-studio",
@@ -3554,6 +3591,12 @@
       "source": "work/signals/done/SIG-002-city-mode-overpass-outage.md"
     },
     {
+      "from": "Signal:SIG-003",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/done/SIG-003-city-area-wider-than-data.md"
+    },
+    {
       "from": "Epic:EPIC-001",
       "type": "MOTIVATED_BY_SIGNAL",
       "to": "Signal:SIG-001",
@@ -3563,6 +3606,12 @@
       "from": "Epic:EPIC-001",
       "type": "MOTIVATED_BY_SIGNAL",
       "to": "Signal:SIG-002",
+      "source": "work/explore/active/EPIC-001-framed-3d-map-studio/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-001",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-003",
       "source": "work/explore/active/EPIC-001-framed-3d-map-studio/epic.md"
     },
     {
@@ -3624,6 +3673,12 @@
       "type": "TARGETS_REPO",
       "to": "Repo:deploy",
       "source": "work/explore/active/EPIC-004-remote-job-prep-and-cnc-printer-pipeline/epic.md"
+    },
+    {
+      "from": "Task:TASK-022",
+      "type": "EXECUTED_IN_REPO",
+      "to": "Repo:fe",
+      "source": "work/govern/active/STORY-008-city-viewfinder-limit/TASK-022-fe-city-viewfinder-limit.md"
     }
   ]
 }

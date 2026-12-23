@@ -5,6 +5,7 @@ status: in-progress
 source_signals:
   - SIG-001
   - SIG-002
+  - SIG-003
 owner: "@zhy1co"
 date: 2026-12-16
 ---
@@ -56,6 +57,17 @@ Enable any buyer on **žmi_radionica** to select an area on a real map, preview 
 - [x] Procedural fallback only appears when OSM API also fails
 - [x] `npm run build` (`tsc --noEmit && vite build`) passes cleanly
 
+### STORY-008: Edge-to-Edge City Viewfinder & Aligned OSM Bounds
+**As a** buyer and workshop operator, **I want** city mode to cap the viewfinder around ~4 km and project fetched OSM data against the effective query bounds, **so that** the 3D relief fills the wooden frame edge-to-edge without empty margins.
+
+- [x] `TASK-022` (`fe`): Enforce dynamic Leaflet `minZoom` in City mode (`MAX_CITY_SPAN_KM = 4.0`), switch Overpass clamping to a latitude-aware `4.5 km` window (`clampBoundsToMaxKm`), and project/return `qBounds` for both Overpass and OSM API 0.6 fallback.
+
+**Acceptance Criteria**
+- [x] City mode dynamically caps viewfinder width and height to ~4 km and auto-zooms when switching from Terrain mode
+- [x] Overpass fetches a latitude-aware `<= 4.5 km` window and projects features against `qBounds` (no silent center-patch shrink)
+- [x] OSM API 0.6 fallback projects features against `qBounds` and returns `bounds: qBounds`
+- [x] `npm run build` (`tsc --noEmit && vite build`) passes cleanly
+
 ## Linked Governance & Outcomes
-- Govern: [`GOV-001`](../../../govern/done/GOV-001-map-studio-mvp/gov.md) · [`GOV-002`](../../../govern/done/GOV-002-osm-city-fallback/gov.md)
+- Govern: [`GOV-001`](../../../govern/done/GOV-001-map-studio-mvp/gov.md) · [`GOV-002`](../../../govern/done/GOV-002-osm-city-fallback/gov.md) · [`GOV-003`](../../../govern/active/STORY-008-city-viewfinder-limit/GOV-003-gate.md)
 - Evolve: [`EVO-001`](../../../evolve/active/EVO-001-map-studio-v1.md) · [`EVO-002`](../../../evolve/active/EVO-002-city-data-reliability.md)
