@@ -47,4 +47,4 @@ Built the v1 **žmi_radionica** Vite + React + TypeScript storefront with an int
 - [x] Binary STL export verified (`3510` triangles, exact `84 + N*50` byte length)
 - [x] 16-bit PNG export verified (valid PNG signature, `IHDR` bitDepth=16, colorType=0)
 - [x] Layered SVG export verified (true-mm `width="270mm" height="270mm"`, marching-squares contour layers)
-- [x] Linked to [`EVO-001`](../04-evolve/EVO-001-map-studio-v1.md) for workshop & buyer outcome tracking
+- [x] Linked to [`EVO-001`](../../../evolve/active/EVO-001-map-studio-v1.md) for workshop & buyer outcome tracking

@@ -12,3 +12,4 @@
 | `TC-MAP-005` | `REQ-MAP-003`, `REQ-MAP-004` | Network blocked or API rate-limited | Load Terrain or City map | Falls back deterministically to procedural geometry with visible fallback indicator; all 4 exports still succeed | Integration |
 | `TC-MAP-006` | `REQ-MAP-006` | Tara Mountain `20×20` STL sliced in Bambu Studio / PrusaSlicer | Physical PLA test print & frame assembly | Zero slicer repair warnings; insert fits inside oak frame with `+0.5 mm` clearance | Physical QA |
 | `TC-MAP-007` | `REQ-MAP-007` | Beech CNC 16-bit PNG imported into CAM | Physical CNC relief carve | Smooth terrain slopes without 8-bit stair-stepping | Physical QA |
+| `TC-MAP-008` | `REQ-MAP-004` | All 3 Overpass mirrors fail or return non-JSON errors | Load City map (e.g. Beograd — Kalemegdan) | `fetchCityData` automatically falls back to `api.openstreetmap.org/api/0.6/map` and renders real OSM buildings/roads (`source: 'osm-overpass'`) without procedural fallback | Integration |

@@ -1,7 +1,7 @@
 ---
 id: GOV-002
 title: OSM API 0.6 fallback for city mode when Overpass is down
-status: in-review
+status: verified
 epic: EPIC-001
 stories:
   - STORY-007
@@ -34,4 +34,4 @@ Updated `fetchCityData` in `src/services/overpass.ts` so city mode degrades grac
 - [ ] Exported STL / PNG / SVG checked for dimensions & validity — N/A (data-fetching service only; geometry builders unchanged)
 - [ ] Bilingual `SR` / `EN` copy verified — N/A (no UI copy changed)
 - [ ] Responsive layout checked (desktop & mobile) — N/A (no layout or CSS changed)
-- [x] Linked to [`EVO-002`](../04-evolve/EVO-002-city-data-reliability.md) for outcome tracking
+- [x] Linked to [`EVO-002`](../../../evolve/active/EVO-002-city-data-reliability.md) for outcome tracking

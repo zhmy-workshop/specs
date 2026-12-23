@@ -2,7 +2,7 @@
 id: SIG-002
 title: City mode falls back to procedural preview when Overpass mirrors fail
 type: problem
-status: promoted
+status: done
 reported_by: "@milicaglumicic-speedstep"
 date: 2026-12-16
 area: 3d-maps

@@ -1,0 +1,120 @@
+# Modeled Contracts (File Formats, REST APIs, Queue Schemas) — žmi_radionica Unity Spec Ontology
+
+contracts:
+  - id: Contract:JobSheetJSON
+    name: Workshop Job Sheet JSON Schema v1
+    kind: file-json
+    domain: Domain:map-studio
+    status: live
+    certification: certified
+    doc: domains/map-studio/contracts.md
+    producers:
+      - Repo:fe
+    consumers:
+      - Repo:be
+      - Repo:job-prep-service
+    governs_entity: Entity:JobSpec
+
+  - id: Contract:BinarySTLSpec
+    name: Watertight Z-Up Binary STL (mm)
+    kind: binary-cad
+    domain: Domain:map-studio
+    status: live
+    certification: certified
+    doc: domains/map-studio/contracts.md
+    producers:
+      - Repo:fe
+      - Repo:job-prep-service
+    consumers:
+      - Repo:fe
+
+  - id: Contract:Heightmap16BitPNG
+    name: 16-Bit Grayscale CNC Heightmap PNG
+    kind: binary-image
+    domain: Domain:map-studio
+    status: live
+    certification: certified
+    doc: domains/map-studio/contracts.md
+    producers:
+      - Repo:fe
+      - Repo:job-prep-service
+    consumers:
+      - Repo:fe
+
+  - id: Contract:LayeredSVGSpec
+    name: Physical-Millimeter Layered Contour/City SVG
+    kind: vector-cad
+    domain: Domain:map-studio
+    status: live
+    certification: certified
+    doc: domains/map-studio/contracts.md
+    producers:
+      - Repo:fe
+      - Repo:job-prep-service
+    consumers:
+      - Repo:fe
+
+  - id: Contract:StorefrontCatalogAPI
+    name: Public Catalog & Cart Quote REST API
+    kind: rest-openapi
+    domain: Domain:web-shop
+    status: planned
+    certification: draft
+    doc: domains/web-shop/contracts.md
+    producers:
+      - Repo:be
+    consumers:
+      - Repo:fe
+    governs_entity: Entity:Product
+
+  - id: Contract:AdminAuthAPI
+    name: Admin Session & RBAC Auth REST API
+    kind: rest-openapi
+    domain: Domain:admin-auth
+    status: planned
+    certification: draft
+    doc: domains/admin-auth/contracts.md
+    producers:
+      - Repo:be
+    consumers:
+      - Repo:fe
+    governs_entity: Entity:AdminUser
+
+  - id: Contract:OrderManagementAPI
+    name: Public Order Submission, Tracking & Admin Fulfillment REST API
+    kind: rest-openapi
+    domain: Domain:order-management
+    status: planned
+    certification: draft
+    doc: domains/order-management/contracts.md
+    producers:
+      - Repo:be
+    consumers:
+      - Repo:fe
+    governs_entity: Entity:Order
+
+  - id: Contract:FabricationJobQueueMsg
+    name: FabricationJobRequested Queue Message v1
+    kind: async-queue-json
+    domain: Domain:job-prep-and-fabrication
+    status: planned
+    certification: draft
+    doc: domains/job-prep-and-fabrication/contracts.md
+    producers:
+      - Repo:be
+    consumers:
+      - Repo:job-prep-service
+    governs_entity: Entity:FabricationJob
+
+  - id: Contract:WorkerCallbackAPI
+    name: Remote Worker Heartbeat & Job Completion REST API
+    kind: rest-openapi
+    domain: Domain:job-prep-and-fabrication
+    status: planned
+    certification: draft
+    doc: domains/job-prep-and-fabrication/contracts.md
+    producers:
+      - Repo:be
+    consumers:
+      - Repo:job-prep-service
+    governs_entity: Entity:FabricationJob

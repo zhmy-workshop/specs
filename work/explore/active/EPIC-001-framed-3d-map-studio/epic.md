@@ -57,5 +57,5 @@ Enable any buyer on **žmi_radionica** to select an area on a real map, preview 
 - [x] `npm run build` (`tsc --noEmit && vite build`) passes cleanly
 
 ## Linked Governance & Outcomes
-- Govern: [`GOV-001`](../03-govern/GOV-001-map-studio-mvp.md) · [`GOV-002`](../03-govern/GOV-002-osm-city-fallback.md)
-- Evolve: [`EVO-001`](../04-evolve/EVO-001-map-studio-v1.md) · [`EVO-002`](../04-evolve/EVO-002-city-data-reliability.md)
+- Govern: [`GOV-001`](../../../govern/done/GOV-001-map-studio-mvp/gov.md) · [`GOV-002`](../../../govern/done/GOV-002-osm-city-fallback/gov.md)
+- Evolve: [`EVO-001`](../../../evolve/active/EVO-001-map-studio-v1.md) · [`EVO-002`](../../../evolve/active/EVO-002-city-data-reliability.md)

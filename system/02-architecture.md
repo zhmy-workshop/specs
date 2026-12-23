@@ -11,7 +11,7 @@ Each deployable unit lives in its own Git repository and is composed into one sy
 
 | Repository | Status | Runtime / Tech Stack | Responsibility |
 |---|---|---|---|
-| `specs` | **Live** | Markdown, Mermaid, OpenAPI/JSON Schema | Living Source of Truth (HLD, Architecture, Diagrams, Requirements, Contracts, Test Plan, DevOps Plan) + 4-stage workflow (`01-signal` → `04-evolve`). |
+| `specs` | **Live** | Markdown, YAML, Mermaid, Node.js (Ontology Manager CLI, UI & MCP Server) | Living Source of Truth, Spec Ontology Control Plane (`ontology:build` / `ontology:ui` / `zhmy-ontology` MCP), and Change Governance. |
 | `fe` | **Live (v1)** | React 19, TypeScript 5.7, Vite 6, Three.js 0.172, Leaflet 1.9, Lucide Icons | Public Web Shop, Interactive 3D/CNC Framed Map Studio, and *(Planned)* Admin Portal UI. |
 | `be` | **Planned** | `TBD` (e.g., Node/TypeScript or Go/Python) + Relational DB (`TBD`, e.g., PostgreSQL) | REST/HTTP API for Web Shop catalog, Admin Auth, Order Management, and Job Dispatch. |
 | `job-prep-service` | **Planned** | `TBD` (dedicated worker runtime; may run Python/C++/Node + slicer/CAM CLI tools) | Runs on a separate/workshop machine; consumes fabrication jobs from queue, generates/slices STL/PNG/SVG/G-code, uploads outputs to shared storage. |
@@ -28,7 +28,7 @@ Currently deployed as a self-contained static SPA built with Vite (`npm run buil
 - **External Data Integrations (`src/services/`):**
   - `geocoder.ts` — OpenStreetMap Nominatim search & bounding-box geodesic sizing.
   - `elevation.ts` — AWS Terrarium DEM tile fetching, bilinear resampling, smoothing, and deterministic procedural fallback.
-  - `overpass.ts` — OpenStreetMap Overpass API fetching (buildings, roads, water, parks) with deterministic procedural fallback.
+  - `overpass.ts` — OpenStreetMap Overpass API fetching (3 mirrors, `out tags geom;`, `0.025 × 0.035°` clamp) with automatic secondary fallback to OSM API 0.6 `/map` (`0.012 × 0.016°` clamp, 25 s timeout) and deterministic procedural fallback when all live endpoints fail.
 - **Fabrication Engine (`src/engine/`):**
   - `meshBuilder.ts` — Native Z-up physical millimeter geometry (`Z = 0` build plate bottom), watertight perimeter-fan bottom cap.
   - `stlExporter.ts` — Binary `.STL` generator (`84 + N*50` bytes).
@@ -58,9 +58,9 @@ Currently deployed as a self-contained static SPA built with Vite (`npm run buil
 
 ## 4. Diagrams
 See [`03-diagrams/`](./03-diagrams/):
-- [`system-context.mmd`](./03-diagrams/system-context.mmd)
-- [`order-to-fabrication-flow.mmd`](./03-diagrams/order-to-fabrication-flow.mmd)
-- [`deployment-topology.mmd`](./03-diagrams/deployment-topology.mmd)
+- [`system-context.md`](./03-diagrams/system-context.md)
+- [`order-to-fabrication-flow.md`](./03-diagrams/order-to-fabrication-flow.md)
+- [`deployment-topology.md`](./03-diagrams/deployment-topology.md)
 
 ---
 

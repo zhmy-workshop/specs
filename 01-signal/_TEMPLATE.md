@@ -1,29 +1,24 @@
 ---
 id: SIG-NNN
-title: Short descriptive title
-type: idea | problem | customer-request | workshop-feedback
-status: new
+title: Short descriptive title of the idea or problem
+type: idea | problem | customer-request | workshop-issue
+status: captured                 # captured | enriched | explored | parked
+domain: map-studio               # map-studio | web-shop | admin-auth | order-management | job-prep-and-fabrication
+actor: buyer                     # buyer | admin | operator | remote-worker
 reported_by: "@username"
 date: YYYY-MM-DD
-area: 3d-maps | toys | 3d-prints | kids-furniture | storefront | fabrication
+promoted_to: []                  # e.g. [STORY-NNN] or [EPIC-NNN]
 ---
 
-# SIG-NNN: Short descriptive title
+# SIG-NNN: Short Descriptive Title
 
-## What did we observe? (Problem or Idea)
-Describe the idea, customer request, bug, or workshop friction in plain language.
+## 1. Captured Observation (Problem or Idea)
+What did we observe, hear from a buyer, or hit in the workshop?
 
-## Who is affected?
-- Buyers / parents / gift shoppers
-- 3D printer / CNC operator
-- Woodworker
-- Web team
+## 2. Enriched Context *(fill when moving `captured` → `enriched`)*
+- **Who is affected (`actor`):**
+- **Why does it matter:**
+- **Evidence / Examples:** (screenshots, print measurements, error logs, customer quotes)
 
-## Why does it matter?
-Expected value (new product line, faster CNC/print prep, fewer defects, better conversion, etc.).
-
-## Evidence / Examples
-Links, photos, dimensions, customer quotes, or reference URLs.
-
-## Next Step
-- [ ] Review and promote to `02-explore/` (link resulting `EPIC-NNN` / `STORY-NNN` here)
+## 3. Next Step *(fill when moving `enriched` → `explored`)*
+- [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)
