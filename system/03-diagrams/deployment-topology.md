@@ -1,10 +1,15 @@
+# Deployment Topology
+
+> Living diagram — update whenever hosting, services, or network boundaries change.
+
+```mermaid
 flowchart LR
     subgraph Cloud["Cloud / Web Hosting"]
         CDN["Static Host / Reverse Proxy"]
         FE["fe (Vite SPA Build)"]
         BE["be Container (Planned)"]
         DB[("PostgreSQL (Planned)")]
-        Q[["Redis / RabbitMQ (Planned)")]
+        Q[["Redis / RabbitMQ (Planned)"]]
         OBJ[("S3 / MinIO (Planned)")]
     end
 
@@ -27,3 +32,5 @@ flowchart LR
     Worker --> Slicer
     Slicer -. "Local LAN / USB / SD" .-> Printer
     Slicer -. "Local LAN / USB" .-> CNC
+```
+

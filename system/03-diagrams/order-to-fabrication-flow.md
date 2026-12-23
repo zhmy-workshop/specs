@@ -1,3 +1,8 @@
+# Order-to-Fabrication Flow
+
+> Living diagram — update whenever the order lifecycle, queue, or worker contract changes.
+
+```mermaid
 sequenceDiagram
     autonumber
     participant B as Buyer (fe)
@@ -24,3 +29,5 @@ sequenceDiagram
     M->>BE: Fetch READY_FOR_FABRICATION job & artifacts
     M->>M: 3D Print / CNC Carve & Assemble Wood Frame
     M->>BE: Mark Order PACKED -> SHIPPED -> DELIVERED
+```
+
