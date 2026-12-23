@@ -2,7 +2,8 @@
 id: SIG-004
 title: Paint 3D relief with natural/thematic colors (water, city, greenery, mountains)
 type: idea
-status: new
+status: explored
+promoted_to: EPIC-005
 reported_by: "@milicaglumicic-speedstep"
 date: 2026-12-16
 area: 3d-maps
@@ -28,4 +29,4 @@ Realistic painted/multi-color reliefs dramatically increase visual appeal and pe
 - Existing `EPIC-001` (`TASK-012`) already notes interest in multi-color AMS / filament-swap height band preview (e.g., water blue → valley green → snow peak white). This signal expands that into full feature-aware coloring across both terrain and city modes.
 
 ## Next Step
-- [ ] Review and promote to `02-explore/` (link resulting `EPIC-NNN` / `STORY-NNN` here)
+- [x] Review and promote to `02-explore/` — promoted to `EPIC-005` / `STORY-009` / `TASK-023` (`GOV-004`)

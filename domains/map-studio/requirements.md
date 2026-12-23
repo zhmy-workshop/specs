@@ -22,6 +22,9 @@
 | `REQ-MAP-010` | Should | Support optional `.DXF` export for direct CAD/CAM router workflows. | **Planned** (`EPIC-001` / `TASK-011`) |
 | `REQ-MAP-011` | Should | Support multi-color AMS / filament-swap height band preview. | **Planned** (`EPIC-001` / `TASK-012`) |
 | `REQ-MAP-012` | Should | Support optional STL chamfered edge / alignment lip for tighter wood frame rabbet seating. | **Planned** (`EPIC-001` / `TASK-013`) |
+| `REQ-MAP-013` | Must | Provide unified **Option A** map layer toggles (`Elevation`, `Water`, `Greenery`, `Roads`, `3D Buildings ≤ 4 km`) fetching DEM + OSM in parallel and anchoring roads/buildings onto real slopes with flat-town relief damping. | **Live** (`EPIC-005` / `TASK-023`) |
+| `REQ-MAP-014` | Must | Provide **Natural Painted Colors** vs **Single Material** preview toggle with vertex-colored elevation gradients, natural greenery (`park`, `garden`, `pitch`, `orchard`, `allotments`, `vineyard`, `wood`, `scrub`, `grassland`), vivid blue water, and grey roads/buildings. | **Live** (`EPIC-005` / `TASK-023`) |
+| `REQ-MAP-015` | Should | Support optional **Water Cutout** punching rivers and lakes completely through to `Z = 0` with watertight vertical walls, glossy blue preview backing sheet, zeroed 16-bit PNG cutout pixels, and dedicated `#water-cutout` SVG vector path. | **Live** (`EPIC-005` / `TASK-023`) |
 
 ---
 

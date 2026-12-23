@@ -2,7 +2,7 @@
 id: TASK-022
 type: task
 title: Enforce ~4 km city viewfinder limit and align OSM projection bounds
-status: in-review
+status: verified
 story: STORY-008
 epic: EPIC-001
 domain: map-studio
