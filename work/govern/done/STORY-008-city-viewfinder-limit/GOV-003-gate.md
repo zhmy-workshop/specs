@@ -1,7 +1,7 @@
 ---
 id: GOV-003
 title: Edge-to-edge city viewfinder limit (~4 km) and aligned OSM projection bounds
-status: in-review
+status: verified
 epic: EPIC-001
 stories:
   - STORY-008

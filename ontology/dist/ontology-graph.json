@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0.0",
   "ontology_name": "zhmy-workshop-unity-spec-ontology",
-  "generated_at": "2026-12-23T14:59:49.206Z",
+  "generated_at": "2026-12-23T17:28:04.405Z",
   "health": {
     "valid": true,
     "error_count": 0,
     "warning_count": 0,
-    "total_nodes": 141,
-    "total_edges": 291,
+    "total_nodes": 148,
+    "total_edges": 304,
     "counts_by_tier": {
-      "modeled": 129,
-      "learned": 6,
-      "delta": 6
+      "modeled": 134,
+      "learned": 7,
+      "delta": 7
     },
     "counts_by_type": {
       "Domain": 5,
@@ -20,21 +20,21 @@
       "Entity": 13,
       "Contract": 9,
       "Action": 7,
-      "Requirement": 46,
-      "TestCase": 31,
+      "Requirement": 49,
+      "TestCase": 33,
       "ADR": 2,
       "UserJourney": 7,
-      "Signal": 4,
+      "Signal": 5,
       "Evolve": 2,
-      "Epic": 4,
+      "Epic": 5,
       "Task": 2
     },
     "metrics": {
-      "functional_req_coverage_pct": 68,
-      "live_req_coverage_pct": 64,
+      "functional_req_coverage_pct": 71,
+      "live_req_coverage_pct": 71,
       "journey_e2e_coverage_pct": 100,
       "contract_lineage_pct": 100,
-      "open_learned_signals": 1
+      "open_learned_signals": 0
     },
     "unverified_requirements": [
       {
@@ -111,21 +111,12 @@
       }
     ],
     "uncovered_journeys": [],
-    "signal_hotspots": {
-      "Domain:map-studio": [
-        "SIG-004: Paint 3D relief with natural/thematic colors (water, city, greenery, mountains)"
-      ]
-    },
+    "signal_hotspots": {},
     "insights": [
       {
         "severity": "info",
         "category": "requirement-coverage",
-        "message": "12 of 38 functional requirements do not yet have a dedicated TC-* test case: REQ-AUTH-002, REQ-FAB-007, REQ-MAP-001, REQ-MAP-005, REQ-MAP-010, REQ-MAP-011, REQ-MAP-012, REQ-ORD-004, REQ-ORD-006, REQ-SHOP-001, REQ-SHOP-002, REQ-SHOP-006"
-      },
-      {
-        "severity": "actionable",
-        "category": "learned-knowledge-hotspot",
-        "message": "Domain:map-studio has 1 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-004: Paint 3D relief with natural/thematic colors (water, city, greenery, mountains))"
+        "message": "12 of 41 functional requirements do not yet have a dedicated TC-* test case: REQ-AUTH-002, REQ-FAB-007, REQ-MAP-001, REQ-MAP-005, REQ-MAP-010, REQ-MAP-011, REQ-MAP-012, REQ-ORD-004, REQ-ORD-006, REQ-SHOP-001, REQ-SHOP-002, REQ-SHOP-006"
       }
     ]
   },
@@ -1323,6 +1314,42 @@
       "source": "domains/map-studio/requirements.md"
     },
     {
+      "id": "Req:REQ-MAP-013",
+      "code": "REQ-MAP-013",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Must",
+      "name": "Provide unified **Option A** map layer toggles (`Elevation`, `Water`, `Greenery`, `Roads`, `3D Buildings ≤ 4 km`) fetching DEM + OSM in parallel and anchoring roads/buildings onto real slopes with flat-town relief damping.",
+      "status": "live",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-014",
+      "code": "REQ-MAP-014",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Must",
+      "name": "Provide **Natural Painted Colors** vs **Single Material** preview toggle with vertex-colored elevation gradients, natural greenery (`park`, `garden`, `pitch`, `orchard`, `allotments`, `vineyard`, `wood`, `scrub`, `grassland`), vivid blue water, and grey roads/buildings.",
+      "status": "live",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "id": "Req:REQ-MAP-015",
+      "code": "REQ-MAP-015",
+      "type": "Requirement",
+      "subtype": "Functional",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "priority": "Should",
+      "name": "Support optional **Water Cutout** punching rivers and lakes completely through to `Z = 0` with watertight vertical walls, glossy blue preview backing sheet, zeroed 16-bit PNG cutout pixels, and dedicated `#water-cutout` SVG vector path.",
+      "status": "live",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
       "id": "Test:TC-MAP-001",
       "code": "TC-MAP-001",
       "type": "TestCase",
@@ -1438,6 +1465,33 @@
       "verifies_reqs": [
         "REQ-MAP-002",
         "REQ-MAP-004"
+      ],
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "id": "Test:TC-MAP-010",
+      "code": "TC-MAP-010",
+      "type": "TestCase",
+      "subtype": "Integration / Browser",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "name": "Load **Tara** (elevation + water + greenery + roads) and **Bela Crkva** (with 3D buildings enabled) -> Elevation gradient, natural green parks/orchards/forests/pitches, vivid blue water, and grey roads/buildings render smoothly with zero console errors; buildings sit firmly anchored on terrain slopes",
+      "verifies_reqs": [
+        "REQ-MAP-013",
+        "REQ-MAP-014"
+      ],
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "id": "Test:TC-MAP-011",
+      "code": "TC-MAP-011",
+      "type": "TestCase",
+      "subtype": "Integration / Browser",
+      "knowledge_tier": "modeled",
+      "domain": "Domain:map-studio",
+      "name": "Preview 3D model and export `.STL` / 16-bit `.PNG` / `.SVG` / `.JSON` -> Water polygons and linear rivers cut completely through `baseGeometry` to `Z = 0` with outward vertical manifold walls; glossy blue backing plane shows through holes in 3D; PNG zeroes cutout pixels; SVG emits `<g id=\"water-cutout\">`",
+      "verifies_reqs": [
+        "REQ-MAP-015"
       ],
       "source": "domains/map-studio/test-cases.md"
     },
@@ -1812,18 +1866,6 @@
       "source": "system/08-user-journeys.md"
     },
     {
-      "id": "Signal:SIG-004",
-      "code": "SIG-004",
-      "type": "Signal",
-      "knowledge_tier": "learned",
-      "name": "Paint 3D relief with natural/thematic colors (water, city, greenery, mountains)",
-      "signal_type": "idea",
-      "status": "new",
-      "domain": "Domain:map-studio",
-      "reported_by": "@milicaglumicic-speedstep",
-      "source": "work/signals/active/SIG-004-paint-relief-natural-colors.md"
-    },
-    {
       "id": "Signal:SIG-001",
       "code": "SIG-001",
       "type": "Signal",
@@ -1858,6 +1900,30 @@
       "domain": "Domain:map-studio",
       "reported_by": "@milicaglumicic-speedstep",
       "source": "work/signals/done/SIG-003-city-area-wider-than-data.md"
+    },
+    {
+      "id": "Signal:SIG-004",
+      "code": "SIG-004",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Paint 3D relief with natural/thematic colors (water, city, greenery, mountains)",
+      "signal_type": "idea",
+      "status": "explored",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/done/SIG-004-paint-relief-natural-colors.md"
+    },
+    {
+      "id": "Signal:SIG-005",
+      "code": "SIG-005",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Combine real DEM elevation with city features and cut water through for glossy backing layer",
+      "signal_type": "idea",
+      "status": "explored",
+      "domain": "Domain:map-studio",
+      "reported_by": "@zhy1co",
+      "source": "work/signals/done/SIG-005-unified-elevation-city-and-water-cutout.md"
     },
     {
       "id": "Evolve:EVO-001",
@@ -1916,21 +1982,30 @@
       "source": "work/explore/active/EPIC-004-remote-job-prep-and-cnc-printer-pipeline/epic.md"
     },
     {
+      "id": "Epic:EPIC-005",
+      "code": "EPIC-005",
+      "type": "Epic",
+      "knowledge_tier": "delta",
+      "name": "Unified Elevation + City Layers, Natural Painted Colors & Water Cutouts",
+      "status": "ready",
+      "source": "work/explore/active/EPIC-005-unified-relief-colors-and-water-cutout/epic.md"
+    },
+    {
       "id": "Task:undefined",
       "type": "Task",
       "knowledge_tier": "delta",
       "repo": null,
-      "source": "work/govern/active/STORY-008-city-viewfinder-limit/GOV-003-gate.md"
+      "source": "work/govern/active/STORY-009-unified-relief-and-water-cutout/GOV-004-gate.md"
     },
     {
-      "id": "Task:TASK-022",
-      "code": "TASK-022",
+      "id": "Task:TASK-023",
+      "code": "TASK-023",
       "type": "Task",
       "knowledge_tier": "delta",
-      "name": "Enforce ~4 km city viewfinder limit and align OSM projection bounds",
+      "name": "Implement unified DEM+OSM layers, natural colors, and watertight water cutout",
       "state": "in-review",
       "repo": "Repo:fe",
-      "source": "work/govern/active/STORY-008-city-viewfinder-limit/TASK-022-fe-city-viewfinder-limit.md"
+      "source": "work/govern/active/STORY-009-unified-relief-and-water-cutout/TASK-023-fe-unified-relief.md"
     }
   ],
   "edges": [
@@ -3057,6 +3132,24 @@
       "source": "domains/map-studio/requirements.md"
     },
     {
+      "from": "Req:REQ-MAP-013",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-014",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
+      "from": "Req:REQ-MAP-015",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/requirements.md"
+    },
+    {
       "from": "Test:TC-MAP-001",
       "type": "OWNED_BY_DOMAIN",
       "to": "Domain:map-studio",
@@ -3174,6 +3267,36 @@
       "from": "Test:TC-MAP-009",
       "type": "VERIFIES_REQUIREMENT",
       "to": "Req:REQ-MAP-004",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-010",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-010",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-013",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-010",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-014",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-011",
+      "type": "OWNED_BY_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "domains/map-studio/test-cases.md"
+    },
+    {
+      "from": "Test:TC-MAP-011",
+      "type": "VERIFIES_REQUIREMENT",
+      "to": "Req:REQ-MAP-015",
       "source": "domains/map-studio/test-cases.md"
     },
     {
@@ -3573,12 +3696,6 @@
       "source": "system/08-user-journeys.md"
     },
     {
-      "from": "Signal:SIG-004",
-      "type": "OBSERVED_IN_DOMAIN",
-      "to": "Domain:map-studio",
-      "source": "work/signals/active/SIG-004-paint-relief-natural-colors.md"
-    },
-    {
       "from": "Signal:SIG-001",
       "type": "OBSERVED_IN_DOMAIN",
       "to": "Domain:map-studio",
@@ -3595,6 +3712,18 @@
       "type": "OBSERVED_IN_DOMAIN",
       "to": "Domain:map-studio",
       "source": "work/signals/done/SIG-003-city-area-wider-than-data.md"
+    },
+    {
+      "from": "Signal:SIG-004",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/done/SIG-004-paint-relief-natural-colors.md"
+    },
+    {
+      "from": "Signal:SIG-005",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/done/SIG-005-unified-elevation-city-and-water-cutout.md"
     },
     {
       "from": "Epic:EPIC-001",
@@ -3675,10 +3804,34 @@
       "source": "work/explore/active/EPIC-004-remote-job-prep-and-cnc-printer-pipeline/epic.md"
     },
     {
-      "from": "Task:TASK-022",
+      "from": "Epic:EPIC-005",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-004",
+      "source": "work/explore/active/EPIC-005-unified-relief-colors-and-water-cutout/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-005",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-005",
+      "source": "work/explore/active/EPIC-005-unified-relief-colors-and-water-cutout/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-005",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/explore/active/EPIC-005-unified-relief-colors-and-water-cutout/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-005",
+      "type": "TARGETS_REPO",
+      "to": "Repo:fe",
+      "source": "work/explore/active/EPIC-005-unified-relief-colors-and-water-cutout/epic.md"
+    },
+    {
+      "from": "Task:TASK-023",
       "type": "EXECUTED_IN_REPO",
       "to": "Repo:fe",
-      "source": "work/govern/active/STORY-008-city-viewfinder-limit/TASK-022-fe-city-viewfinder-limit.md"
+      "source": "work/govern/active/STORY-009-unified-relief-and-water-cutout/TASK-023-fe-unified-relief.md"
     }
   ]
 }
