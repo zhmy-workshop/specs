@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0.0",
   "ontology_name": "zhmy-workshop-unity-spec-ontology",
-  "generated_at": "2026-12-23T17:28:04.405Z",
+  "generated_at": "2026-12-24T02:45:50.175Z",
   "health": {
     "valid": true,
     "error_count": 0,
     "warning_count": 0,
-    "total_nodes": 148,
-    "total_edges": 304,
+    "total_nodes": 150,
+    "total_edges": 306,
     "counts_by_tier": {
       "modeled": 134,
-      "learned": 7,
+      "learned": 9,
       "delta": 7
     },
     "counts_by_type": {
@@ -24,7 +24,7 @@
       "TestCase": 33,
       "ADR": 2,
       "UserJourney": 7,
-      "Signal": 5,
+      "Signal": 7,
       "Evolve": 2,
       "Epic": 5,
       "Task": 2
@@ -34,7 +34,7 @@
       "live_req_coverage_pct": 71,
       "journey_e2e_coverage_pct": 100,
       "contract_lineage_pct": 100,
-      "open_learned_signals": 0
+      "open_learned_signals": 2
     },
     "unverified_requirements": [
       {
@@ -111,12 +111,22 @@
       }
     ],
     "uncovered_journeys": [],
-    "signal_hotspots": {},
+    "signal_hotspots": {
+      "Domain:map-studio": [
+        "SIG-006: Protect STL exports and move map generation logic into a backend service",
+        "SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest"
+      ]
+    },
     "insights": [
       {
         "severity": "info",
         "category": "requirement-coverage",
         "message": "12 of 41 functional requirements do not yet have a dedicated TC-* test case: REQ-AUTH-002, REQ-FAB-007, REQ-MAP-001, REQ-MAP-005, REQ-MAP-010, REQ-MAP-011, REQ-MAP-012, REQ-ORD-004, REQ-ORD-006, REQ-SHOP-001, REQ-SHOP-002, REQ-SHOP-006"
+      },
+      {
+        "severity": "actionable",
+        "category": "learned-knowledge-hotspot",
+        "message": "Domain:map-studio has 2 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-006: Protect STL exports and move map generation logic into a backend service | SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest)"
       }
     ]
   },
@@ -1864,6 +1874,30 @@
         "TC-ORD-005"
       ],
       "source": "system/08-user-journeys.md"
+    },
+    {
+      "id": "Signal:SIG-006",
+      "code": "SIG-006",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Protect STL exports and move map generation logic into a backend service",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@zhy1co",
+      "source": "work/signals/active/SIG-006-protect-fabrication-logic-and-stl-exports.md"
+    },
+    {
+      "id": "Signal:SIG-007",
+      "code": "SIG-007",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@zhy1co",
+      "source": "work/signals/active/SIG-007-custom-poi-icon-marker.md"
     },
     {
       "id": "Signal:SIG-001",
@@ -3694,6 +3728,18 @@
       "type": "VERIFIES_JOURNEY",
       "to": "Journey:UJ-007",
       "source": "system/08-user-journeys.md"
+    },
+    {
+      "from": "Signal:SIG-006",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-006-protect-fabrication-logic-and-stl-exports.md"
+    },
+    {
+      "from": "Signal:SIG-007",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-007-custom-poi-icon-marker.md"
     },
     {
       "from": "Signal:SIG-001",

@@ -1,14 +1,14 @@
 # Spec Ontology Manager — Control Plane Report
 
 > **Ontology:** `zhmy-workshop-unity-spec-ontology` · **Status:** VALID (0 errors)
-> **Graph Size:** **148** Nodes · **304** Typed Edges
+> **Graph Size:** **150** Nodes · **306** Typed Edges
 
 ## 1. Knowledge Tiers (Databricks Modeled vs. Learned)
 
 | Knowledge Tier | Node Count | Meaning |
 |---|---|---|
 | **Modeled (`certified` / `planned`)** | **134** | Governed Domains, Actors, Repos, Entities, Actions, Contracts, Journeys, Reqs, Tests, ADRs |
-| **Learned (`candidate` / `observed`)** | **7** | Real-world Signals (`SIG-*`) & Production/Workshop Evolve logs (`EVO-*`) |
+| **Learned (`candidate` / `observed`)** | **9** | Real-world Signals (`SIG-*`) & Production/Workshop Evolve logs (`EVO-*`) |
 | **Active Deltas (`in-flight`)** | **7** | Active Change packages (`CHG-*`), Epics (`EPIC-*`), and Govern Tasks (`TASK-*`) |
 
 ## 2. Governance & Coverage Health Metrics
@@ -19,11 +19,12 @@
 | **Total Functional Requirement Test Coverage** | **71%** | 100% as planned domains go live |
 | **User Journey E2E Coverage (`UJ-*` -> `E2E-*/TC-*`)** | **100%** | 100% |
 | **Contract Producer/Consumer Lineage** | **100%** | 100% |
-| **Open Learned Signals Pending Explore** | **0** | Triage regularly |
+| **Open Learned Signals Pending Explore** | **2** | Triage regularly |
 
 ## 3. Automated Ontology Insights
 
 - **[INFO · `requirement-coverage`]** 12 of 41 functional requirements do not yet have a dedicated TC-* test case: REQ-AUTH-002, REQ-FAB-007, REQ-MAP-001, REQ-MAP-005, REQ-MAP-010, REQ-MAP-011, REQ-MAP-012, REQ-ORD-004, REQ-ORD-006, REQ-SHOP-001, REQ-SHOP-002, REQ-SHOP-006
+- **[ACTIONABLE · `learned-knowledge-hotspot`]** Domain:map-studio has 2 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-006: Protect STL exports and move map generation logic into a backend service | SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest)
 
 ## 4. Node Inventory by Type
 
@@ -35,9 +36,9 @@
 | `Contract` | 9 |
 | `Action` | 7 |
 | `UserJourney` | 7 |
+| `Signal` | 7 |
 | `Domain` | 5 |
 | `Repository` | 5 |
-| `Signal` | 5 |
 | `Epic` | 5 |
 | `Actor` | 4 |
 | `ADR` | 2 |
