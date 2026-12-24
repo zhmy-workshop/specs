@@ -19,9 +19,10 @@ Expand **žmi_radionica** beyond framed 3D maps by adding a new custom service: 
 1. **Buyer Flow (Storefront):**
    - Upload 1 or more reference images (front/side/portrait) with optional style choice (e.g., realistic bust, stylized/cute figurine, monochrome vs. painted/multi-color) and target height/size (`cm`).
    - Submit request / order with optional notes and see estimated price range.
-2. **Backend & Workshop Prep Pipeline (`job-prep-service`):**
-   - Store uploaded reference images in private Object Storage linked to the order (never public).
-   - Run an image-to-3D generation / reconstruction workflow (AI mesh service or manual sculpting handoff), followed by automated/operator printability prep: watertight manifold repair, flat base/stand generation, overhang/support check, scaling in mm, and slicing.
+2. **Backend & Workshop Prep Pipeline (`be` + future `job-prep-service`):**
+   - Store uploaded reference images in private Object Storage linked to the user/order (never public).
+   - Use **Meshy.ai** (hosted REST API + webhooks) orchestrated by `be` (Node.js/TypeScript) as the planned image-to-3D generation provider, giving **registered users** a quota-limited interactive preview try-out while keeping Meshy API keys and full printable meshes protected server-side (`ADR-003`).
+   - Optional Python (`trimesh`/slicer) auto-repair (watertight manifold repair, flat base/stand generation, overhang/support check, scaling in mm, and slicing) is deferred to `job-prep-service` until needed.
    - Admin/Operator reviews preview inside the Admin UI (`SIG-008`), optionally sends buyer a preview approval image (no raw STL exposed per `SIG-006`), and moves the order into printing/finishing/shipping.
 
 ## Who is affected?

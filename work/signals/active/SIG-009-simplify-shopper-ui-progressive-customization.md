@@ -16,7 +16,8 @@ actor: buyer
 Right now, the public storefront exposes every technical slider, layer toggle, water cutout switch, and 3D-print/CNC fabrication control on the very first screen. That overwhelms casual gift shoppers who just want to pick a place, pick a nice frame/wood, see a preview, and order.
 
 **Proposed direction:**
-1. **Default Simple Mode (for casual shoppers):**
+1. **Registered-user customization gate (`ADR-003` / `EPIC-006`):** **Guests** see the simplified storefront and static curated gallery showcases; **interactive map customization and 3D model try-out require a registered user account** (while progressive Simple → Extended disclosure still applies for registered shoppers).
+2. **Default Simple Mode (for casual registered shoppers):**
    - Clean, guided flow: **1. Pick a place** → **2. Pick frame size & wood finish** → **3. Add title / dedication** → **See preview & price → Order**.
    - Hide maker/technical parameters (`baseThicknessMm`, `maxReliefHeightMm`, `smoothing`, `resolution`, `contourLayers`, `buildingScale`, `waterCutout`, raw wireframe) from the initial view.
 2. **Extended Customization Mode (for committed shoppers):**

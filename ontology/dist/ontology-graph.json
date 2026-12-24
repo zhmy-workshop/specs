@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0.0",
   "ontology_name": "zhmy-workshop-unity-spec-ontology",
-  "generated_at": "2026-12-24T02:58:51.539Z",
+  "generated_at": "2026-12-24T03:37:21.376Z",
   "health": {
     "valid": true,
     "error_count": 0,
     "warning_count": 0,
-    "total_nodes": 153,
-    "total_edges": 309,
+    "total_nodes": 159,
+    "total_edges": 335,
     "counts_by_tier": {
-      "modeled": 134,
+      "modeled": 135,
       "learned": 12,
-      "delta": 7
+      "delta": 12
     },
     "counts_by_type": {
       "Domain": 5,
@@ -22,19 +22,20 @@
       "Action": 7,
       "Requirement": 49,
       "TestCase": 33,
-      "ADR": 2,
+      "ADR": 3,
       "UserJourney": 7,
       "Signal": 10,
       "Evolve": 2,
-      "Epic": 5,
-      "Task": 2
+      "Epic": 6,
+      "Story": 2,
+      "Task": 4
     },
     "metrics": {
       "functional_req_coverage_pct": 71,
       "live_req_coverage_pct": 71,
       "journey_e2e_coverage_pct": 100,
       "contract_lineage_pct": 100,
-      "open_learned_signals": 5
+      "open_learned_signals": 4
     },
     "unverified_requirements": [
       {
@@ -113,7 +114,6 @@
     "uncovered_journeys": [],
     "signal_hotspots": {
       "Domain:map-studio": [
-        "SIG-006: Protect STL exports and move map generation logic into a backend service",
         "SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest"
       ],
       "Domain:admin-auth": [
@@ -133,7 +133,7 @@
       {
         "severity": "actionable",
         "category": "learned-knowledge-hotspot",
-        "message": "Domain:map-studio has 2 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-006: Protect STL exports and move map generation logic into a backend service | SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest)"
+        "message": "Domain:map-studio has 1 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest)"
       },
       {
         "severity": "actionable",
@@ -248,7 +248,7 @@
       "kind": "human",
       "status": "live",
       "certification": "certified",
-      "description": "Shopper in Serbia or abroad browsing products, configuring 3D framed maps, placing orders, and tracking delivery.",
+      "description": "Shopper in Serbia or abroad browsing showcases as a guest, registering to unlock interactive map and 3D model customization, placing orders, and tracking delivery.",
       "source": "ontology/actors-and-repos.yaml"
     },
     {
@@ -316,8 +316,8 @@
       "name": "be",
       "github": "zhmy-workshop/be",
       "status": "planned",
-      "stack": "TBD (Backend API + PostgreSQL + Queue + S3/MinIO)",
-      "description": "Core REST API for catalog, admin auth, order lifecycle state machine, and fabrication queue dispatch.",
+      "stack": "Node.js 22, TypeScript, Fastify, PostgreSQL (Prisma), S3/MinIO",
+      "description": "Core REST API for unified user/admin auth (CUSTOMER/OPERATOR/ADMIN), protected Tier 1 map preview engine, admin-only fabrication exports, catalog, order lifecycle state machine, future Meshy.ai orchestration, and job queue dispatch.",
       "source": "ontology/actors-and-repos.yaml"
     },
     {
@@ -327,7 +327,7 @@
       "name": "job-prep-service",
       "github": "zhmy-workshop/job-prep-service",
       "status": "planned",
-      "stack": "TBD (Worker runtime + Slicer/CAM CLI tools)",
+      "stack": "Deferred until needed (Python / trimesh + Slicer/CAM CLI tools)",
       "description": "Outbound-only remote workshop daemon consuming queued jobs and uploading production-ready artifacts.",
       "source": "ontology/actors-and-repos.yaml"
     },
@@ -916,6 +916,15 @@
       "name": "Dedicated Remote Job Preparation Service for Printer & CNC Processing",
       "status": "accepted",
       "source": "system/07-adr/ADR-002-dedicated-remote-job-prep-service.md"
+    },
+    {
+      "id": "ADR:ADR-003",
+      "code": "ADR-003",
+      "type": "ADR",
+      "knowledge_tier": "modeled",
+      "name": "Node.js/TypeScript Backend, Tier 1 Preview Protection & Registered-User Customization Gate",
+      "status": "accepted",
+      "source": "system/07-adr/ADR-003-node-ts-backend-tier1-preview-and-account-gated-customization.md"
     },
     {
       "id": "Req:REQ-AUTH-001",
@@ -1893,18 +1902,6 @@
       "source": "system/08-user-journeys.md"
     },
     {
-      "id": "Signal:SIG-006",
-      "code": "SIG-006",
-      "type": "Signal",
-      "knowledge_tier": "learned",
-      "name": "Protect STL exports and move map generation logic into a backend service",
-      "signal_type": "idea",
-      "status": "enriched",
-      "domain": "Domain:map-studio",
-      "reported_by": "@zhy1co",
-      "source": "work/signals/active/SIG-006-protect-fabrication-logic-and-stl-exports.md"
-    },
-    {
       "id": "Signal:SIG-007",
       "code": "SIG-007",
       "type": "Signal",
@@ -2013,6 +2010,18 @@
       "source": "work/signals/done/SIG-005-unified-elevation-city-and-water-cutout.md"
     },
     {
+      "id": "Signal:SIG-006",
+      "code": "SIG-006",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Protect STL exports and move map generation logic into a backend service",
+      "signal_type": "idea",
+      "status": "explored",
+      "domain": "Domain:map-studio",
+      "reported_by": "@zhy1co",
+      "source": "work/signals/done/SIG-006-protect-fabrication-logic-and-stl-exports.md"
+    },
+    {
       "id": "Evolve:EVO-001",
       "code": "EVO-001",
       "type": "Evolve",
@@ -2078,6 +2087,53 @@
       "source": "work/explore/active/EPIC-005-unified-relief-colors-and-water-cutout/epic.md"
     },
     {
+      "id": "Epic:EPIC-006",
+      "code": "EPIC-006",
+      "type": "Epic",
+      "knowledge_tier": "delta",
+      "name": "Protected Backend Map Engine, Tier 1 Preview & Registered-User Customization",
+      "status": "ready",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/epic.md"
+    },
+    {
+      "id": "Story:STORY-010",
+      "code": "STORY-010",
+      "type": "Story",
+      "knowledge_tier": "delta",
+      "name": "Backend bootstrap, unified auth/RBAC, server-side map engine & Tier 1 preview API",
+      "status": "ready",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-010-be-bootstrap-auth-and-tier1-preview.md"
+    },
+    {
+      "id": "Story:STORY-011",
+      "code": "STORY-011",
+      "type": "Story",
+      "knowledge_tier": "delta",
+      "name": "Frontend registered-user customization gate, Tier 1 preview & exporter removal",
+      "status": "ready",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-011-fe-registered-gate-and-exporter-removal.md"
+    },
+    {
+      "id": "Task:TASK-024",
+      "code": "TASK-024",
+      "type": "Task",
+      "knowledge_tier": "delta",
+      "name": "Bootstrap Node.js/TS Fastify be repo with unified auth, map engine & Tier 1 preview API",
+      "state": "planned",
+      "repo": "Repo:be",
+      "source": "work/govern/active/EPIC-006-iter-1-protected-backend/TASK-024-be-bootstrap-auth-preview.md"
+    },
+    {
+      "id": "Task:TASK-025",
+      "code": "TASK-025",
+      "type": "Task",
+      "knowledge_tier": "delta",
+      "name": "Gate interactive map customization to registered users, wire Tier 1 preview & remove public exporters",
+      "state": "planned",
+      "repo": "Repo:fe",
+      "source": "work/govern/active/EPIC-006-iter-1-protected-backend/TASK-025-fe-registered-gate-and-preview.md"
+    },
+    {
       "id": "Task:undefined",
       "type": "Task",
       "knowledge_tier": "delta",
@@ -2118,6 +2174,12 @@
       "from": "Repo:fe",
       "type": "IMPLEMENTS_DOMAIN",
       "to": "Domain:order-management",
+      "source": "ontology/actors-and-repos.yaml"
+    },
+    {
+      "from": "Repo:be",
+      "type": "IMPLEMENTS_DOMAIN",
+      "to": "Domain:map-studio",
       "source": "ontology/actors-and-repos.yaml"
     },
     {
@@ -3783,12 +3845,6 @@
       "source": "system/08-user-journeys.md"
     },
     {
-      "from": "Signal:SIG-006",
-      "type": "OBSERVED_IN_DOMAIN",
-      "to": "Domain:map-studio",
-      "source": "work/signals/active/SIG-006-protect-fabrication-logic-and-stl-exports.md"
-    },
-    {
       "from": "Signal:SIG-007",
       "type": "OBSERVED_IN_DOMAIN",
       "to": "Domain:map-studio",
@@ -3841,6 +3897,12 @@
       "type": "OBSERVED_IN_DOMAIN",
       "to": "Domain:map-studio",
       "source": "work/signals/done/SIG-005-unified-elevation-city-and-water-cutout.md"
+    },
+    {
+      "from": "Signal:SIG-006",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/done/SIG-006-protect-fabrication-logic-and-stl-exports.md"
     },
     {
       "from": "Epic:EPIC-001",
@@ -3943,6 +4005,156 @@
       "type": "TARGETS_REPO",
       "to": "Repo:fe",
       "source": "work/explore/active/EPIC-005-unified-relief-colors-and-water-cutout/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-006",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-006",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-006",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-006",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-006",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-006",
+      "type": "TARGETS_REPO",
+      "to": "Repo:be",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-006",
+      "type": "TARGETS_REPO",
+      "to": "Repo:fe",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-006",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-001",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-006",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-002",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-006",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-004",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/epic.md"
+    },
+    {
+      "from": "Story:STORY-010",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-006",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-010-be-bootstrap-auth-and-tier1-preview.md"
+    },
+    {
+      "from": "Story:STORY-010",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-010-be-bootstrap-auth-and-tier1-preview.md"
+    },
+    {
+      "from": "Story:STORY-010",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-010-be-bootstrap-auth-and-tier1-preview.md"
+    },
+    {
+      "from": "Story:STORY-010",
+      "type": "TARGETS_REPO",
+      "to": "Repo:be",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-010-be-bootstrap-auth-and-tier1-preview.md"
+    },
+    {
+      "from": "Story:STORY-010",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-001",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-010-be-bootstrap-auth-and-tier1-preview.md"
+    },
+    {
+      "from": "Story:STORY-010",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-002",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-010-be-bootstrap-auth-and-tier1-preview.md"
+    },
+    {
+      "from": "Story:STORY-010",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-004",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-010-be-bootstrap-auth-and-tier1-preview.md"
+    },
+    {
+      "from": "Story:STORY-011",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-006",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-011-fe-registered-gate-and-exporter-removal.md"
+    },
+    {
+      "from": "Story:STORY-011",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-011-fe-registered-gate-and-exporter-removal.md"
+    },
+    {
+      "from": "Story:STORY-011",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-011-fe-registered-gate-and-exporter-removal.md"
+    },
+    {
+      "from": "Story:STORY-011",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-011-fe-registered-gate-and-exporter-removal.md"
+    },
+    {
+      "from": "Story:STORY-011",
+      "type": "TARGETS_REPO",
+      "to": "Repo:fe",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-011-fe-registered-gate-and-exporter-removal.md"
+    },
+    {
+      "from": "Story:STORY-011",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-001",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-011-fe-registered-gate-and-exporter-removal.md"
+    },
+    {
+      "from": "Story:STORY-011",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-002",
+      "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-011-fe-registered-gate-and-exporter-removal.md"
+    },
+    {
+      "from": "Task:TASK-024",
+      "type": "EXECUTED_IN_REPO",
+      "to": "Repo:be",
+      "source": "work/govern/active/EPIC-006-iter-1-protected-backend/TASK-024-be-bootstrap-auth-preview.md"
+    },
+    {
+      "from": "Task:TASK-025",
+      "type": "EXECUTED_IN_REPO",
+      "to": "Repo:fe",
+      "source": "work/govern/active/EPIC-006-iter-1-protected-backend/TASK-025-fe-registered-gate-and-preview.md"
     },
     {
       "from": "Task:TASK-023",
