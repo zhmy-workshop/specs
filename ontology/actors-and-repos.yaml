@@ -5,7 +5,7 @@ actors:
     slug: buyer
     name: Buyer (Customer)
     kind: human
-    description: Shopper in Serbia or abroad browsing products, configuring 3D framed maps, placing orders, and tracking delivery.
+    description: Shopper in Serbia or abroad browsing showcases as a guest, registering to unlock interactive map and 3D model customization, placing orders, and tracking delivery.
 
   - id: Actor:admin
     slug: admin
@@ -50,9 +50,10 @@ repositories:
     slug: be
     github: zhmy-workshop/be
     status: planned
-    stack: TBD (Backend API + PostgreSQL + Queue + S3/MinIO)
-    role: Core REST API for catalog, admin auth, order lifecycle state machine, and fabrication queue dispatch.
+    stack: Node.js 22, TypeScript, Fastify, PostgreSQL (Prisma), S3/MinIO
+    role: Core REST API for unified user/admin auth (CUSTOMER/OPERATOR/ADMIN), protected Tier 1 map preview engine, admin-only fabrication exports, catalog, order lifecycle state machine, future Meshy.ai orchestration, and job queue dispatch.
     implements_domains:
+      - Domain:map-studio
       - Domain:web-shop
       - Domain:admin-auth
       - Domain:order-management
@@ -62,7 +63,7 @@ repositories:
     slug: job-prep-service
     github: zhmy-workshop/job-prep-service
     status: planned
-    stack: TBD (Worker runtime + Slicer/CAM CLI tools)
+    stack: Deferred until needed (Python / trimesh + Slicer/CAM CLI tools)
     role: Outbound-only remote workshop daemon consuming queued jobs and uploading production-ready artifacts.
     implements_domains:
       - Domain:job-prep-and-fabrication
