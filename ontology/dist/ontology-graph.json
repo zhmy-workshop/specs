@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0.0",
   "ontology_name": "zhmy-workshop-unity-spec-ontology",
-  "generated_at": "2026-12-24T02:45:50.175Z",
+  "generated_at": "2026-12-24T02:58:51.539Z",
   "health": {
     "valid": true,
     "error_count": 0,
     "warning_count": 0,
-    "total_nodes": 150,
-    "total_edges": 306,
+    "total_nodes": 153,
+    "total_edges": 309,
     "counts_by_tier": {
       "modeled": 134,
-      "learned": 9,
+      "learned": 12,
       "delta": 7
     },
     "counts_by_type": {
@@ -24,7 +24,7 @@
       "TestCase": 33,
       "ADR": 2,
       "UserJourney": 7,
-      "Signal": 7,
+      "Signal": 10,
       "Evolve": 2,
       "Epic": 5,
       "Task": 2
@@ -34,7 +34,7 @@
       "live_req_coverage_pct": 71,
       "journey_e2e_coverage_pct": 100,
       "contract_lineage_pct": 100,
-      "open_learned_signals": 2
+      "open_learned_signals": 5
     },
     "unverified_requirements": [
       {
@@ -115,6 +115,13 @@
       "Domain:map-studio": [
         "SIG-006: Protect STL exports and move map generation logic into a backend service",
         "SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest"
+      ],
+      "Domain:admin-auth": [
+        "SIG-008: Build Admin UI for workshop orders, fabrication files, and job monitoring"
+      ],
+      "Domain:web-shop": [
+        "SIG-009: Simplify storefront UI for shoppers and gate extended customization for committed shoppers",
+        "SIG-010: Prepare 3D-printable figurines from uploaded images as a new workshop service"
       ]
     },
     "insights": [
@@ -127,6 +134,16 @@
         "severity": "actionable",
         "category": "learned-knowledge-hotspot",
         "message": "Domain:map-studio has 2 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-006: Protect STL exports and move map generation logic into a backend service | SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest)"
+      },
+      {
+        "severity": "actionable",
+        "category": "learned-knowledge-hotspot",
+        "message": "Domain:admin-auth has 1 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-008: Build Admin UI for workshop orders, fabrication files, and job monitoring)"
+      },
+      {
+        "severity": "actionable",
+        "category": "learned-knowledge-hotspot",
+        "message": "Domain:web-shop has 2 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-009: Simplify storefront UI for shoppers and gate extended customization for committed shoppers | SIG-010: Prepare 3D-printable figurines from uploaded images as a new workshop service)"
       }
     ]
   },
@@ -1898,6 +1915,42 @@
       "domain": "Domain:map-studio",
       "reported_by": "@zhy1co",
       "source": "work/signals/active/SIG-007-custom-poi-icon-marker.md"
+    },
+    {
+      "id": "Signal:SIG-008",
+      "code": "SIG-008",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Build Admin UI for workshop orders, fabrication files, and job monitoring",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:admin-auth",
+      "reported_by": "@zhy1co",
+      "source": "work/signals/active/SIG-008-build-admin-ui.md"
+    },
+    {
+      "id": "Signal:SIG-009",
+      "code": "SIG-009",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Simplify storefront UI for shoppers and gate extended customization for committed shoppers",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:web-shop",
+      "reported_by": "@zhy1co",
+      "source": "work/signals/active/SIG-009-simplify-shopper-ui-progressive-customization.md"
+    },
+    {
+      "id": "Signal:SIG-010",
+      "code": "SIG-010",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Prepare 3D-printable figurines from uploaded images as a new workshop service",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:web-shop",
+      "reported_by": "@zhy1co",
+      "source": "work/signals/active/SIG-010-image-to-3d-figurine-service.md"
     },
     {
       "id": "Signal:SIG-001",
@@ -3740,6 +3793,24 @@
       "type": "OBSERVED_IN_DOMAIN",
       "to": "Domain:map-studio",
       "source": "work/signals/active/SIG-007-custom-poi-icon-marker.md"
+    },
+    {
+      "from": "Signal:SIG-008",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "work/signals/active/SIG-008-build-admin-ui.md"
+    },
+    {
+      "from": "Signal:SIG-009",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "work/signals/active/SIG-009-simplify-shopper-ui-progressive-customization.md"
+    },
+    {
+      "from": "Signal:SIG-010",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "work/signals/active/SIG-010-image-to-3d-figurine-service.md"
     },
     {
       "from": "Signal:SIG-001",
