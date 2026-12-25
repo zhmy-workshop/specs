@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0.0",
   "ontology_name": "zhmy-workshop-unity-spec-ontology",
-  "generated_at": "2026-12-25T16:33:12.211Z",
+  "generated_at": "2026-12-25T17:03:08.270Z",
   "health": {
     "valid": true,
     "error_count": 0,
     "warning_count": 0,
-    "total_nodes": 189,
-    "total_edges": 365,
+    "total_nodes": 194,
+    "total_edges": 402,
     "counts_by_tier": {
       "modeled": 135,
       "learned": 42,
-      "delta": 12
+      "delta": 17
     },
     "counts_by_type": {
       "Domain": 5,
@@ -26,16 +26,16 @@
       "UserJourney": 7,
       "Signal": 40,
       "Evolve": 2,
-      "Epic": 6,
-      "Story": 2,
-      "Task": 4
+      "Epic": 7,
+      "Story": 4,
+      "Task": 6
     },
     "metrics": {
       "functional_req_coverage_pct": 71,
       "live_req_coverage_pct": 71,
       "journey_e2e_coverage_pct": 100,
       "contract_lineage_pct": 100,
-      "open_learned_signals": 34
+      "open_learned_signals": 25
     },
     "unverified_requirements": [
       {
@@ -124,19 +124,10 @@
         "SIG-024: Remove technical stats strip below map preview (dimensions, triangles, elevation)",
         "SIG-025: Movement hint (right click for rotation) should not cover the 3D model",
         "SIG-026: Rename \"material\" label to \"color\" for natural colors vs. one color option",
-        "SIG-028: Guard 3D preview decoder against corrupted base64 or non-finite floats",
-        "SIG-029: Align plaque title and subtitle max lengths between UI input, 3D canvas, and backend",
-        "SIG-030: Proxy place search through backend for user privacy and Nominatim rate limits",
-        "SIG-033: Fix be test timeout in maps.test.ts and Node 22 scrypt assertion in auth.test.ts",
-        "SIG-034: Render Preview3D on demand instead of continuous requestAnimationFrame loop",
-        "SIG-035: Cap max map bbox and fix elevation.ts z=8 tile-explosion DoS",
-        "SIG-037: Add HTTP gzip/brotli compression, quantized cache keys, and pre-baked preset previews"
+        "SIG-029: Align plaque title and subtitle max lengths between UI input, 3D canvas, and backend"
       ],
       "Domain:admin-auth": [
-        "SIG-008: Build Admin UI for workshop orders, fabrication files, and job monitoring",
-        "SIG-031: Remediate npm audit dependency vulnerabilities in backend (be)",
-        "SIG-032: Add HTTP security headers middleware (@fastify/helmet) to backend (be)",
-        "SIG-036: Fix auth.ts Argon2id timing enumeration, sync event-loop stall, and session cleanup"
+        "SIG-008: Build Admin UI for workshop orders, fabrication files, and job monitoring"
       ],
       "Domain:web-shop": [
         "SIG-009: Simplify storefront UI for shoppers and gate extended customization for committed shoppers",
@@ -167,12 +158,12 @@
       {
         "severity": "actionable",
         "category": "learned-knowledge-hotspot",
-        "message": "Domain:map-studio has 17 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest | SIG-016: Add address field to color a specific house/building on the map | SIG-017: Add button to manually select a building/object when address is not found | SIG-018: Sports pitches from OpenStreetMap are not shown on the city map | SIG-019: Large public parking lots with lanes are not shown on the city map | SIG-020: Separate relief height and city objects height into distinct options | SIG-023: Remove DEM+OSM words from the 3D map model view | SIG-024: Remove technical stats strip below map preview (dimensions, triangles, elevation) | SIG-025: Movement hint (right click for rotation) should not cover the 3D model | SIG-026: Rename \"material\" label to \"color\" for natural colors vs. one color option | SIG-028: Guard 3D preview decoder against corrupted base64 or non-finite floats | SIG-029: Align plaque title and subtitle max lengths between UI input, 3D canvas, and backend | SIG-030: Proxy place search through backend for user privacy and Nominatim rate limits | SIG-033: Fix be test timeout in maps.test.ts and Node 22 scrypt assertion in auth.test.ts | SIG-034: Render Preview3D on demand instead of continuous requestAnimationFrame loop | SIG-035: Cap max map bbox and fix elevation.ts z=8 tile-explosion DoS | SIG-037: Add HTTP gzip/brotli compression, quantized cache keys, and pre-baked preset previews)"
+        "message": "Domain:map-studio has 11 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest | SIG-016: Add address field to color a specific house/building on the map | SIG-017: Add button to manually select a building/object when address is not found | SIG-018: Sports pitches from OpenStreetMap are not shown on the city map | SIG-019: Large public parking lots with lanes are not shown on the city map | SIG-020: Separate relief height and city objects height into distinct options | SIG-023: Remove DEM+OSM words from the 3D map model view | SIG-024: Remove technical stats strip below map preview (dimensions, triangles, elevation) | SIG-025: Movement hint (right click for rotation) should not cover the 3D model | SIG-026: Rename \"material\" label to \"color\" for natural colors vs. one color option | SIG-029: Align plaque title and subtitle max lengths between UI input, 3D canvas, and backend)"
       },
       {
         "severity": "actionable",
         "category": "learned-knowledge-hotspot",
-        "message": "Domain:admin-auth has 4 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-008: Build Admin UI for workshop orders, fabrication files, and job monitoring | SIG-031: Remediate npm audit dependency vulnerabilities in backend (be) | SIG-032: Add HTTP security headers middleware (@fastify/helmet) to backend (be) | SIG-036: Fix auth.ts Argon2id timing enumeration, sync event-loop stall, and session cleanup)"
+        "message": "Domain:admin-auth has 1 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-008: Build Admin UI for workshop orders, fabrication files, and job monitoring)"
       },
       {
         "severity": "actionable",
@@ -2198,18 +2189,6 @@
       "source": "work/signals/active/SIG-027-frame-dimensions-bambu-lab-25x25-plate.md"
     },
     {
-      "id": "Signal:SIG-028",
-      "code": "SIG-028",
-      "type": "Signal",
-      "knowledge_tier": "learned",
-      "name": "Guard 3D preview decoder against corrupted base64 or non-finite floats",
-      "signal_type": "problem",
-      "status": "enriched",
-      "domain": "Domain:map-studio",
-      "reported_by": "@milicaglumicic-speedstep",
-      "source": "work/signals/active/SIG-028-preview-decoder-corrupted-payload-guard.md"
-    },
-    {
       "id": "Signal:SIG-029",
       "code": "SIG-029",
       "type": "Signal",
@@ -2220,102 +2199,6 @@
       "domain": "Domain:map-studio",
       "reported_by": "@milicaglumicic-speedstep",
       "source": "work/signals/active/SIG-029-plaque-title-max-length-mismatch.md"
-    },
-    {
-      "id": "Signal:SIG-030",
-      "code": "SIG-030",
-      "type": "Signal",
-      "knowledge_tier": "learned",
-      "name": "Proxy place search through backend for user privacy and Nominatim rate limits",
-      "signal_type": "problem",
-      "status": "enriched",
-      "domain": "Domain:map-studio",
-      "reported_by": "@milicaglumicic-speedstep",
-      "source": "work/signals/active/SIG-030-proxy-place-search-through-backend-for-privacy-and-limits.md"
-    },
-    {
-      "id": "Signal:SIG-031",
-      "code": "SIG-031",
-      "type": "Signal",
-      "knowledge_tier": "learned",
-      "name": "Remediate npm audit dependency vulnerabilities in backend (be)",
-      "signal_type": "problem",
-      "status": "enriched",
-      "domain": "Domain:admin-auth",
-      "reported_by": "@milicaglumicic-speedstep",
-      "source": "work/signals/active/SIG-031-be-npm-audit-dependency-vulnerabilities.md"
-    },
-    {
-      "id": "Signal:SIG-032",
-      "code": "SIG-032",
-      "type": "Signal",
-      "knowledge_tier": "learned",
-      "name": "Add HTTP security headers middleware (@fastify/helmet) to backend (be)",
-      "signal_type": "problem",
-      "status": "enriched",
-      "domain": "Domain:admin-auth",
-      "reported_by": "@milicaglumicic-speedstep",
-      "source": "work/signals/active/SIG-032-be-add-http-security-headers.md"
-    },
-    {
-      "id": "Signal:SIG-033",
-      "code": "SIG-033",
-      "type": "Signal",
-      "knowledge_tier": "learned",
-      "name": "Fix be test timeout in maps.test.ts and Node 22 scrypt assertion in auth.test.ts",
-      "signal_type": "problem",
-      "status": "enriched",
-      "domain": "Domain:map-studio",
-      "reported_by": "@milicaglumicic-speedstep",
-      "source": "work/signals/active/SIG-033-be-test-timeout-and-node22-hash-assertion.md"
-    },
-    {
-      "id": "Signal:SIG-034",
-      "code": "SIG-034",
-      "type": "Signal",
-      "knowledge_tier": "learned",
-      "name": "Render Preview3D on demand instead of continuous requestAnimationFrame loop",
-      "signal_type": "idea",
-      "status": "enriched",
-      "domain": "Domain:map-studio",
-      "reported_by": "@milicaglumicic-speedstep",
-      "source": "work/signals/active/SIG-034-preview3d-on-demand-render-loop.md"
-    },
-    {
-      "id": "Signal:SIG-035",
-      "code": "SIG-035",
-      "type": "Signal",
-      "knowledge_tier": "learned",
-      "name": "Cap max map bbox and fix elevation.ts z=8 tile-explosion DoS",
-      "signal_type": "problem",
-      "status": "enriched",
-      "domain": "Domain:map-studio",
-      "reported_by": "@milicaglumicic-speedstep",
-      "source": "work/signals/active/SIG-035-cap-map-bbox-and-fix-elevation-tile-explosion.md"
-    },
-    {
-      "id": "Signal:SIG-036",
-      "code": "SIG-036",
-      "type": "Signal",
-      "knowledge_tier": "learned",
-      "name": "Fix auth.ts Argon2id timing enumeration, sync event-loop stall, and session cleanup",
-      "signal_type": "problem",
-      "status": "enriched",
-      "domain": "Domain:admin-auth",
-      "reported_by": "@milicaglumicic-speedstep",
-      "source": "work/signals/active/SIG-036-fix-auth-timing-leak-and-sync-argon2-stall.md"
-    },
-    {
-      "id": "Signal:SIG-037",
-      "code": "SIG-037",
-      "type": "Signal",
-      "knowledge_tier": "learned",
-      "name": "Add HTTP gzip/brotli compression, quantized cache keys, and pre-baked preset previews",
-      "signal_type": "idea",
-      "status": "enriched",
-      "domain": "Domain:map-studio",
-      "reported_by": "@milicaglumicic-speedstep",
-      "source": "work/signals/active/SIG-037-add-http-compression-cache-quantization-and-preset-previews.md"
     },
     {
       "id": "Signal:SIG-038",
@@ -2426,6 +2309,114 @@
       "source": "work/signals/done/SIG-006-protect-fabrication-logic-and-stl-exports.md"
     },
     {
+      "id": "Signal:SIG-028",
+      "code": "SIG-028",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Guard 3D preview decoder against corrupted base64 or non-finite floats",
+      "signal_type": "problem",
+      "status": "explored",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/done/SIG-028-preview-decoder-corrupted-payload-guard.md"
+    },
+    {
+      "id": "Signal:SIG-030",
+      "code": "SIG-030",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Proxy place search through backend for user privacy and Nominatim rate limits",
+      "signal_type": "problem",
+      "status": "explored",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/done/SIG-030-proxy-place-search-through-backend-for-privacy-and-limits.md"
+    },
+    {
+      "id": "Signal:SIG-031",
+      "code": "SIG-031",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Remediate npm audit dependency vulnerabilities in backend (be)",
+      "signal_type": "problem",
+      "status": "explored",
+      "domain": "Domain:admin-auth",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/done/SIG-031-be-npm-audit-dependency-vulnerabilities.md"
+    },
+    {
+      "id": "Signal:SIG-032",
+      "code": "SIG-032",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Add HTTP security headers middleware (@fastify/helmet) to backend (be)",
+      "signal_type": "problem",
+      "status": "explored",
+      "domain": "Domain:admin-auth",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/done/SIG-032-be-add-http-security-headers.md"
+    },
+    {
+      "id": "Signal:SIG-033",
+      "code": "SIG-033",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Fix be test timeout in maps.test.ts and Node 22 scrypt assertion in auth.test.ts",
+      "signal_type": "problem",
+      "status": "explored",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/done/SIG-033-be-test-timeout-and-node22-hash-assertion.md"
+    },
+    {
+      "id": "Signal:SIG-034",
+      "code": "SIG-034",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Render Preview3D on demand instead of continuous requestAnimationFrame loop",
+      "signal_type": "idea",
+      "status": "explored",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/done/SIG-034-preview3d-on-demand-render-loop.md"
+    },
+    {
+      "id": "Signal:SIG-035",
+      "code": "SIG-035",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Cap max map bbox and fix elevation.ts z=8 tile-explosion DoS",
+      "signal_type": "problem",
+      "status": "explored",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/done/SIG-035-cap-map-bbox-and-fix-elevation-tile-explosion.md"
+    },
+    {
+      "id": "Signal:SIG-036",
+      "code": "SIG-036",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Fix auth.ts Argon2id timing enumeration, sync event-loop stall, and session cleanup",
+      "signal_type": "problem",
+      "status": "explored",
+      "domain": "Domain:admin-auth",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/done/SIG-036-fix-auth-timing-leak-and-sync-argon2-stall.md"
+    },
+    {
+      "id": "Signal:SIG-037",
+      "code": "SIG-037",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Add HTTP gzip/brotli compression, quantized cache keys, and pre-baked preset previews",
+      "signal_type": "idea",
+      "status": "explored",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/done/SIG-037-add-http-compression-cache-quantization-and-preset-previews.md"
+    },
+    {
       "id": "Evolve:EVO-001",
       "code": "EVO-001",
       "type": "Evolve",
@@ -2518,6 +2509,33 @@
       "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-011-fe-registered-gate-and-exporter-removal.md"
     },
     {
+      "id": "Epic:EPIC-007",
+      "code": "EPIC-007",
+      "type": "Epic",
+      "knowledge_tier": "delta",
+      "name": "Security, Reliability & Performance Hardening (Track 1)",
+      "status": "ready",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "id": "Story:STORY-012",
+      "code": "STORY-012",
+      "type": "Story",
+      "knowledge_tier": "delta",
+      "name": "Backend security, reliability, privacy proxy & performance hardening",
+      "status": "ready",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "id": "Story:STORY-013",
+      "code": "STORY-013",
+      "type": "Story",
+      "knowledge_tier": "delta",
+      "name": "Frontend decoder guard, backend place search proxy & on-demand 3D rendering",
+      "status": "ready",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-013-fe-decoder-guard-search-proxy-and-ondemand-render.md"
+    },
+    {
       "id": "Task:TASK-024",
       "code": "TASK-024",
       "type": "Task",
@@ -2536,6 +2554,26 @@
       "state": "planned",
       "repo": "Repo:fe",
       "source": "work/govern/active/EPIC-006-iter-1-protected-backend/TASK-025-fe-registered-gate-and-preview.md"
+    },
+    {
+      "id": "Task:TASK-026",
+      "code": "TASK-026",
+      "type": "Task",
+      "knowledge_tier": "delta",
+      "name": "Harden be security, reliability, caching, search proxy, dependencies & tests",
+      "state": "planned",
+      "repo": "Repo:be",
+      "source": "work/govern/active/EPIC-007-iter-1-hardening/TASK-026-be-hardening.md"
+    },
+    {
+      "id": "Task:TASK-027",
+      "code": "TASK-027",
+      "type": "Task",
+      "knowledge_tier": "delta",
+      "name": "Guard preview decoder, proxy place search via be & render Preview3D on demand",
+      "state": "planned",
+      "repo": "Repo:fe",
+      "source": "work/govern/active/EPIC-007-iter-1-hardening/TASK-027-fe-hardening.md"
     },
     {
       "id": "Task:undefined",
@@ -4375,64 +4413,10 @@
       "source": "work/signals/active/SIG-027-frame-dimensions-bambu-lab-25x25-plate.md"
     },
     {
-      "from": "Signal:SIG-028",
-      "type": "OBSERVED_IN_DOMAIN",
-      "to": "Domain:map-studio",
-      "source": "work/signals/active/SIG-028-preview-decoder-corrupted-payload-guard.md"
-    },
-    {
       "from": "Signal:SIG-029",
       "type": "OBSERVED_IN_DOMAIN",
       "to": "Domain:map-studio",
       "source": "work/signals/active/SIG-029-plaque-title-max-length-mismatch.md"
-    },
-    {
-      "from": "Signal:SIG-030",
-      "type": "OBSERVED_IN_DOMAIN",
-      "to": "Domain:map-studio",
-      "source": "work/signals/active/SIG-030-proxy-place-search-through-backend-for-privacy-and-limits.md"
-    },
-    {
-      "from": "Signal:SIG-031",
-      "type": "OBSERVED_IN_DOMAIN",
-      "to": "Domain:admin-auth",
-      "source": "work/signals/active/SIG-031-be-npm-audit-dependency-vulnerabilities.md"
-    },
-    {
-      "from": "Signal:SIG-032",
-      "type": "OBSERVED_IN_DOMAIN",
-      "to": "Domain:admin-auth",
-      "source": "work/signals/active/SIG-032-be-add-http-security-headers.md"
-    },
-    {
-      "from": "Signal:SIG-033",
-      "type": "OBSERVED_IN_DOMAIN",
-      "to": "Domain:map-studio",
-      "source": "work/signals/active/SIG-033-be-test-timeout-and-node22-hash-assertion.md"
-    },
-    {
-      "from": "Signal:SIG-034",
-      "type": "OBSERVED_IN_DOMAIN",
-      "to": "Domain:map-studio",
-      "source": "work/signals/active/SIG-034-preview3d-on-demand-render-loop.md"
-    },
-    {
-      "from": "Signal:SIG-035",
-      "type": "OBSERVED_IN_DOMAIN",
-      "to": "Domain:map-studio",
-      "source": "work/signals/active/SIG-035-cap-map-bbox-and-fix-elevation-tile-explosion.md"
-    },
-    {
-      "from": "Signal:SIG-036",
-      "type": "OBSERVED_IN_DOMAIN",
-      "to": "Domain:admin-auth",
-      "source": "work/signals/active/SIG-036-fix-auth-timing-leak-and-sync-argon2-stall.md"
-    },
-    {
-      "from": "Signal:SIG-037",
-      "type": "OBSERVED_IN_DOMAIN",
-      "to": "Domain:map-studio",
-      "source": "work/signals/active/SIG-037-add-http-compression-cache-quantization-and-preset-previews.md"
     },
     {
       "from": "Signal:SIG-038",
@@ -4487,6 +4471,60 @@
       "type": "OBSERVED_IN_DOMAIN",
       "to": "Domain:map-studio",
       "source": "work/signals/done/SIG-006-protect-fabrication-logic-and-stl-exports.md"
+    },
+    {
+      "from": "Signal:SIG-028",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/done/SIG-028-preview-decoder-corrupted-payload-guard.md"
+    },
+    {
+      "from": "Signal:SIG-030",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/done/SIG-030-proxy-place-search-through-backend-for-privacy-and-limits.md"
+    },
+    {
+      "from": "Signal:SIG-031",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "work/signals/done/SIG-031-be-npm-audit-dependency-vulnerabilities.md"
+    },
+    {
+      "from": "Signal:SIG-032",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "work/signals/done/SIG-032-be-add-http-security-headers.md"
+    },
+    {
+      "from": "Signal:SIG-033",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/done/SIG-033-be-test-timeout-and-node22-hash-assertion.md"
+    },
+    {
+      "from": "Signal:SIG-034",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/done/SIG-034-preview3d-on-demand-render-loop.md"
+    },
+    {
+      "from": "Signal:SIG-035",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/done/SIG-035-cap-map-bbox-and-fix-elevation-tile-explosion.md"
+    },
+    {
+      "from": "Signal:SIG-036",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "work/signals/done/SIG-036-fix-auth-timing-leak-and-sync-argon2-stall.md"
+    },
+    {
+      "from": "Signal:SIG-037",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/done/SIG-037-add-http-compression-cache-quantization-and-preset-previews.md"
     },
     {
       "from": "Epic:EPIC-001",
@@ -4729,6 +4767,216 @@
       "source": "work/explore/active/EPIC-006-protected-backend-and-registered-customization/STORY-011-fe-registered-gate-and-exporter-removal.md"
     },
     {
+      "from": "Epic:EPIC-007",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-028",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-030",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-031",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-032",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-033",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-034",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-035",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-036",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-037",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "TARGETS_REPO",
+      "to": "Repo:be",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "TARGETS_REPO",
+      "to": "Repo:fe",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-001",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-002",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Epic:EPIC-007",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-004",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/epic.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-030",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-031",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-032",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-033",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-035",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-036",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-037",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "TARGETS_REPO",
+      "to": "Repo:be",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-001",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-002",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-012",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-004",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-012-be-security-reliability-and-perf-hardening.md"
+    },
+    {
+      "from": "Story:STORY-013",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-028",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-013-fe-decoder-guard-search-proxy-and-ondemand-render.md"
+    },
+    {
+      "from": "Story:STORY-013",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-030",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-013-fe-decoder-guard-search-proxy-and-ondemand-render.md"
+    },
+    {
+      "from": "Story:STORY-013",
+      "type": "MOTIVATED_BY_SIGNAL",
+      "to": "Signal:SIG-034",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-013-fe-decoder-guard-search-proxy-and-ondemand-render.md"
+    },
+    {
+      "from": "Story:STORY-013",
+      "type": "IMPACTS_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-013-fe-decoder-guard-search-proxy-and-ondemand-render.md"
+    },
+    {
+      "from": "Story:STORY-013",
+      "type": "TARGETS_REPO",
+      "to": "Repo:fe",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-013-fe-decoder-guard-search-proxy-and-ondemand-render.md"
+    },
+    {
+      "from": "Story:STORY-013",
+      "type": "IMPACTS_JOURNEY",
+      "to": "Journey:UJ-001",
+      "source": "work/explore/active/EPIC-007-security-reliability-performance-hardening/STORY-013-fe-decoder-guard-search-proxy-and-ondemand-render.md"
+    },
+    {
       "from": "Task:TASK-024",
       "type": "EXECUTED_IN_REPO",
       "to": "Repo:be",
@@ -4739,6 +4987,18 @@
       "type": "EXECUTED_IN_REPO",
       "to": "Repo:fe",
       "source": "work/govern/active/EPIC-006-iter-1-protected-backend/TASK-025-fe-registered-gate-and-preview.md"
+    },
+    {
+      "from": "Task:TASK-026",
+      "type": "EXECUTED_IN_REPO",
+      "to": "Repo:be",
+      "source": "work/govern/active/EPIC-007-iter-1-hardening/TASK-026-be-hardening.md"
+    },
+    {
+      "from": "Task:TASK-027",
+      "type": "EXECUTED_IN_REPO",
+      "to": "Repo:fe",
+      "source": "work/govern/active/EPIC-007-iter-1-hardening/TASK-027-fe-hardening.md"
     },
     {
       "from": "Task:TASK-023",

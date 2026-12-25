@@ -2,12 +2,12 @@
 id: SIG-037
 title: Add HTTP gzip/brotli compression, quantized cache keys, and pre-baked preset previews
 type: idea
-status: enriched
+status: explored
 domain: map-studio
 actor: operator
 reported_by: "@milicaglumicic-speedstep"
 date: 2026-12-25
-promoted_to: []
+promoted_to: EPIC-007
 ---
 
 # SIG-037: Add HTTP gzip/brotli compression, quantized cache keys, and pre-baked preset previews
@@ -26,4 +26,4 @@ Optimize backend compute, upstream geo traffic, and outbound bandwidth for Tier 
   - `TC-COST-001` already confirmed visual-only edits in `fe` trigger `0` extra preview requests — compression + caching address the remaining compute/egress cost.
 
 ## 3. Next Step
-- [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)
+- [x] Promoted to `EPIC-007` (`STORY-012` / `STORY-013`, `GOV-006`)

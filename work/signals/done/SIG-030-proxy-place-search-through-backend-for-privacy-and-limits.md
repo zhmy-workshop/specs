@@ -2,12 +2,12 @@
 id: SIG-030
 title: Proxy place search through backend for user privacy and Nominatim rate limits
 type: problem
-status: enriched
+status: explored
 domain: map-studio
 actor: buyer
 reported_by: "@milicaglumicic-speedstep"
 date: 2026-12-25
-promoted_to: []
+promoted_to: EPIC-007
 ---
 
 # SIG-030: Proxy place search through backend for user privacy and Nominatim rate limits
@@ -24,4 +24,4 @@ Even after `EPIC-006` moved 3D map generation and Overpass/DEM fetching into `be
   - Covered by `TC-PRIV-005` and `TC-COPY-003` in local QA suite `test-cases/07-privacy-and-copyright-tests.md`.
 
 ## 3. Next Step
-- [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)
+- [x] Promoted to `EPIC-007` (`STORY-012` / `STORY-013`, `GOV-006`)

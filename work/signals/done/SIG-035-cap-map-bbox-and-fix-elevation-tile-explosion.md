@@ -2,12 +2,12 @@
 id: SIG-035
 title: Cap max map bbox and fix elevation.ts z=8 tile-explosion DoS
 type: problem
-status: enriched
+status: explored
 domain: map-studio
 actor: operator
 reported_by: "@milicaglumicic-speedstep"
 date: 2026-12-25
-promoted_to: []
+promoted_to: EPIC-007
 ---
 
 # SIG-035: Cap max map bbox and fix elevation.ts z=8 tile-explosion DoS
@@ -25,4 +25,4 @@ A single wide bounding-box request to `POST /api/v1/maps/preview` (or admin expo
   - Live audit test `TC-BIZ-001`: whole-world bbox (`85..-85, 180..-180`) returned **`200`** (`1,323,288` bytes) instead of `400`.
 
 ## 3. Next Step
-- [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)
+- [x] Promoted to `EPIC-007` (`STORY-012` / `STORY-013`, `GOV-006`)
