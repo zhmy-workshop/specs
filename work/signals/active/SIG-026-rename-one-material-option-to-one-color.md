@@ -20,6 +20,7 @@ From hands-on app feedback (`fe`): Where the app offers choosing between **natur
 - **Why does it matter:** Clearer, buyer-friendly terminology avoids confusion between the physical fabrication material (`3D PLA` / `CNC`) and the visual color mode.
 - **Evidence / Examples:**
   - App feedback (2026-12-24 / clarified 2026-12-25): *"Colors option should be natural colors an one color (not one material)"* → *"signal16.there is option to choose between natural color and one material that label material should be renamed to color"*.
+  - On latest `fe` (`3d6f978`), `fe/src/components/ConfigPanel.tsx` (`colorStyle === 'material'`) and `fe/src/i18n/translations.ts` (`colorStyleMaterial`) currently display `"Jedan materijal"` (`SR`) / `"Single Material"` (`EN`) next to `"Prirodne boje"` / `"Natural Colors"` instead of `"Jedna boja"` / `"One Color"`.
   - Separate companion signal to `SIG-004` (which describes the thematic natural color palette for water, city, greenery, and mountains).
 
 ## 3. Next Step

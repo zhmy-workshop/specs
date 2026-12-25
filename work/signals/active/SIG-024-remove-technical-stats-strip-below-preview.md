@@ -20,7 +20,7 @@ From hands-on app feedback (`fe`): Remove the technical details stats strip belo
 - **Why does it matter:** Buyers do not need raw mesh metrics like triangle counts, elevation bounds, or print-dimension readouts directly underneath the preview; removing them simplifies the configurator layout.
 - **Evidence / Examples:**
   - App feedback (2026-12-24 / clarified 2026-12-25): *"we do not need details below 2d map (fimensions triangles,nadmorska visina"* → *"nothing cutoff;yes stats strip"*.
-  - `fe/src/components/Preview3D.tsx` renders `.model-stats-grid` below the viewport showing print dimensions, triangles, and elevation / city object counts.
+  - On latest `fe` (`3d6f978`), `fe/src/components/Preview3D.tsx` still renders `.model-stats-grid` beneath the 3D canvas displaying `Dimenzija umetka` (`frame.innerWidthMm × frame.innerHeightMm mm`), `Trouglovi (pregled)` (`stats.previewTriangles`), and `Nadmorska visina` / `Zgrade / Ulice`.
 
 ## 3. Next Step
 - [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)

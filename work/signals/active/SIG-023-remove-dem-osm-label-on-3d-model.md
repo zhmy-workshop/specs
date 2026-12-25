@@ -20,7 +20,7 @@ From hands-on app feedback (`fe`): Remove the `DEM + OSM` / technical data-sourc
 - **Why does it matter:** Technical pills like `DEM + OSM` add clutter over the 3D preview and mean little to gift buyers.
 - **Evidence / Examples:**
   - App feedback (2026-12-24): *"we dont eed dem+osm words on 3d map mode"*.
-  - `fe/src/components/Preview3D.tsx` renders `<span className="source-pill">{stats.sourceLabel}</span>` inside `.viewport-overlay-bottom` over the Three.js canvas.
+  - On latest `fe` (`3d6f978`), `fe/src/components/Preview3D.tsx` still renders `<span className="source-pill">{stats.sourceLabel}</span>` inside `.viewport-overlay-bottom` over the Three.js canvas using `Tier1PreviewResponse.stats.sourceLabel` returned from `be` (e.g., `Realni reljef (server)` / `DEM + OSM` / `Demo pregled`).
 
 ## 3. Next Step
 - [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)

@@ -20,7 +20,7 @@ From hands-on app/workshop feedback: Dimensions should accommodate the **Bambu L
 - **Why does it matter:** Inserts slightly larger than 25 cm force unnecessary tiling and waste print time/filament, while smaller sizes leave bed space unused. Aligning frame options with 25 cm multiples maximizes machine efficiency.
 - **Evidence / Examples:**
   - Workshop/app feedback (2026-12-24): *"dimensions should acomodate bambu lab printing plate dimentions 25x25 to use machine more eficient (e.g. inner 25x25 or 25x50, or 50x50, or up to 25 )"*.
-  - `fe/src/data/catalog.ts` (`FRAME_SIZES`) currently defines inner dimensions of `180×180`, `270×270`, `370×270`, and `460×360 mm` (`270×270 mm` exceeds a single 25×25 cm Bambu Lab plate).
+  - `FRAME_SIZES` (`180×180`, `270×270`, `370×270`, and `460×360 mm` — `270×270 mm` exceeds a single 25×25 cm Bambu Lab plate) is currently defined in **both** `fe/src/data/catalog.ts` (`3d6f978`) and `be/src/map-engine/catalog.ts` (`f8b2de5`). Both repositories must stay aligned when updating to Bambu Lab `25×25 cm` plate multiples.
 
 ## 3. Next Step
 - [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)
