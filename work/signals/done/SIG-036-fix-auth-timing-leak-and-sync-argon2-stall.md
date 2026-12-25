@@ -2,12 +2,12 @@
 id: SIG-036
 title: Fix auth.ts Argon2id timing enumeration, sync event-loop stall, and session cleanup
 type: problem
-status: enriched
+status: explored
 domain: admin-auth
 actor: admin
 reported_by: "@milicaglumicic-speedstep"
 date: 2026-12-25
-promoted_to: []
+promoted_to: EPIC-007
 ---
 
 # SIG-036: Fix auth.ts Argon2id timing enumeration, sync event-loop stall, and session cleanup
@@ -27,4 +27,4 @@ Three live security/performance issues were reproduced in `zhmy-workshop/be` (`f
   - Recommended direction: verify a dummy Argon2id hash when user is null, move password hashing/verification off the event loop (async Argon2 / worker thread), schedule expired-session cleanup, add global rate limits, and configure `trustProxy` safely.
 
 ## 3. Next Step
-- [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)
+- [x] Promoted to `EPIC-007` (`STORY-012` / `STORY-013`, `GOV-006`)

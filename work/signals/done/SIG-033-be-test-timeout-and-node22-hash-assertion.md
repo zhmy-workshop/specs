@@ -2,12 +2,12 @@
 id: SIG-033
 title: Fix be test timeout in maps.test.ts and Node 22 scrypt assertion in auth.test.ts
 type: problem
-status: enriched
+status: explored
 domain: map-studio
 actor: operator
 reported_by: "@milicaglumicic-speedstep"
 date: 2026-12-25
-promoted_to: []
+promoted_to: EPIC-007
 ---
 
 # SIG-033: Fix be test timeout in maps.test.ts and Node 22 scrypt assertion in auth.test.ts
@@ -25,4 +25,4 @@ Two test reliability/portability issues were found in `zhmy-workshop/be` (`f8b2d
   - `be/src/auth/password.ts` vs. `be/tests/auth.test.ts` line 50 (`expect(stored!.passwordHash.startsWith('$argon2id$')).toBe(true)`).
 
 ## 3. Next Step
-- [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)
+- [x] Promoted to `EPIC-007` (`STORY-012` / `STORY-013`, `GOV-006`)

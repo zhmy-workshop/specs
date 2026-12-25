@@ -2,12 +2,12 @@
 id: SIG-028
 title: Guard 3D preview decoder against corrupted base64 or non-finite floats
 type: problem
-status: enriched
+status: explored
 domain: map-studio
 actor: buyer
 reported_by: "@milicaglumicic-speedstep"
 date: 2026-12-25
-promoted_to: []
+promoted_to: EPIC-007
 ---
 
 # SIG-028: Guard 3D preview decoder against corrupted base64 or non-finite floats
@@ -23,4 +23,4 @@ In `fe/src/services/previewDecoder.ts`, `decodeBase64Float32` calls `window.atob
   - Covered by unit test case `TC-UNIT-013` in local QA suite `test-cases/01-unit-tests.md`.
 
 ## 3. Next Step
-- [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)
+- [x] Promoted to `EPIC-007` (`STORY-012` / `STORY-013`, `GOV-006`)

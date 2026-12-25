@@ -2,12 +2,12 @@
 id: SIG-032
 title: Add HTTP security headers middleware (@fastify/helmet) to backend (be)
 type: problem
-status: enriched
+status: explored
 domain: admin-auth
 actor: admin
 reported_by: "@milicaglumicic-speedstep"
 date: 2026-12-25
-promoted_to: []
+promoted_to: EPIC-007
 ---
 
 # SIG-032: Add HTTP security headers middleware (@fastify/helmet) to backend (be)
@@ -23,4 +23,4 @@ promoted_to: []
   - Covered by `TC-SEC-019` in local QA suite `test-cases/06-security-tests.md`.
 
 ## 3. Next Step
-- [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)
+- [x] Promoted to `EPIC-007` (`STORY-012` / `STORY-013`, `GOV-006`)

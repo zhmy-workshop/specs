@@ -2,12 +2,12 @@
 id: SIG-034
 title: Render Preview3D on demand instead of continuous requestAnimationFrame loop
 type: idea
-status: enriched
+status: explored
 domain: map-studio
 actor: buyer
 reported_by: "@milicaglumicic-speedstep"
 date: 2026-12-25
-promoted_to: []
+promoted_to: EPIC-007
 ---
 
 # SIG-034: Render Preview3D on demand instead of continuous requestAnimationFrame loop
@@ -23,4 +23,4 @@ promoted_to: []
   - Observed during local Playwright E2E run (2026-12-25): multi-step studio tests (`TC-E2E-002..005`, `TC-E2E-009..016`) timed out at 90 s under headless software WebGL due to continuous CPU rendering.
 
 ## 3. Next Step
-- [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)
+- [x] Promoted to `EPIC-007` (`STORY-012` / `STORY-013`, `GOV-006`)

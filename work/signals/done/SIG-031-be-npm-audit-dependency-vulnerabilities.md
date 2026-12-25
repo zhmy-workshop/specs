@@ -2,12 +2,12 @@
 id: SIG-031
 title: Remediate npm audit dependency vulnerabilities in backend (be)
 type: problem
-status: enriched
+status: explored
 domain: admin-auth
 actor: admin
 reported_by: "@milicaglumicic-speedstep"
 date: 2026-12-25
-promoted_to: []
+promoted_to: EPIC-007
 ---
 
 # SIG-031: Remediate npm audit dependency vulnerabilities in backend (be)
@@ -26,4 +26,4 @@ promoted_to: []
   - `npm --prefix be audit` (dev-only): **2 critical** (`tinypool <= 2.1.1` prototype pollution via `vitest@3`) and **1 moderate** (`@vitest/mocker` path traversal).
 
 ## 3. Next Step
-- [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)
+- [x] Promoted to `EPIC-007` (`STORY-012` / `STORY-013`, `GOV-006`)
