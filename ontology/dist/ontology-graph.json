@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0.0",
   "ontology_name": "zhmy-workshop-unity-spec-ontology",
-  "generated_at": "2026-12-24T03:37:21.376Z",
+  "generated_at": "2026-12-25T16:33:12.211Z",
   "health": {
     "valid": true,
     "error_count": 0,
     "warning_count": 0,
-    "total_nodes": 159,
-    "total_edges": 335,
+    "total_nodes": 189,
+    "total_edges": 365,
     "counts_by_tier": {
       "modeled": 135,
-      "learned": 12,
+      "learned": 42,
       "delta": 12
     },
     "counts_by_type": {
@@ -24,7 +24,7 @@
       "TestCase": 33,
       "ADR": 3,
       "UserJourney": 7,
-      "Signal": 10,
+      "Signal": 40,
       "Evolve": 2,
       "Epic": 6,
       "Story": 2,
@@ -35,7 +35,7 @@
       "live_req_coverage_pct": 71,
       "journey_e2e_coverage_pct": 100,
       "contract_lineage_pct": 100,
-      "open_learned_signals": 4
+      "open_learned_signals": 34
     },
     "unverified_requirements": [
       {
@@ -114,14 +114,48 @@
     "uncovered_journeys": [],
     "signal_hotspots": {
       "Domain:map-studio": [
-        "SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest"
+        "SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest",
+        "SIG-016: Add address field to color a specific house/building on the map",
+        "SIG-017: Add button to manually select a building/object when address is not found",
+        "SIG-018: Sports pitches from OpenStreetMap are not shown on the city map",
+        "SIG-019: Large public parking lots with lanes are not shown on the city map",
+        "SIG-020: Separate relief height and city objects height into distinct options",
+        "SIG-023: Remove DEM+OSM words from the 3D map model view",
+        "SIG-024: Remove technical stats strip below map preview (dimensions, triangles, elevation)",
+        "SIG-025: Movement hint (right click for rotation) should not cover the 3D model",
+        "SIG-026: Rename \"material\" label to \"color\" for natural colors vs. one color option",
+        "SIG-028: Guard 3D preview decoder against corrupted base64 or non-finite floats",
+        "SIG-029: Align plaque title and subtitle max lengths between UI input, 3D canvas, and backend",
+        "SIG-030: Proxy place search through backend for user privacy and Nominatim rate limits",
+        "SIG-033: Fix be test timeout in maps.test.ts and Node 22 scrypt assertion in auth.test.ts",
+        "SIG-034: Render Preview3D on demand instead of continuous requestAnimationFrame loop",
+        "SIG-035: Cap max map bbox and fix elevation.ts z=8 tile-explosion DoS",
+        "SIG-037: Add HTTP gzip/brotli compression, quantized cache keys, and pre-baked preset previews"
       ],
       "Domain:admin-auth": [
-        "SIG-008: Build Admin UI for workshop orders, fabrication files, and job monitoring"
+        "SIG-008: Build Admin UI for workshop orders, fabrication files, and job monitoring",
+        "SIG-031: Remediate npm audit dependency vulnerabilities in backend (be)",
+        "SIG-032: Add HTTP security headers middleware (@fastify/helmet) to backend (be)",
+        "SIG-036: Fix auth.ts Argon2id timing enumeration, sync event-loop stall, and session cleanup"
       ],
       "Domain:web-shop": [
         "SIG-009: Simplify storefront UI for shoppers and gate extended customization for committed shoppers",
-        "SIG-010: Prepare 3D-printable figurines from uploaded images as a new workshop service"
+        "SIG-010: Prepare 3D-printable figurines from uploaded images as a new workshop service",
+        "SIG-011: Send email confirmation link before finalizing user profile creation",
+        "SIG-012: Clicking username/name opens a new tab to change password",
+        "SIG-014: Website should be properly scaled for mobile devices",
+        "SIG-015: Replace Planina Tara hero 2D picture with side-by-side comparison per map type",
+        "SIG-021: Missing payment mock step after clicking \"Naruči\"",
+        "SIG-038: Add FinOps spend guardrails for paid external generation APIs (Meshy.ai / SIG-010)",
+        "SIG-039: Persist shopping cart across reloads and prevent empty-layer or duplicate orders",
+        "SIG-040: Storefront UX feedback and accessibility fixes (search, OrderDrawer, sliders, AuthModal)"
+      ],
+      "Domain:order-management": [
+        "SIG-013: Show user order list with status and option to pay again if declined",
+        "SIG-022: Show snapshot of the 3D model in order details"
+      ],
+      "Domain:job-prep-and-fabrication": [
+        "SIG-027: Align inner frame dimensions with Bambu Lab 25x25 cm printing plate"
       ]
     },
     "insights": [
@@ -133,17 +167,27 @@
       {
         "severity": "actionable",
         "category": "learned-knowledge-hotspot",
-        "message": "Domain:map-studio has 1 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest)"
+        "message": "Domain:map-studio has 17 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-007: Add custom predefined icon markers (star, pin, home, heart) for homes and points of interest | SIG-016: Add address field to color a specific house/building on the map | SIG-017: Add button to manually select a building/object when address is not found | SIG-018: Sports pitches from OpenStreetMap are not shown on the city map | SIG-019: Large public parking lots with lanes are not shown on the city map | SIG-020: Separate relief height and city objects height into distinct options | SIG-023: Remove DEM+OSM words from the 3D map model view | SIG-024: Remove technical stats strip below map preview (dimensions, triangles, elevation) | SIG-025: Movement hint (right click for rotation) should not cover the 3D model | SIG-026: Rename \"material\" label to \"color\" for natural colors vs. one color option | SIG-028: Guard 3D preview decoder against corrupted base64 or non-finite floats | SIG-029: Align plaque title and subtitle max lengths between UI input, 3D canvas, and backend | SIG-030: Proxy place search through backend for user privacy and Nominatim rate limits | SIG-033: Fix be test timeout in maps.test.ts and Node 22 scrypt assertion in auth.test.ts | SIG-034: Render Preview3D on demand instead of continuous requestAnimationFrame loop | SIG-035: Cap max map bbox and fix elevation.ts z=8 tile-explosion DoS | SIG-037: Add HTTP gzip/brotli compression, quantized cache keys, and pre-baked preset previews)"
       },
       {
         "severity": "actionable",
         "category": "learned-knowledge-hotspot",
-        "message": "Domain:admin-auth has 1 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-008: Build Admin UI for workshop orders, fabrication files, and job monitoring)"
+        "message": "Domain:admin-auth has 4 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-008: Build Admin UI for workshop orders, fabrication files, and job monitoring | SIG-031: Remediate npm audit dependency vulnerabilities in backend (be) | SIG-032: Add HTTP security headers middleware (@fastify/helmet) to backend (be) | SIG-036: Fix auth.ts Argon2id timing enumeration, sync event-loop stall, and session cleanup)"
       },
       {
         "severity": "actionable",
         "category": "learned-knowledge-hotspot",
-        "message": "Domain:web-shop has 2 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-009: Simplify storefront UI for shoppers and gate extended customization for committed shoppers | SIG-010: Prepare 3D-printable figurines from uploaded images as a new workshop service)"
+        "message": "Domain:web-shop has 10 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-009: Simplify storefront UI for shoppers and gate extended customization for committed shoppers | SIG-010: Prepare 3D-printable figurines from uploaded images as a new workshop service | SIG-011: Send email confirmation link before finalizing user profile creation | SIG-012: Clicking username/name opens a new tab to change password | SIG-014: Website should be properly scaled for mobile devices | SIG-015: Replace Planina Tara hero 2D picture with side-by-side comparison per map type | SIG-021: Missing payment mock step after clicking \"Naruči\" | SIG-038: Add FinOps spend guardrails for paid external generation APIs (Meshy.ai / SIG-010) | SIG-039: Persist shopping cart across reloads and prevent empty-layer or duplicate orders | SIG-040: Storefront UX feedback and accessibility fixes (search, OrderDrawer, sliders, AuthModal))"
+      },
+      {
+        "severity": "actionable",
+        "category": "learned-knowledge-hotspot",
+        "message": "Domain:order-management has 2 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-013: Show user order list with status and option to pay again if declined | SIG-022: Show snapshot of the 3D model in order details)"
+      },
+      {
+        "severity": "actionable",
+        "category": "learned-knowledge-hotspot",
+        "message": "Domain:job-prep-and-fabrication has 1 unpromoted Learned Signal(s) awaiting Explore promotion (SIG-027: Align inner frame dimensions with Bambu Lab 25x25 cm printing plate)"
       }
     ]
   },
@@ -1948,6 +1992,366 @@
       "domain": "Domain:web-shop",
       "reported_by": "@zhy1co",
       "source": "work/signals/active/SIG-010-image-to-3d-figurine-service.md"
+    },
+    {
+      "id": "Signal:SIG-011",
+      "code": "SIG-011",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Send email confirmation link before finalizing user profile creation",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:web-shop",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-011-email-confirmation-before-profile-creation.md"
+    },
+    {
+      "id": "Signal:SIG-012",
+      "code": "SIG-012",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Clicking username/name opens a new tab to change password",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:web-shop",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-012-profile-tab-change-password.md"
+    },
+    {
+      "id": "Signal:SIG-013",
+      "code": "SIG-013",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Show user order list with status and option to pay again if declined",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:order-management",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-013-user-orders-list-status-and-retry-payment.md"
+    },
+    {
+      "id": "Signal:SIG-014",
+      "code": "SIG-014",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Website should be properly scaled for mobile devices",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:web-shop",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-014-mobile-responsive-scaling.md"
+    },
+    {
+      "id": "Signal:SIG-015",
+      "code": "SIG-015",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Replace Planina Tara hero 2D picture with side-by-side comparison per map type",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:web-shop",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-015-replace-planina-tara-hero-with-per-type-comparisons.md"
+    },
+    {
+      "id": "Signal:SIG-016",
+      "code": "SIG-016",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Add address field to color a specific house/building on the map",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-016-color-house-building-by-address.md"
+    },
+    {
+      "id": "Signal:SIG-017",
+      "code": "SIG-017",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Add button to manually select a building/object when address is not found",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-017-manual-building-selection-fallback.md"
+    },
+    {
+      "id": "Signal:SIG-018",
+      "code": "SIG-018",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Sports pitches from OpenStreetMap are not shown on the city map",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-018-city-map-missing-sports-pitches.md"
+    },
+    {
+      "id": "Signal:SIG-019",
+      "code": "SIG-019",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Large public parking lots with lanes are not shown on the city map",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-019-city-map-missing-large-public-parking-lots.md"
+    },
+    {
+      "id": "Signal:SIG-020",
+      "code": "SIG-020",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Separate relief height and city objects height into distinct options",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-020-separate-relief-height-and-city-objects-height.md"
+    },
+    {
+      "id": "Signal:SIG-021",
+      "code": "SIG-021",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Missing payment mock step after clicking \"Naruči\"",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:web-shop",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-021-add-payment-mock-after-order-click.md"
+    },
+    {
+      "id": "Signal:SIG-022",
+      "code": "SIG-022",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Show snapshot of the 3D model in order details",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:order-management",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-022-order-details-3d-model-snapshot.md"
+    },
+    {
+      "id": "Signal:SIG-023",
+      "code": "SIG-023",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Remove DEM+OSM words from the 3D map model view",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-023-remove-dem-osm-label-on-3d-model.md"
+    },
+    {
+      "id": "Signal:SIG-024",
+      "code": "SIG-024",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Remove technical stats strip below map preview (dimensions, triangles, elevation)",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-024-remove-technical-stats-strip-below-preview.md"
+    },
+    {
+      "id": "Signal:SIG-025",
+      "code": "SIG-025",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Movement hint (right click for rotation) should not cover the 3D model",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-025-movement-hint-should-not-cover-3d-model.md"
+    },
+    {
+      "id": "Signal:SIG-026",
+      "code": "SIG-026",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Rename \"material\" label to \"color\" for natural colors vs. one color option",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-026-rename-one-material-option-to-one-color.md"
+    },
+    {
+      "id": "Signal:SIG-027",
+      "code": "SIG-027",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Align inner frame dimensions with Bambu Lab 25x25 cm printing plate",
+      "signal_type": "workshop-issue",
+      "status": "enriched",
+      "domain": "Domain:job-prep-and-fabrication",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-027-frame-dimensions-bambu-lab-25x25-plate.md"
+    },
+    {
+      "id": "Signal:SIG-028",
+      "code": "SIG-028",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Guard 3D preview decoder against corrupted base64 or non-finite floats",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-028-preview-decoder-corrupted-payload-guard.md"
+    },
+    {
+      "id": "Signal:SIG-029",
+      "code": "SIG-029",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Align plaque title and subtitle max lengths between UI input, 3D canvas, and backend",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-029-plaque-title-max-length-mismatch.md"
+    },
+    {
+      "id": "Signal:SIG-030",
+      "code": "SIG-030",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Proxy place search through backend for user privacy and Nominatim rate limits",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-030-proxy-place-search-through-backend-for-privacy-and-limits.md"
+    },
+    {
+      "id": "Signal:SIG-031",
+      "code": "SIG-031",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Remediate npm audit dependency vulnerabilities in backend (be)",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:admin-auth",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-031-be-npm-audit-dependency-vulnerabilities.md"
+    },
+    {
+      "id": "Signal:SIG-032",
+      "code": "SIG-032",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Add HTTP security headers middleware (@fastify/helmet) to backend (be)",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:admin-auth",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-032-be-add-http-security-headers.md"
+    },
+    {
+      "id": "Signal:SIG-033",
+      "code": "SIG-033",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Fix be test timeout in maps.test.ts and Node 22 scrypt assertion in auth.test.ts",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-033-be-test-timeout-and-node22-hash-assertion.md"
+    },
+    {
+      "id": "Signal:SIG-034",
+      "code": "SIG-034",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Render Preview3D on demand instead of continuous requestAnimationFrame loop",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-034-preview3d-on-demand-render-loop.md"
+    },
+    {
+      "id": "Signal:SIG-035",
+      "code": "SIG-035",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Cap max map bbox and fix elevation.ts z=8 tile-explosion DoS",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-035-cap-map-bbox-and-fix-elevation-tile-explosion.md"
+    },
+    {
+      "id": "Signal:SIG-036",
+      "code": "SIG-036",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Fix auth.ts Argon2id timing enumeration, sync event-loop stall, and session cleanup",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:admin-auth",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-036-fix-auth-timing-leak-and-sync-argon2-stall.md"
+    },
+    {
+      "id": "Signal:SIG-037",
+      "code": "SIG-037",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Add HTTP gzip/brotli compression, quantized cache keys, and pre-baked preset previews",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:map-studio",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-037-add-http-compression-cache-quantization-and-preset-previews.md"
+    },
+    {
+      "id": "Signal:SIG-038",
+      "code": "SIG-038",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Add FinOps spend guardrails for paid external generation APIs (Meshy.ai / SIG-010)",
+      "signal_type": "idea",
+      "status": "enriched",
+      "domain": "Domain:web-shop",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-038-finops-spend-guardrails-for-paid-generation.md"
+    },
+    {
+      "id": "Signal:SIG-039",
+      "code": "SIG-039",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Persist shopping cart across reloads and prevent empty-layer or duplicate orders",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:web-shop",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-039-persist-cart-and-prevent-empty-or-duplicate-orders.md"
+    },
+    {
+      "id": "Signal:SIG-040",
+      "code": "SIG-040",
+      "type": "Signal",
+      "knowledge_tier": "learned",
+      "name": "Storefront UX feedback and accessibility fixes (search, OrderDrawer, sliders, AuthModal)",
+      "signal_type": "problem",
+      "status": "enriched",
+      "domain": "Domain:web-shop",
+      "reported_by": "@milicaglumicic-speedstep",
+      "source": "work/signals/active/SIG-040-storefront-ux-feedback-and-accessibility-fixes.md"
     },
     {
       "id": "Signal:SIG-001",
@@ -3867,6 +4271,186 @@
       "type": "OBSERVED_IN_DOMAIN",
       "to": "Domain:web-shop",
       "source": "work/signals/active/SIG-010-image-to-3d-figurine-service.md"
+    },
+    {
+      "from": "Signal:SIG-011",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "work/signals/active/SIG-011-email-confirmation-before-profile-creation.md"
+    },
+    {
+      "from": "Signal:SIG-012",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "work/signals/active/SIG-012-profile-tab-change-password.md"
+    },
+    {
+      "from": "Signal:SIG-013",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "work/signals/active/SIG-013-user-orders-list-status-and-retry-payment.md"
+    },
+    {
+      "from": "Signal:SIG-014",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "work/signals/active/SIG-014-mobile-responsive-scaling.md"
+    },
+    {
+      "from": "Signal:SIG-015",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "work/signals/active/SIG-015-replace-planina-tara-hero-with-per-type-comparisons.md"
+    },
+    {
+      "from": "Signal:SIG-016",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-016-color-house-building-by-address.md"
+    },
+    {
+      "from": "Signal:SIG-017",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-017-manual-building-selection-fallback.md"
+    },
+    {
+      "from": "Signal:SIG-018",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-018-city-map-missing-sports-pitches.md"
+    },
+    {
+      "from": "Signal:SIG-019",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-019-city-map-missing-large-public-parking-lots.md"
+    },
+    {
+      "from": "Signal:SIG-020",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-020-separate-relief-height-and-city-objects-height.md"
+    },
+    {
+      "from": "Signal:SIG-021",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "work/signals/active/SIG-021-add-payment-mock-after-order-click.md"
+    },
+    {
+      "from": "Signal:SIG-022",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:order-management",
+      "source": "work/signals/active/SIG-022-order-details-3d-model-snapshot.md"
+    },
+    {
+      "from": "Signal:SIG-023",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-023-remove-dem-osm-label-on-3d-model.md"
+    },
+    {
+      "from": "Signal:SIG-024",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-024-remove-technical-stats-strip-below-preview.md"
+    },
+    {
+      "from": "Signal:SIG-025",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-025-movement-hint-should-not-cover-3d-model.md"
+    },
+    {
+      "from": "Signal:SIG-026",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-026-rename-one-material-option-to-one-color.md"
+    },
+    {
+      "from": "Signal:SIG-027",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:job-prep-and-fabrication",
+      "source": "work/signals/active/SIG-027-frame-dimensions-bambu-lab-25x25-plate.md"
+    },
+    {
+      "from": "Signal:SIG-028",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-028-preview-decoder-corrupted-payload-guard.md"
+    },
+    {
+      "from": "Signal:SIG-029",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-029-plaque-title-max-length-mismatch.md"
+    },
+    {
+      "from": "Signal:SIG-030",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-030-proxy-place-search-through-backend-for-privacy-and-limits.md"
+    },
+    {
+      "from": "Signal:SIG-031",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "work/signals/active/SIG-031-be-npm-audit-dependency-vulnerabilities.md"
+    },
+    {
+      "from": "Signal:SIG-032",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "work/signals/active/SIG-032-be-add-http-security-headers.md"
+    },
+    {
+      "from": "Signal:SIG-033",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-033-be-test-timeout-and-node22-hash-assertion.md"
+    },
+    {
+      "from": "Signal:SIG-034",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-034-preview3d-on-demand-render-loop.md"
+    },
+    {
+      "from": "Signal:SIG-035",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-035-cap-map-bbox-and-fix-elevation-tile-explosion.md"
+    },
+    {
+      "from": "Signal:SIG-036",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:admin-auth",
+      "source": "work/signals/active/SIG-036-fix-auth-timing-leak-and-sync-argon2-stall.md"
+    },
+    {
+      "from": "Signal:SIG-037",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:map-studio",
+      "source": "work/signals/active/SIG-037-add-http-compression-cache-quantization-and-preset-previews.md"
+    },
+    {
+      "from": "Signal:SIG-038",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "work/signals/active/SIG-038-finops-spend-guardrails-for-paid-generation.md"
+    },
+    {
+      "from": "Signal:SIG-039",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "work/signals/active/SIG-039-persist-cart-and-prevent-empty-or-duplicate-orders.md"
+    },
+    {
+      "from": "Signal:SIG-040",
+      "type": "OBSERVED_IN_DOMAIN",
+      "to": "Domain:web-shop",
+      "source": "work/signals/active/SIG-040-storefront-ux-feedback-and-accessibility-fixes.md"
     },
     {
       "from": "Signal:SIG-001",
