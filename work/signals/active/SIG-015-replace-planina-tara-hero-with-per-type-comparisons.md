@@ -20,7 +20,7 @@ From hands-on app feedback (`fe`): Remove the `"Planina Tara"` 2D model picture 
 - **Why does it matter:** A single stylized Tara illustration does not demonstrate both product types or clearly communicate the 2D-map-to-3D-relief transformation.
 - **Evidence / Examples:**
   - App feedback (2026-12-24 / clarified 2026-12-25): *"Remove planina tara example, and add 1 example per type (comparison map vs generated) later on to add third real picture of product"* → *"planina tara 2dmodel picture and yes, one next to another"*.
-  - `fe/src/components/HeroBanner.tsx` currently renders a hardcoded inline SVG card labeled `PLANINA TARA`.
+  - `fe/src/components/HeroBanner.tsx` (`fe` `3d6f978`) currently renders a hardcoded inline SVG card labeled `PLANINA TARA` and also still displays removed-exporter chips (`STL · 270×270 mm`, `16-bit CNC PNG`, `SVG Layers`) even after `TASK-025` removed public exporters.
 
 ## 3. Next Step
 - [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)

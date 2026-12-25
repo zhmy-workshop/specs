@@ -20,7 +20,8 @@ From hands-on app feedback (`fe`): The website should be properly scaled and usa
 - **Why does it matter:** Poor mobile scaling, cramped controls, or horizontal overflow degrades usability and blocks orders from mobile visitors.
 - **Evidence / Examples:**
   - App feedback (2026-12-24): *"Web site soould be properly scaled for mobiles"*.
-  - Needs responsive audit across `fe` components (`Header`, `HeroBanner`, `MapSelector`, `Preview3D`, `ConfigPanel`, `ExportPanel`, `OrderDrawer`) during Explore.
+  - Playwright mobile diagnostic (`390 × 844` viewport, `TC-E2E-024`): measured `scrollWidth = 610 px > clientWidth = 390 px` (**+220 px** horizontal overflow). Root cause in `fe/src/index.css` (lines 70–77, 130–135, 1604–1629): `.header-inner` + `.header-actions` (`width: 398 px`, `right: 610 px`) do not wrap or collapse under `@media (max-width: 720px)`, pushing `Prijavi se` (`btn-auth-nav`, `right: 476 px`) and `Porudžbina` (`btn-order-nav`, `right: 610 px`) completely off-screen.
+  - Needs responsive audit across `fe` components (`Header`, `HeroBanner`, `GuestStudioGate`, `MapSelector`, `Preview3D`, `ConfigPanel`, `OrderSummaryBar`, `OrderDrawer`) during Explore.
 
 ## 3. Next Step
 - [ ] Promoted to `02-explore/` (`STORY-NNN` or `EPIC-NNN`)
